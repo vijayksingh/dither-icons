@@ -1,34 +1,106 @@
 # Changelog
 
-## 0.2.2 — 2026-09-10
+What changed in Dither Icons, Dither Charts and this site, newest first. The same list, with the new icons drawn, is at [dithered.dev/changelog](https://dithered.dev/changelog). It is written in `demo/content/changelog.ts`.
 
-- Rewrote the homepage, motion studio, icon pages, docs, and AI page with direct descriptions and action labels.
-- Replaced promotional icon captions with descriptions of the visible animation. All 73 timelines, durations, and stage names are unchanged.
-- Updated the README, generated agent docs, metadata, and social previews to match.
-- Fixed singular search counts, mobile text joining at hidden line breaks, and the missing-page title.
-- Added `docs/COPY-GUIDE.md` for future contributors and agents.
+## 0.3.0 (2026-12-27)
 
-## 0.2.1 — 2026-09-10
+209 new icons, two materials in color, and a site that covers charts and scenes too.
 
-- Fixed **Download React package** in the installation guide to download the versioned archive from dithered.dev. The npm links still open the registry listing.
-- The production release check now verifies that the website's package download matches the release artifact's SHA-512 integrity.
+### Before you update
 
-## 0.2.0 — 2026-09-10
+- The outline material is gone. `texture="outline"` is a type error in TypeScript, and in plain JavaScript it draws the solid icon. Use `soft` or `solid` at small sizes.
 
-The library contains 73 original icons with individually reviewed motion, in dither, solid, and outline materials. No existing exports or component props were removed or renamed.
+### What changed
 
-### Added
+- The `color` material draws raised parts in the kit’s palettes. It works from 24px up.
+- The `soft` material draws light lines over a pale tint, for 16 to 24px. Every icon has a separate, simpler drawing for it.
+- `palette` picks the lead palette of a color or soft icon: iris, tide, moss, phosphor, ember, riso or ash. Left out, each icon uses its own.
+- `appearance` says whether a color or soft icon sits on a light or a dark page. By default it reads the text color around it.
+- Icons you already use look the same: `texture` is still `dither` unless you set it.
+- `loading` and `refresh` repeat for as long as `active` is true, then finish the turn they are in. They stay still under reduced motion.
+- The package is about 210 KB gzipped, up from 100 KB. Named exports still share one catalog.
 
-- `UnlockIcon`: a visibly open resting state, paired with Lock's closed housing.
-- `ArrowLeftIcon` (Back), `HistoryIcon`, `PanelLeftCloseIcon` (Collapse Panel), and `ZoomOutIcon`: navigation and workspace controls with separate semantic gestures.
-- Individual motion critiques, browser evidence, and updated AI manifests and reference sheets for the complete catalog.
+### On dithered.dev
 
-### Refined
+- A page for the icons, with all 298 by section and a search you can link to.
+- A page for Dither Charts, with 13 charts to try in four materials.
+- The Scene studio edits an eclipse, an orb and a moon over water, and exports PNG, MP4 or React.
+- Every page can be read without JavaScript, and an address that doesn’t exist now answers with a 404.
 
-- Search, Home, Settings, and User: focused gestures with distinct arrivals and responses; Settings keeps a clean open center.
-- Check, Close, Plus, and Lock: clearer action semantics, including a firm resistance shake that keeps the lock closed.
-- Eye, Sparkles, Sun, and Moon: an actual blink, surrounding sparkles, radial illumination, and a nightfall sequence.
-- Terminal, CPU, Chart, and Bolt: command and response, a clocked register, measurement from a shared baseline, and charge followed by discharge.
-- Motion category entries now include each icon exactly once.
+209 new icons: Agent, Thinking, Waiting, Hand-off, Read File, Write File, Edit File, Browser, Web Search, Plan, Server, Ask, Approve, Stop, Warning, Permission, Receipt, Diff, Build, Branch, Merge, Ship, Context, Compact, Memory, Cost, Tool, Connector, Skill, Find in Files, Database, Screenshot, Subagents, Trace, Watch, Schedule, Attach, Slash Command, Microphone, Prompt, Thumbs Up, Thumbs Down, Eval, Dataset, Sandbox, Key, Hook, Queue, Claude, Claude Code, OpenAI, Codex, Gemini, Google, Mistral, DeepSeek, Grok, Kimi, Meta, Microsoft, GLM, Ollama, GitHub, Git, Docker, Cloudflare, Hugging Face, Figma, npm, Python, Rust, React, Postgres, Apple, Bun, Colab, X, LinkedIn, Node, TypeScript, Swift, Vite, Playwright, Convex, Supabase, PostHog, Sentry, Line Chart, Donut Chart, Scatter Chart, Radar Chart, Undo, Redo, Shuffle, Crop, Palette, Image, Filter, Presets, Menu, Chevron Down, Text, Web Page, Chevron Right, Chevron Left, Chevron Up, Chevrons Up Down, Arrow Down, Arrow Up Right, Refresh, Minus, More, List, Grid, Link, Share, Pencil, Loading, Check Circle, Info, Help, Error, Shield, Eye Off, Star, Bookmark, Document, Clock, Calendar, Globe, Users, Bold, Italic, Underline, Strikethrough, Heading, Numbered List, Align Left, Align Center, Quote, Table, Scissors, Eraser, Magic Wand, Folder Open, New Folder, New File, Archive, Clipboard, Spreadsheet, PDF, Cloud, Mute, Microphone Off, Skip Forward, Skip Back, Repeat, Video, Music, Record, Close Circle, Blocked, Tag, Pin, Sort, Columns, Dashboard, Board, Cursor, Minimize, Sign In, Zoom In, Trophy, Streak, Brain, Notebook, Library, Calculator, Leaf, Inbox, Reply, Call, Video Call, Add Person, Smile, Trend Up, Trend Down, Stacked Chart, Ranked Chart, Matrix Chart, Forecast Chart, Commit, Pull Request, Workflow, Package, Laptop, Phone, Keyboard, Wifi, Battery, Hard Drive, Cart, Credit Card, Wallet, Gift, Truck, Map, Map Pin, Compass.
 
-Gestures describe intent; application state remains authoritative for navigation, access, persistence, and computation. Reduced-motion and still variants retain each icon's identity.
+## Dither Charts 0.1.0 (2026-12-27)
+
+The first version, with 13 charts for React 18 and later.
+
+- Import `@unlocalhosted/dither-charts/styles.css` once, next to your first chart.
+- Nine everyday charts: bar, line, ranked bars, donut, stacked bars, scatter, radar, gauge and calendar.
+- Three for comparing models: several lines, scores with a 95% range, and a matrix of measures.
+- The forecast draws the days ahead as dust that is dense where a value is likely. Drag the day back to compare an old forecast with what happened.
+- Every chart comes in dither, pixel, gooey and solid. Pixel and gooey stay out of your bundle until you import them.
+- Bar, line, ranked and forecast charts have four looks: halftone, counted, window and shaded. The donut has flat, raised, stepped and textured.
+- Use a named palette, five colors of your own, or five for light pages and five for dark ones.
+- Children replace a chart’s layout, with parts such as `ChartTitle`, `ChartValue` and `ChartPlot`.
+- Arrow keys read the values, and the charts follow the visitor’s reduced-motion setting.
+
+### Known problems
+
+- Stacked bars, radar and several lines start in the `iris` palette. The README says every chart starts in `tide`.
+- Give each chart a `title` or an `aria-label`. Without either, a screen reader finds no name for it.
+- `ForecastChart` has no `onActiveChange`, though the README lists it for every chart.
+- A bar chart accepts a material made for lines without a type error.
+- The next version will rename `--page-ground` and `--page-ink`, so that every CSS variable starts with `--dc-`.
+
+## 0.2.6 (2026-10-02)
+
+A fix for outline icons that filled in where the page should show through.
+
+## 0.2.5 (2026-09-21)
+
+Four commands for rewriting selected text.
+
+- History’s arrowhead joins its arc, and the clock hand turns from its center.
+- The newest reading icons have the same line weight as the first ones.
+
+4 new icons: Simplify, Tighten, Vivid, Transform Scope.
+
+## 0.2.4 (2026-09-18)
+
+Eight controls for a reading app: moving the tray, skipping, listening, and setting the pace.
+
+8 new icons: Drag Handle, Skip Block, Collapse Rail, Headphones, Reading Pace, Reader Path, Previous Word, Next Word.
+
+## 0.2.3 (2026-09-17)
+
+Four icons for reading and listening, and an install command for shadcn projects.
+
+- `npx shadcn@latest add https://dithered.dev/r/dither-icon.json` adds a client-safe `DitherIcon` to a project.
+
+4 new icons: Reading Focus, Start at Text, Listen, Read Aloud.
+
+## 0.2.2 (2026-09-10)
+
+Captions and guides that say what each animation does.
+
+- The homepage, icon pages, docs and AI page use direct descriptions and action labels. No animation changed.
+- Fixed search counts of one, words that joined at hidden line breaks on phones, and the title of the missing-page screen.
+
+## 0.2.1 (2026-09-10)
+
+A fix for the package download.
+
+- “Download React package” in the installation guide downloads the archive from dithered.dev.
+
+## 0.2.0 (2026-09-10)
+
+Five icons for moving around an app, and clearer motion for sixteen others. No export or prop was removed.
+
+- Unlock rests open, so it can’t be mistaken for Lock when motion is off.
+- Lock shakes and stays closed. Eye blinks, a star falls past Moon, and Bolt charges before it strikes.
+- Search, Home, Settings, User, Check, Close, Plus, Sparkles, Sun, Terminal, CPU and Chart each have a new gesture.
+
+5 new icons: Unlock, Back, History, Collapse Panel, Zoom Out.
+
+## 0.1.0 (2026-09-10)
+
+The first version, with 68 animated icons for React and standalone SVG.

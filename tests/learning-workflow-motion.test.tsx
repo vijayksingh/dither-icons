@@ -16,7 +16,7 @@ test('semantic workflow names and exports identify platform roles in every mater
  for(const [name,label,Icon] of cases){
   const definition=definitions.find(d=>d.name===name)!;
   assert.equal(definition.label,label);assert.ok(definition.keywords!.length>=4);
-  for(const texture of ['dither','solid','outline'] as const){
+  for(const texture of ['dither','solid'] as const){
    const svg=renderToStaticMarkup(<><Icon title={label} texture={texture} animate={false}/><Icon texture={texture}/></>);
    assert.ok(svg.includes(`role="img" aria-label="${label}"`));assert.match(svg,/data-animate="false"/);
    const ids=[...svg.matchAll(/<(?:mask|clipPath) id="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);

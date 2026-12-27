@@ -8,17 +8,17 @@ Install @unlocalhosted/dither-icons from the npm registry. React 18+ is the only
 
 ## Selection
 
-Read icons.json. Each record has a stable name, component export, semantic label, category, keywords, description and motion metadata. Choose an icon from the actual interface action, not merely the page topic. Use solid or outline for compact 16–24px controls; use dither for expressive details at 48px and above. Check the reference texture sheet and contact sheet when comparing silhouettes.
+Read icons.json. Each record has a stable name, component export, semantic label, category, keywords, description and motion metadata. Choose an icon from the actual interface action, not merely the page topic. Use texture="color" for app icons, menus, empty states and other places that can carry several colors, from 24px. Use texture="soft" for the same places at 16–24px, such as rows, buttons and tool lists: it is a simpler drawing in the same palettes. Use solid for one-ink controls at 16–24px; use dither for one-ink details at 48px and above. Check the reference texture sheet and contact sheet when comparing silhouettes.
 
 ## Integration
 
-Use a named export when possible. Put the action on a native button or link, with di-trigger on the interactive parent. Icons inherit currentColor. Supply color through the host's semantic tokens and verify contrast. Icons without title are decorative and aria-hidden. Name an icon-only button with aria-label; for a standalone meaningful image use title on the SVG.
+Use a named export when possible. Put the action on a native button or link, with di-trigger on the interactive parent. In dither and solid, icons inherit currentColor. In color and soft, each icon brings its own palettes; palette changes the lead one, and appearance="light" or "dark" says which page it is on when the surrounding text color doesn't. Supply color through the host's semantic tokens and verify contrast. Icons without title are decorative and aria-hidden. Name an icon-only button with aria-label; for a standalone meaningful image use title on the SVG.
 
 Keep the real application's loading, disabled, success and error state. A gesture never proves a save, download, sign-out or test result. Use text and correct ARIA state for those outcomes.
 
 ## Motion
 
-Every icon has an individually authored one-shot gesture. Hover, keyboard focus and click/tap work on di-trigger controls. React playback completes after the pointer leaves and ignores retriggers while running. Reduced-motion changes, animate={false} and unmount cancel work. active plays on becoming true; reset it false before a later true. replayKey is an event-driven counter. progress is a normalized inspection frame; remove it to resume interaction. speed is a positive playback rate.
+Every icon has an individually authored one-shot gesture. In soft, one line draws itself again instead. Hover, keyboard focus and click/tap work on di-trigger controls. React playback completes after the pointer leaves and ignores retriggers while running. Reduced-motion changes, animate={false} and unmount cancel work. active plays on becoming true; reset it false before a later true. loading and refresh repeat while active is true and finish the turn they are in. replayKey is an event-driven counter. progress is a normalized inspection frame; remove it to resume interaction. speed is a positive playback rate.
 
 Do not animate the grain independently of its object. Do not loop, rotate or bounce the entire icon without a semantic reason. Do not alter accepted geometry or timelines merely to integrate a control.
 
@@ -36,11 +36,11 @@ Install an icon, choose a material, and configure playback.
 
 ## The library
 
-Dither Icons includes 89 original SVG icons with individual animations. Each drawing comes in dither, solid, and outline. The dither texture sits inside the vector shape and moves with it.
+Dither Icons includes 298 original SVG icons with individual animations. Each comes in color, soft, dither, and solid. The dither texture sits inside the vector shape and moves with it. Soft is a simpler drawing for small sizes, in light lines over a pale tint.
 
-![The same Download icon in dither, solid and outline textures.](/reference/textures.svg)
+![The same Download icon in color, soft, dither and solid.](/reference/textures.svg)
 
-The Download icon in dither, solid, and outline.
+The Download icon in color, soft, dither, and solid.
 
 ## Add your first icon
 
@@ -58,11 +58,12 @@ Interactive example available on the public documentation page. Use the accompan
 
 ## Choose a material
 
+- Color: raised parts in the kit’s palettes. Best at 24px and above.
+- Soft: light lines over a pale tint in the same palettes. Best at 16 to 24px.
 - Dither: a fine dot pattern within the vector shape. Best at 48px and above.
 - Solid: filled shapes for compact controls, usually 16–24px.
-- Outline: stroked shapes for navigation and toolbars.
 
-All three materials use the same geometry. Icons inherit currentColor; check contrast against your background.
+Color, dither, and solid use the same geometry. Soft is a separate, simpler drawing of the same thing. Color and soft bring their own palettes; the other two inherit currentColor. Check contrast against your background.
 
 ## What the package includes
 
@@ -73,13 +74,13 @@ All three materials use the same geometry. Icons inherit currentColor; check con
 
 > Install the React package from npm. Named exports share the complete geometry catalog; per-icon bundle splitting is not implemented.
 
-# Install Dither Icons
+# Install the packages
 
-Use the React package or download individual SVGs from the catalog.
+Add Dither Icons or Dither Charts to a React project, or download individual SVGs.
 
-## 1. Install the package
+## 1. Install Dither Icons
 
-Install the package from npm using your package manager.
+Install the icon package from npm using your package manager.
 
 ```sh
 npm install @unlocalhosted/dither-icons
@@ -98,6 +99,28 @@ import { DownloadIcon } from '@unlocalhosted/dither-icons';
 ```
 
 Add di-trigger to the parent button to make its entire hit area respond. Keep your real onClick action on that button. Playing a preview does not perform a download or change application state.
+
+## Install Dither Charts
+
+Charts are a separate package. Import its stylesheet once, then pass your data to a chart. The Charts page has code for each chart, material and color.
+
+```sh
+npm install https://dithered.dev/unlocalhosted-dither-charts-0.1.0.tgz
+```
+
+```tsx
+import { ForecastChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
+
+<ForecastChart
+  data={days}
+  x="date"
+  y="gb"
+  unit="GB"
+  title="Storage used"
+  defaultLimit={500}
+/>
+```
 
 ## Framework support
 
@@ -139,7 +162,7 @@ import { DitherIcon } from '@/components/ui/dither-icon';
 </button>
 ```
 
-> The adapter preserves the library’s React playback, reduced-motion behavior, and three materials. Use icons.json for valid names. Keep the real action, state, loading feedback, and accessible label on the host control.
+> The adapter preserves the library’s React playback, reduced-motion behavior, and four materials. Use icons.json for valid names. Keep the real action, state, loading feedback, and accessible label on the host control.
 
 # React API
 
@@ -162,9 +185,11 @@ Every component forwards its SVG ref and accepts standard SVG attributes, includ
 | Prop | Default | Behavior |
 | --- | --- | --- |
 | size | 24 | Width and height. Number or CSS-compatible string. |
-| texture | dither | dither, solid, or outline. |
+| texture | dither | color, soft, dither, or solid. color draws raised parts in the kit’s palettes. soft draws light lines over a pale tint in the same palettes, for 16 to 24px. The others draw one ink, your text color. |
+| palette | undefined | The lead palette in color and soft: iris, tide, moss, phosphor, ember, riso or ash. Leave it out and each icon uses its own. |
+| appearance | inherit | Which page a colored icon is on: inherit, light, or dark. inherit reads the text color around the icon. |
 | animate | true | Enable one-shot gestures. false also overrides active and replay. |
-| active | false | Play when this becomes true. Set false before triggering true again. |
+| active | false | Play when this becomes true. Set false before triggering true again. Loading and Refresh repeat while it is true, then finish the turn they are in. |
 | replayKey | 0 | Change this number to request another gesture. Retriggers during playback are ignored. |
 | speed | 1 | Playback rate. 0.5 is half speed; use a positive number. |
 | progress | undefined | A normalized frame from 0 to 1. Omit to restore interaction. |
@@ -218,6 +243,7 @@ Each icon plays a short animation and returns to its starting pose. In Download,
 - Pointer entry, keyboard focus and a click or tap can trigger playback.
 - Leaving the target lets the gesture finish. Repeated input during playback is ignored.
 - Unmounting, animate={false}, or a reduced-motion preference cancels the running tracks.
+- Loading and Refresh are the two that go on: they repeat while active is true, then finish the turn they are in.
 
 ## Trigger from the parent button
 
@@ -289,7 +315,7 @@ prefers-reduced-motion: reduce is respected automatically by both the React runt
 - Use a real button or link with a visible focus treatment.
 - Keep disabled and loading states in the parent control.
 - Never communicate a result through motion alone.
-- At small sizes, prefer solid or outline and check contrast against the actual surface.
+- At small sizes, use soft or solid and check contrast against the actual surface.
 
 # Export SVGs
 
@@ -299,9 +325,9 @@ Download icons with your selected material, color, size, and motion setting.
 
 Open any icon page. Choose a material, color and export size, then use Download SVG. The SVG tab shows the exact source you receive, including its internal definitions and motion styles.
 
-![Dither, solid and outline Download exports compared at equal size.](/reference/textures.svg)
+![Color, soft, dither and solid Download exports compared at equal size.](/reference/textures.svg)
 
-All three materials retain the same vector contour.
+The four materials at equal size.
 
 ## Embed the SVG
 
@@ -321,57 +347,57 @@ CSS hover animation ends when hover ends. A standalone SVG does not expose React
 
 | Stable name | React export | Meaning |
 | --- | --- | --- |
-| bell | BellIcon | The shell swings; the clapper follows. |
+| bell | BellIcon | The bell rocks side to side with the clapper trailing behind. |
 | heart | HeartIcon | The heart expands and releases small sparks. |
 | sparkles | SparklesIcon | The central stars brighten as smaller sparks appear around them. |
 | search | SearchIcon | The lens tilts as its focus mark aligns. |
 | home | HomeIcon | The door opens to reveal the threshold. |
 | settings | SettingsIcon | The gear turns and settles at the next position. |
 | check | CheckIcon | The checkmark traces upward and finishes at its tip. |
-| close | CloseIcon | One stroke. Cross it out. |
+| close | CloseIcon | The first stroke sweeps across, and the second cuts through it. |
 | plus | PlusIcon | The vertical stroke joins the crossbar at its center. |
-| arrow-right | ArrowRightIcon | The head leads. The tail holds its place. |
+| arrow-right | ArrowRightIcon | The arrowhead shifts forward first while the tail stays put. |
 | arrow-up | ArrowUpIcon | The arrowhead rises before the shaft follows. |
 | external-link | ExternalLinkIcon | The arrow extends beyond an anchored frame. |
-| download | DownloadIcon | The arrow leads. The tray catches. |
+| download | DownloadIcon | The arrow falls downward into the waiting tray. |
 | upload | UploadIcon | The arrow lifts out of the tray. |
 | folder | FolderIcon | The folder opens to reveal the pages inside. |
-| file | FileIcon | A held crease. Light follows the curl. |
+| file | FileIcon | The page corner folds back as a highlight sweeps across it. |
 | copy | CopyIcon | A second sheet separates from the original. |
 | trash | TrashIcon | The lid lifts, drops, and settles on the bin. |
 | mail | MailIcon | The flap opens, the letter rises, then both close. |
 | message | MessageIcon | The message bubble expands before a reply appears. |
 | send | SendIcon | The paper plane flexes before taking flight. |
 | user | UserIcon | The head nods, followed by a greeting mark. |
-| lock | LockIcon | Give it a shake. It stays locked. |
+| lock | LockIcon | The lock rattles side to side without opening. |
 | unlock | UnlockIcon | The open shackle pivots farther out and stays open. |
 | eye | EyeIcon | The eye closes fully, then opens with a catchlight. |
 | play | PlayIcon | The play arrow leans back before moving forward. |
 | pause | PauseIcon | Both bars stop at the same baseline and hold. |
-| volume | VolumeIcon | A pulse at the source. A widening echo. |
+| volume | VolumeIcon | Sound waves ripple outward from the speaker. |
 | sun | SunIcon | Light spreads from the center to the rays. |
 | moon | MoonIcon | The crescent rises, followed by a falling star. |
 | code | CodeIcon | The brackets open around the code expression. |
-| terminal | TerminalIcon | A command is typed and submitted; a response follows. |
+| terminal | TerminalIcon | A command types out, submits, and gets a response right back. |
 | layers | LayersIcon | The layers separate and return to their stack. |
-| cpu | CpuIcon | Load the register. Clock it. Send the result. |
+| cpu | CpuIcon | Data loads into the register, the clock pulses, and the output leaves. |
 | chart | ChartIcon | A scan compares three bars against a shared baseline. |
 | book | BookIcon | The page turns around its binding and lands. |
 | bolt | BoltIcon | The bolt gathers charge, strikes, and discharges. |
 | path | PathIcon | A signal follows the path from node to node. |
 | flask | FlaskIcon | The liquid swirls before bubbles rise. |
-| target | TargetIcon | Draw back. Find the center. |
+| target | TargetIcon | The dart pulls back briefly and strikes the center. |
 | retry | RetryIcon | The arrow rewinds and returns to its starting position. |
-| tensor | TensorIcon | One slice. Its cell order stays intact. |
-| network | NetworkIcon | Two inputs meet. One output answers. |
-| checkpoint | CheckpointIcon | The state marker seats before its retainer closes. |
+| tensor | TensorIcon | A single slice pulls out cleanly while its cells keep their order. |
+| network | NetworkIcon | Signals from two inputs converge and fire a single output. |
+| checkpoint | CheckpointIcon | The marker settles in as the clip shuts around it. |
 | hint | HintIcon | The filament lights before the surrounding rays appear. |
 | workspace | WorkspaceIcon | The panel opens and its contents move into place. |
 | gauge | GaugeIcon | The needle moves to a tick and holds. |
 | orbit | OrbitIcon | The satellite travels around a fixed center. |
 | lifebuoy | LifebuoyIcon | The ring meets its support before the ripple spreads. |
-| sigma | SigmaIcon | Terms gather at the operator before a result leaves. |
-| bug | BugIcon | Follow the trace. Find the fault. |
+| sigma | SigmaIcon | Individual terms flow into the sigma symbol and exit as one total. |
+| bug | BugIcon | A signal traces its way straight to the fault. |
 | sliders | SlidersIcon | The slider moves along its rail and locks into position. |
 | graduation-cap | GraduationCapIcon | The cap tips, then the tassel swings. |
 | code-run | CodeRunIcon | A scan of the code releases the run arrow. |
@@ -382,37 +408,246 @@ CSS hover animation ends when hover ends. A standalone SVG does not expose React
 | gradient-check | GradientCheckIcon | Two probes sample either side of the center. |
 | experiment-compare | ExperimentCompareIcon | Two panes scan from a shared reference line. |
 | training-step | TrainingStepIcon | A slope reading is followed by one update step. |
-| tokenize | TokenizeIcon | Find the boundaries. Keep the order. |
-| embedding-lookup | EmbeddingLookupIcon | Address one row. Read its vector. |
-| attention-focus | AttentionFocusIcon | Compare every key. Focus the relation. |
-| batch-sampling | BatchSamplingIcon | Take a subset. Keep the source. |
-| save-preferences | SavePreferencesIcon | The write indicator finishes before the shutter closes. |
+| tokenize | TokenizeIcon | The text breaks cleanly at token boundaries without reordering. |
+| embedding-lookup | EmbeddingLookupIcon | One table row highlights and sends its vector out. |
+| attention-focus | AttentionFocusIcon | A single query scans across the keys, lighting up the strongest match. |
+| batch-sampling | BatchSamplingIcon | A handful of items are sampled out while the full batch stays intact. |
+| save-preferences | SavePreferencesIcon | An indicator confirms the save finished before the shutter slides shut. |
 | file-explorer | FileExplorerIcon | The panel opens and its contents move into place. |
 | expand-view | ExpandViewIcon | The frame expands around a fixed center. |
 | sign-out | SignOutIcon | The door opens before the arrow exits. |
-| arrow-left | ArrowLeftIcon | Return to where you came from. |
+| arrow-left | ArrowLeftIcon | The arrow pulls back briefly before gliding left. |
 | history | HistoryIcon | The clock hands rewind inside the history arrow. |
 | panel-left-close | PanelLeftCloseIcon | The side panel closes while the workspace stays visible. |
 | zoom-out | ZoomOutIcon | The center shrinks to reveal the surrounding area. |
-| reading-focus | ReadingFocusIcon | The timer engages; its margin marker advances to the next line. |
-| start-at-text | StartAtTextIcon | The caret selects a sentence; its first word is underlined. |
-| listen | ListenIcon | A line is read on the page; the two sound arcs answer outward. |
-| read-aloud | ReadAloudIcon | The microphone receives speech; the transcript below responds word by word. |
-| drag-handle | DragHandleIcon | The grip snaps back into its stops; both yield before the rebound. |
-| skip-block | SkipBlockIcon | The margin bracket bypasses one text block and settles beside the next. |
+| reading-focus | ReadingFocusIcon | The timer ticks into motion as the marker advances to the next line. |
+| start-at-text | StartAtTextIcon | The caret drops onto a sentence and underlines its opening word. |
+| listen | ListenIcon | A line of text lights up and sends out two expanding sound arcs. |
+| read-aloud | ReadAloudIcon | The microphone captures speech as words light up underneath one at a time. |
+| drag-handle | DragHandleIcon | The grip pulls tight, flexes slightly, and rebounds into place. |
+| skip-block | SkipBlockIcon | The bracket jumps past one block of text and settles beside the next. |
 | collapse-rail | CollapseRailIcon | The control rail retracts into its top tab while the reading lines stay still. |
-| headphones | HeadphonesIcon | The earcups seat inward; their drivers answer inside the fixed headband. |
-| reading-pace | ReadingPaceIcon | The pace thumb clicks into a detent; two words answer in sequence. |
-| reader-path | ReaderPathIcon | The gate selects the main column; the aside stays beside it. |
-| previous-word | PreviousWordIcon | The selector lifts and steps back one word; that word is underlined. |
-| next-word | NextWordIcon | The selector advances one word; its underline opens from the leading edge. |
-| simplify | SimplifyIcon | Subordinate text folds into a stable reading spine. |
-| tighten | TightenIcon | Ordered word units compress into a shorter text block. |
-| vivid | VividIcon | A focus word gains weight and grows one attached ink swash. |
-| transform-scope | TransformScopeIcon | The selected-passage lens corners travel to the page boundary and return. |
+| headphones | HeadphonesIcon | Both earcups press inward as sound lights up inside them. |
+| reading-pace | ReadingPaceIcon | The pace knob snaps into position, then two words light up one after another. |
+| reader-path | ReaderPathIcon | The switch directs focus to the main column while the aside stays beside it. |
+| previous-word | PreviousWordIcon | The marker jumps back to the previous word and underlines it. |
+| next-word | NextWordIcon | The marker hops forward to the next word and underlines it. |
+| simplify | SimplifyIcon | Extra lines fold inward, leaving only the core lines behind. |
+| tighten | TightenIcon | The margins pull inward, packing the words into a tighter block. |
+| vivid | VividIcon | One word thickens in weight, and a small ink swash extends out from its end. |
+| transform-scope | TransformScopeIcon | The selection corners expand from the passage out to the full page and return. |
+| chart-line | ChartLineIcon | A crosshair slides back along the line to an earlier peak. |
+| chart-donut | ChartDonutIcon | One share slides out of the ring and its place is measured. |
+| chart-scatter | ChartScatterIcon | A trend line crosses the points and shows how far each one is from it. |
+| chart-radar | ChartRadarIcon | Five readings leave the center together and stop at their own values. |
+| undo | UndoIcon | The stroke lifts away from its tail to the arrowhead. |
+| redo | RedoIcon | The stroke is laid down again and pushes the arrowhead forward. |
+| shuffle | ShuffleIcon | A disc and a block cross over and trade places. |
+| crop | CropIcon | Two corners close in and frame a smaller part of the picture. |
+| palette | PaletteIcon | The color cards fold together and fan back out. |
+| image | ImageIcon | The sun drops behind the hills and rises again. |
+| filter | FilterIcon | Three balls drop into the funnel and only one comes through. |
+| presets | PresetsIcon | One key goes down and the last one chosen pops back up. |
+| agent | AgentIcon | The robot looks left, looks right and blinks. |
+| thinking | ThinkingIcon | The tiles slide round the gap until they fit again. |
+| waiting | WaitingIcon | The sand runs through and the glass is turned over. |
+| hand-off | HandOffIcon | The box flies from one agent to the other and back. |
+| read-file | ReadFileIcon | The glasses follow one line, then the next. |
+| write-file | WriteFileIcon | The pencil writes a line from left to right. |
+| edit-file | EditFileIcon | The new line pushes the old one off the page. |
+| browser | BrowserIcon | The pointer comes in, presses the button and lets go. |
+| web-search | WebSearchIcon | The world turns under the lens until something shows. |
+| plan | PlanIcon | The ticks land one by one and the marker drops to the next line. |
+| server | ServerIcon | The cursor sends a line and the lights answer in turn. |
+| ask | AskIcon | The hook swings and its dot drops and bounces. |
+| approve | ApproveIcon | The stamp comes down on the sheet, lifts and leaves a check. |
+| stop | StopIcon | The key is pressed into its housing and its light goes out. |
+| warning | WarningIcon | A pebble hits the sign and it rattles on its post until it stands still. |
+| permission | PermissionIcon | The key goes in and turns, and light shows through the keyhole. |
+| receipt | ReceiptIcon | The receipt prints a few lines at a time and gets a check at the end. |
+| diff | DiffIcon | The new line is laid over the old one and the word that changed lights up. |
+| build | BuildIcon | A block works loose and one blow puts it back in the wall. |
+| branch | BranchIcon | A dot leaves the main line, runs up the second one and arrives. |
+| merge | MergeIcon | Two dots come up two lines, meet and arrive as one. |
+| ship | ShipIcon | The clamps let go and the rocket lifts off its flame. |
+| context | ContextIcon | The tank fills layer by layer and stops at the line. |
+| compact | CompactIcon | The press comes down and the stack becomes one thin sheet. |
+| memory | MemoryIcon | A card comes up, drops back into its place and the drawer settles. |
+| cost | CostIcon | The coin drops in, the counter rolls and the next coin lands in the slot. |
+| tool | ToolIcon | The wrench turns the nut, takes a new hold and turns it again. |
+| connector | ConnectorIcon | The plug goes into its socket and the light comes on. |
+| skill | SkillIcon | The card opens and its steps come up one after another. |
+| find-in-files | FindInFilesIcon | The lens runs down the lines until one of them lights up. |
+| database | DatabaseIcon | The middle drum turns, hands out a row and takes it back. |
+| screenshot | ScreenshotIcon | The shutter closes, the flash goes and a picture slides out. |
+| subagents | SubagentsIcon | Two small robots step out from behind the big one, first one side, then the other. |
+| trace | TraceIcon | A line passes along the axis and draws each bar as it ran. |
+| watch | WatchIcon | The telescope sweeps across, stops, and something far away glints. |
+| schedule | ScheduleIcon | The hand comes round to the mark and the bells ring. |
+| attach | AttachIcon | The clip slides down onto the page and holds it. |
+| slash-command | SlashCommandIcon | The key is pressed, a menu springs up and the choice moves down a row. |
+| microphone | MicrophoneIcon | Sound comes in from both sides and the bars in the window jump. |
+| prompt | PromptIcon | A line is typed and the send button is pressed. |
+| thumbs-up | ThumbsUpIcon | The hand dips and comes up with its thumb high. |
+| thumbs-down | ThumbsDownIcon | The hand lifts and drops with its thumb low. |
+| eval | EvalIcon | An answer lands on one pan and the beam swings until it is level. |
+| dataset | DatasetIcon | The samples drop into the tray, one kind to a row. |
+| sandbox | SandboxIcon | A bucket goes down on the sand and lifts off a castle, inside the box. |
+| key | KeyIcon | The key swings on its ring and the letters on its tag stay hidden. |
+| hook | HookIcon | A parcel comes past, the hook catches it and they swing together. |
+| queue | QueueIcon | The first parcel goes in, the others move up and another joins the end. |
+| claude | ClaudeIcon | Each ray reaches out in turn, once round the burst. |
+| claude-code | ClaudeCodeIcon | The critter crouches, hops and blinks. |
+| openai | OpenaiIcon | The straps pull tight, one pair after another, and let go. |
+| codex | CodexIcon | The prompt pushes forward and the cloud swells round it. |
+| gemini | GeminiIcon | The star and its twin turn round, one each way. |
+| google | GoogleIcon | The ring opens piece by piece and the bar slides home. |
+| mistral | MistralIcon | A gust pushes the bricks aside, row after row. |
+| deepseek | DeepseekIcon | The whale goes under and comes up with a breath. |
+| grok | GrokIcon | The needle draws back and shoots through, and the ring kicks open. |
+| kimi | KimiIcon | The moon sinks behind the K and shoots back up. |
+| meta | MetaIcon | The ribbon rocks one way and then the other. |
+| microsoft | MicrosoftIcon | A wave runs across the four panes. |
+| glm | GlmIcon | The two ends are pulled out and spring back. |
+| ollama | OllamaIcon | The llama flicks an ear, blinks and chews. |
+| github | GithubIcon | The cat wags its tail, tips its head and blinks. |
+| git | GitIcon | A commit leaves the trunk and lands on the branch. |
+| docker | DockerIcon | The last box is lifted, set down, and the whale dips under it. |
+| cloudflare | CloudflareIcon | The flare climbs out from behind the cloud and throws its rays. |
+| hugging-face | HuggingFaceIcon | The hands come in and squeeze. |
+| figma | FigmaIcon | The round piece rolls away and rolls back into its slot. |
+| npm | NpmIcon | The crate opens and a package comes up out of it. |
+| python | PythonIcon | The snakes slide through each other and put out their tongues. |
+| rust | RustIcon | The crab steps from side to side and snaps its claws. |
+| react | ReactIcon | The orbits swing round the nucleus, one after another. |
+| postgres | PostgresIcon | The ears flap and the trunk swings up. |
+| apple | AppleIcon | The leaf catches the wind and the apple rocks under it. |
+| bun | BunIcon | The bun bounces once and steams. |
+| colab | ColabIcon | The rings roll apart until they catch, and roll back. |
+| x | XIcon | The thick stroke lands, then the thin one is struck across it. |
+| linkedin | LinkedinIcon | The dot hops off the i, bounces and settles. |
+| node | NodeIcon | The ball runs once round the track and comes back to the top. |
+| typescript | TypescriptIcon | The T comes out, tries to go in sideways, turns and fits. |
+| swift | SwiftIcon | The swift beats its wings twice and glides. |
+| vite | ViteIcon | The top spins on its point and its bolt goes round with it. |
+| playwright | PlaywrightIcon | The glad mask tips back and laughs, and the sad one looks out from behind it. |
+| convex | ConvexIcon | The shells close like a shutter and open into a ring again. |
+| supabase | SupabaseIcon | The two halves part and snap back together. |
+| posthog | PosthogIcon | The quills lie flat and stand up again one after another, like a chart. |
+| sentry | SentryIcon | The guard looks left, looks right and stands to attention. |
+| menu | MenuIcon | The bars slide out one after another, like drawers. |
+| chevron-down | ChevronDownIcon | The chevron dips and springs back. |
+| text | TextIcon | The letter drops onto its line and the caret blinks. |
+| web-page | WebPageIcon | The hills and the moon rise into place at the top of the page. |
+| chevron-right | ChevronRightIcon | The chevron steps forward, and forward again. |
+| chevron-left | ChevronLeftIcon | The chevron is drawn back like a bow and let go. |
+| chevron-up | ChevronUpIcon | The chevron is pressed down and springs up in the middle. |
+| chevrons-up-down | ChevronsUpDownIcon | The two chevrons are pinched together and spring apart. |
+| arrow-down | ArrowDownIcon | The arrow drops, its head lands and its shaft piles onto it. |
+| arrow-up-right | ArrowUpRightIcon | The head darts for the corner, the shaft stretches and the tail lets go last. |
+| refresh | RefreshIcon | The two arrows go round until each is in the other’s place. |
+| minus | MinusIcon | A ball lands on the bar, the bar tips and the ball rolls off. |
+| more | MoreIcon | The dots huddle together and roll apart again. |
+| list | ListIcon | The rows move up and another comes in below them. |
+| grid | GridIcon | A wave goes through the tiles from corner to corner. |
+| link | LinkIcon | The two links slide together and are pulled until they hold. |
+| share | ShareIcon | The first dot sends a copy along both lines and the others swell as it arrives. |
+| pencil | PencilIcon | The pencil writes a short line and stands up again. |
+| loading | LoadingIcon | The beads run round the ring, the brightest one in front. |
+| check-circle | CheckCircleIcon | The check is ticked into the badge, the short stroke first. |
+| info | InfoIcon | The dot of the i hops and lands on its stem. |
+| help | HelpIcon | The question mark tips its head to one side, then the other. |
+| error | ErrorIcon | The mark comes down hard and the sign jolts. |
+| shield | ShieldIcon | A spark flies at the shield and glances off, and the shield hardly moves. |
+| eye-off | EyeOffIcon | The bar lifts, the eye peeks out under it and the bar drops back across. |
+| star | StarIcon | The star crouches, jumps with a turn and lands. |
+| bookmark | BookmarkIcon | The ribbon falls open and swings. |
+| document | DocumentIcon | The heading and the lines are set on the page one by one. |
+| clock | ClockIcon | The red hand goes round in four ticks. |
+| calendar | CalendarIcon | The page lifts to the next day and falls back. |
+| globe | GlobeIcon | The globe is given a push and turns once. |
+| users | UsersIcon | The one behind ducks away and comes back out beside the first. |
+| bold | BoldIcon | A thin letter is pumped up in two strokes. |
+| italic | ItalicIcon | The letter stands up straight and leans over. |
+| underline | UnderlineIcon | A line is drawn under the letter, which lifts to make room. |
+| strikethrough | StrikethroughIcon | A line is shot through the letter, which gives a little. |
+| heading | HeadingIcon | The letter steps up through three sizes. |
+| list-numbered | ListNumberedIcon | The rows are counted off: one, two, three. |
+| align-left | AlignLeftIcon | The lines slide over one by one until they meet the edge. |
+| align-center | AlignCenterIcon | The lines come in from both sides and settle on the middle. |
+| quote | QuoteIcon | One mark hops, and the other answers. |
+| table | TableIcon | The line between the columns is dragged across and put back. |
+| scissors | ScissorsIcon | The scissors take two snips along a dotted line. |
+| eraser | EraserIcon | The eraser rubs along the line until its end is gone. |
+| magic-wand | MagicWandIcon | The wand taps a grey star and it turns gold. |
+| folder-open | FolderOpenIcon | The front of the folder leans out and the sheet inside comes up. |
+| folder-plus | FolderPlusIcon | The folder is pressed down, springs up and a plus pops onto it. |
+| file-plus | FilePlusIcon | A page is dealt onto the desk and a plus is stamped on it. |
+| archive | ArchiveIcon | The lid tips up, a sheet goes in and the lid comes down on it. |
+| clipboard | ClipboardIcon | The clip opens, a fresh sheet slides up under it and it snaps shut. |
+| spreadsheet | SpreadsheetIcon | The numbers are read down the column and the total swells. |
+| pdf | PdfIcon | The label is pressed onto the page. |
+| cloud | CloudIcon | The cloud swells and settles while a smaller one goes by behind it. |
+| mute | MuteIcon | The speaker pushes twice and the cross holds. |
+| microphone-off | MicrophoneOffIcon | The bar slides aside and the levels jump, then it slides back and they go flat. |
+| skip-forward | SkipForwardIcon | The arrow runs into the bar and knocks it on. |
+| skip-back | SkipBackIcon | The arrow drifts off and the bar reels it back in with two tugs. |
+| repeat | RepeatIcon | A bead runs round the loop and is back where it began. |
+| video | VideoIcon | The camera pans one way and the other while its lamp blinks. |
+| music | MusicIcon | The notes rock from one side to the other, down on each beat. |
+| record | RecordIcon | The button goes down and two rings go out from it. |
+| close-circle | CloseCircleIcon | The cross is struck into the badge, one stroke and then the other. |
+| blocked | BlockedIcon | The bar goes up like a barrier and comes down across the ring. |
+| tag | TagIcon | The tag swings on its string. |
+| pin | PinIcon | The pin is pulled out, pushed back in and quivers. |
+| sort | SortIcon | The longest and the shortest bar change places and the arrow nods. |
+| columns | ColumnsIcon | The outer panels slide out from behind the middle one. |
+| dashboard | DashboardIcon | The bars grow, the ring goes round and the other panels settle. |
+| board | BoardIcon | A card is picked up in one column and put down in the next. |
+| cursor | CursorIcon | The pointer comes in and clicks. |
+| minimize | MinimizeIcon | The two arrows draw back and push in from the corners. |
+| sign-in | SignInIcon | The door opens and the arrow goes in. |
+| zoom-in | ZoomInIcon | The lens leans closer and the plus in it swells. |
+| trophy | TrophyIcon | The cup is lifted and tilted, and light goes across it. |
+| streak | StreakIcon | The flame leaps and dips, the inside a little after the outside. |
+| brain | BrainIcon | A thought jumps from one half of the brain to the other. |
+| notebook | NotebookIcon | The cover lifts a little and falls shut. |
+| library | LibraryIcon | One book is tipped out of the row and pushed back. |
+| calculator | CalculatorIcon | Two keys and then the equals key are pressed, and the answer comes up. |
+| leaf | LeafIcon | The leaf bends on its stem and swings back. |
+| inbox | InboxIcon | A letter drops into the tray, which gives a little. |
+| reply | ReplyIcon | The arrow flicks back the way the message came. |
+| call | CallIcon | The handset shakes as it rings, twice. |
+| video-call | VideoCallIcon | The person on the screen leans in and nods. |
+| user-plus | UserPlusIcon | A person steps up and a plus is pinned on. |
+| smile | SmileIcon | The face blinks and its smile gets wider. |
+| trend-up | TrendUpIcon | The line dips and springs up steeper than before. |
+| trend-down | TrendDownIcon | The line holds up for a moment, slumps and bounces once. |
+| chart-stacked | ChartStackedIcon | The upper parts lift and drop back onto the lower ones. |
+| chart-ranked | ChartRankedIcon | The bars race out from the line and the first one wins. |
+| chart-matrix | ChartMatrixIcon | One row and one column are read until they meet. |
+| chart-forecast | ChartForecastIcon | The fan after today opens and closes as the guess changes. |
+| commit | CommitIcon | One more ring is dropped onto the line. |
+| pull-request | PullRequestIcon | A dot comes up the second line and the arrow knocks at the first. |
+| workflow | WorkflowIcon | The first box finishes and its signal sets off the other two. |
+| package | PackageIcon | The box is lifted, set down and settles. |
+| laptop | LaptopIcon | The lid tips forward and opens again. |
+| phone | PhoneIcon | The phone buzzes and a message drops in at the top. |
+| keyboard | KeyboardIcon | Three keys go down one after another, and then the space bar. |
+| wifi | WifiIcon | The signal goes out from the dot, one arc after another. |
+| battery | BatteryIcon | The battery fills, one cell after another. |
+| hard-drive | HardDriveIcon | The arm looks for its place on the platter and finds it. |
+| cart | CartIcon | The cart is pushed off and the parcel in it hops. |
+| credit-card | CreditCardIcon | The card is tilted and swiped across. |
+| wallet | WalletIcon | A note comes up out of the wallet and goes back in. |
+| gift | GiftIcon | The lid jumps twice, as if something inside wants out. |
+| truck | TruckIcon | The truck pulls away and stops, and its load leans back and forward. |
+| map | MapIcon | The map folds a little, opens flat and its cross marks the place. |
+| map-pin | MapPinIcon | The marker drops onto its spot and the ground answers. |
+| compass | CompassIcon | The needle swings past north and back until it finds it. |
 
 ## Visual references
 
-![Three textures](/reference/textures.svg)
+![Three materials](/reference/textures.svg)
 
-![All 89 labeled icons](/reference/icons.svg)
+![All 298 labeled icons](/reference/icons.svg)

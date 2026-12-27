@@ -13,7 +13,7 @@ const peak=(t:Track)=>t.frames.reduce((a,b)=>(b.opacity??0)>(a.opacity??0)?b:a).
 const translateX=(s:string)=>Number(s.match(/^translateX\(([-\d.]+)px\)$/)![1]);
 
 test('four platform tool exports render accessible static variants with isolated clips and masks',()=>{
- for(const Icon of [SigmaIcon,BugIcon,SlidersIcon,GraduationCapIcon])for(const texture of ['dither','solid','outline'] as const){
+ for(const Icon of [SigmaIcon,BugIcon,SlidersIcon,GraduationCapIcon])for(const texture of ['dither','solid'] as const){
   const svg=renderToStaticMarkup(<><Icon texture={texture} title="Platform tool" animate={false}/><Icon texture={texture}/></>);
   assert.match(svg,/role="img" aria-label="Platform tool"/);assert.match(svg,/data-animate="false"/);
   const ids=[...svg.matchAll(/<(?:mask|clipPath) id="([^"]+)"/g)].map(m=>m[1]);
@@ -51,9 +51,6 @@ test('bug opens a real seam around its fixed fault before locating it, without l
  assert.ok(track(bug,'fault-light').frames.filter(f=>f.at<=opening).every(f=>f.opacity===0));
  assert.ok(peak(track(bug,'fault-locator'))>peak(track(bug,'fault-light')));
  assert.ok(2*(BUG_GEOMETRY.seamHalf+BUG_GEOMETRY.travel)>2*(.93+.175),'light ring fits inside the open seam');
- const svg=renderToStaticMarkup(<BugIcon texture="outline"/>);
- assert.match(svg,/M10.8 9.5/);assert.match(svg,/M13.2 9.5/);
- assert.ok((13.2-.65)-(10.8+.65)>.76,'outline stroke must preserve the same fault clearance');
 });
 test('slider thumb, knockout and filled rail remain coincident at every interpolated position',()=>{
  const thumb=track(sliders,'slider-thumb'),mask=track(sliders,'slider-occlusion'),fill=track(sliders,'slider-fill'),g=SLIDERS_GEOMETRY;

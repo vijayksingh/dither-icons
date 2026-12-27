@@ -25,7 +25,7 @@ export const NEXT_WORD_POSES = {
 const T = NEXT_WORD_TIMING, P = NEXT_WORD_POSES;
 const CURSOR = {origin: `12px ${G.cursorBottom}px`};
 const WORD = {origin: `${G.centers[2] - G.wordWidth / 2}px ${G.responseY}px`, start: 'scaleX(.1)', full: 'scaleX(1)', ink: .95};
-export const nextWord = motion(T.settle, 'The selector advances one word; its underline opens from the leading edge.', ['Release', 'Step', 'Identify'], [
+export const nextWord = motion(T.settle, 'The marker hops forward to the next word and underlines it.', ['Release', 'Step', 'Identify'], [
   actor('next-word-selector', CURSOR.origin, [
     pose(T.rest, P.rest), pose(T.load, P.loaded), pose(T.release, P.lifted, ease.accelerate),
     pose(T.arrive, P.over, ease.settle), pose(T.seat, P.seated), pose(T.return, P.seated, ease.smooth), pose(T.settle, P.rest),

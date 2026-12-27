@@ -1,12 +1,14 @@
 import {useEffect,useRef,type RefObject} from 'react';
 import {studies,keyframesFor} from './choreography';
+import {SOFT_STUDY} from './soft/SoftArtwork';
 
 export function useChoreography(ref:RefObject<SVGSVGElement|null>,name:string,enabled:boolean,active:boolean,replayKey:number,speed:number,progress?:number,material?:string){
  const progressRef=useRef(progress);progressRef.current=progress;
  const seekRef=useRef<(progress?:number)=>void>(()=>{});
  const playRef=useRef<()=>void>(()=>{});
+ const activeRef=useRef(active);activeRef.current=active;
  useEffect(()=>{
-  const svg=ref.current,study=studies[name];
+  const svg=ref.current,study=material==='soft'?SOFT_STUDY:studies[name];
   if(!svg||!study||!enabled||typeof svg.animate!=='function')return;
   const media=matchMedia('(prefers-reduced-motion: reduce)');
   const target=svg.closest('.di-trigger')||svg;
@@ -16,27 +18,25 @@ export function useChoreography(ref:RefObject<SVGSVGElement|null>,name:string,en
   const play=()=>{
    if(disposed||media.matches||typeof progressRef.current==='number'||running.length||target.matches(':disabled,[aria-disabled="true"]'))return;
    svg.dataset.playing='true';
-   running=study.tracks.flatMap(track=>{
-    const element=svg.querySelector<SVGElement>(`[data-part="${track.part}"]`);
-    return element?[element.animate(keyframesFor(study,track),{duration:study.duration/Math.max(.1,speed),fill:'both',easing:'linear'})]:[];
-   });
+   // A raised part is several shapes on one track: its face, each step of its wall, and the gaps it cuts.
+   running=study.tracks.flatMap(track=>Array.from(svg.querySelectorAll<SVGElement>(`[data-part="${track.part}"]`),
+    element=>element.animate(keyframesFor(study,track),{duration:study.duration/Math.max(.1,speed),fill:'both',easing:'linear'})));
    const batch=running;
    Promise.allSettled(batch.map(a=>a.finished)).then(()=>{
     if(running!==batch)return;
     // Cancel only after every part reaches its resting frame; no exit snapping.
     cancel();
+    if(studies[name].loops&&activeRef.current)play();
    });
   };
   seekRef.current=(position)=>{
    cancel();
    if(position===undefined||media.matches)return;
-   running=study.tracks.flatMap(track=>{
-    const element=svg.querySelector<SVGElement>(`[data-part="${track.part}"]`);
-    if(!element)return [];
+   running=study.tracks.flatMap(track=>Array.from(svg.querySelectorAll<SVGElement>(`[data-part="${track.part}"]`),element=>{
     const animation=element.animate(keyframesFor(study,track),{duration:study.duration,fill:'both',easing:'linear'});
     animation.pause();animation.currentTime=Math.min(1,Math.max(0,position))*study.duration;
-    return [animation];
-   });
+    return animation;
+   }));
   };
   playRef.current=play;
   const pointer=(event:Event)=>{if((event as PointerEvent).pointerType!=='touch')play();};

@@ -19,9 +19,11 @@ Every component forwards its SVG ref and accepts standard SVG attributes, includ
 | Prop | Default | Behavior |
 | --- | --- | --- |
 | size | 24 | Width and height. Number or CSS-compatible string. |
-| texture | dither | dither, solid, or outline. |
+| texture | dither | color, soft, dither, or solid. color draws raised parts in the kit’s palettes. soft draws light lines over a pale tint in the same palettes, for 16 to 24px. The others draw one ink, your text color. |
+| palette | undefined | The lead palette in color and soft: iris, tide, moss, phosphor, ember, riso or ash. Leave it out and each icon uses its own. |
+| appearance | inherit | Which page a colored icon is on: inherit, light, or dark. inherit reads the text color around the icon. |
 | animate | true | Enable one-shot gestures. false also overrides active and replay. |
-| active | false | Play when this becomes true. Set false before triggering true again. |
+| active | false | Play when this becomes true. Set false before triggering true again. Loading and Refresh repeat while it is true, then finish the turn they are in. |
 | replayKey | 0 | Change this number to request another gesture. Retriggers during playback are ignored. |
 | speed | 1 | Playback rate. 0.5 is half speed; use a positive number. |
 | progress | undefined | A normalized frame from 0 to 1. Omit to restore interaction. |

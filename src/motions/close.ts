@@ -22,7 +22,7 @@ const STROKE={origin:'12px 12px',rest:'translateX(0px)',prepare:'translateX(-1.2
 const SWEEP='cubic-bezier(.2,.65,.25,1)';
 const T=CLOSE_TIMING;
 const upper=[pose(T.rest,STROKE.rest),pose(T.markStart,STROKE.rest),pose(T.crossStart,STROKE.prepare,SWEEP),pose(T.cross,STROKE.mark),pose(T.home,STROKE.rest),pose(T.settle,STROKE.rest)];
-export const close=motion(T.settle,'One stroke. Cross it out.',['Mark','Cross','Resolve'],[
+export const close=motion(T.settle,'The first stroke sweeps across, and the second cuts through it.',['Mark','Cross','Resolve'],[
  actor('close-down',STROKE.origin,[pose(T.rest,STROKE.rest),pose(T.markStart,STROKE.prepare,SWEEP),pose(T.mark,STROKE.mark),pose(T.firstRest,STROKE.rest),pose(T.settle,STROKE.rest)]),
  actor('close-up',STROKE.origin,upper),
  actor('close-occlusion',STROKE.origin,upper),

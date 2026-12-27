@@ -53,7 +53,7 @@ const TRACE={origin:'17.7px 8.5px',samples:64};
 const cornerSamples=ROUTE.slice(0,-1).map((_,i)=>ROUTE.slice(0,i+1).reduce((sum,s)=>sum+s.weight,0)/ROUTE_WEIGHT);
 const traceSamples=[...new Set([...Array.from({length:TRACE.samples+1},(_,i)=>i/TRACE.samples),...cornerSamples])].sort((a,b)=>a-b);
 const transferFrames=traceSamples.map(t=>{const [x,y]=embeddingPoint(t);return {...light(TIMING.depart+(TIMING.arrive-TIMING.depart)*t,.9,`translate(${x-17.7}px,${y-8.5}px)`),easing:'linear'};});
-export const embeddingLookup=motion(TIMING.settle,'Address one row. Read its vector.',['Address','Select','Read'],[
+export const embeddingLookup=motion(TIMING.settle,'One table row highlights and sends its vector out.',['Address','Select','Read'],[
  actor('embedding-address',TOKEN.origin,[pose(TIMING.rest,TOKEN.rest),pose(TIMING.prepare,TOKEN.pickup),pose(TIMING.address,TOKEN.contact),pose(TIMING.clear,TOKEN.contact),pose(TIMING.home,TOKEN.rest),pose(TIMING.settle,TOKEN.rest)]),
  ...[TIMING.first,TIMING.second,TIMING.third].map((at,i)=>actor(`embedding-component-${i}`,`${EMBEDDING_CELLS[i]+1.3}px 8.5px`,[light(TIMING.rest,0,'scale(.85)'),light(at-70,0,'scale(.85)'),light(at,.85,'scale(1)'),light(TIMING.arrive,.2,'scale(1)'),light(TIMING.clear,0,'scale(1)'),light(TIMING.settle,0,'scale(.85)')])),
  actor('embedding-transfer',TRACE.origin,[light(TIMING.rest,0,'translate(0px,0px)'),light(TIMING.third,0,'translate(0px,0px)'),...transferFrames,light(TIMING.answer,0,'translate(0px,11.5px)'),light(TIMING.settle,0,'translate(0px,0px)')]),

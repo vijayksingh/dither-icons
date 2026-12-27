@@ -24,11 +24,8 @@ const TIMING={
 };
 export const EXIT_ART={
  frame:'M11.6 3.8H5.1a1.3 1.3 0 0 0-1.3 1.3v13.8a1.3 1.3 0 0 0 1.3 1.3h6.5v-1.4H5.2V5.2h6.4Z',
- frameLine:'M11.6 4.5H5.1a.6.6 0 0 0-.6.6v13.8a.6.6 0 0 0 .6.6h6.5',
  leaf:'M5.2 5.2h5.4v13.6H5.2Z',
- leafLine:'M5.75 5.75h4.3v12.5h-4.3Z',
  arrow:'M10.1 11.3h6.8l-1.85-1.85a.7.7 0 0 1 .99-.99l3.05 3.05a.7.7 0 0 1 0 .98l-3.05 3.05a.7.7 0 0 1-.99-.99l1.85-1.85h-6.8Z',
- arrowLine:'M10.1 12h8.5M15.55 8.95 18.6 12l-3.05 3.05',
  upper:'M12.4 9.2l.65-.45',lower:'M12.4 14.8l.65.45',
 };
 export const EXIT_DOOR={origin:'5.2px 12px',rest:'matrix(1,0,0,1,0,0)',pickup:'matrix(.96,.012,0,1,0,0)',open:'matrix(.58,.13,0,1,0,0)'};

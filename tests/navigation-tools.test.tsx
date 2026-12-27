@@ -15,7 +15,7 @@ test('Back retains the full left contour, clears the viewBox, and registers only
  const arrival=arrowLeft.tracks.find(t=>t.part==='back-arrival')!;
  assert.ok(arrival.frames.filter(f=>f.at<=BACK_TIMING.arrive).every(f=>f.opacity===0));
  assert.match(BACK_ART.arrow,/5 12h15/,'left tip and shaft start share one location');
- for(const texture of ['dither','solid','outline'] as const)assert.ok(renderToStaticMarkup(<library.ArrowLeftIcon texture={texture}/>).includes(`d="${BACK_ART.arrow}"`));
+ for(const texture of ['dither','solid'] as const)assert.ok(renderToStaticMarkup(<library.ArrowLeftIcon texture={texture}/>).includes(`d="${BACK_ART.arrow}"`));
 });
 
 test('History rewinds geared hands inside a stationary ring and finishes light at its attached head',()=>{

@@ -1,4 +1,5 @@
-import {MaterialPath} from './OutlineMaterial';
+import {Under} from './color/Raised';
+import {MaterialPath, Cut} from './MaterialShape';
 import {useId} from 'react';
 import type {Draw} from './ExtendedArtwork';
 import {FOLDER_ART} from './motions/folder';
@@ -6,7 +7,7 @@ import {FILE_ART} from './motions/file';
 import {COPY_ART} from './motions/copy';
 import {TRASH_ART} from './motions/trash';
 
-type Props={name:string;draw:Draw;texture:'dither'|'solid'|'outline'};
+type Props={name:string;draw:Draw;texture:'dither'|'solid'};
 const line=(d:string,width=.55)=><MaterialPath d={d} fill="none" stroke="currentColor" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round"/>;
 const accent=(part:string,d:string,width=.55)=><g data-part={part} opacity="0">{line(d,width)}</g>;
 
@@ -23,7 +24,7 @@ export function FileArtwork({name,draw,texture}:Props){
     return <>
       <defs>{occluders.map(({key,path})=><mask key={key} id={`${id}-${key}`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
         <rect width="24" height="24" fill="white"/>
-        <g data-part={`${key}-occlusion`}><path d={path} fill="black" stroke="black" strokeWidth={FOLDER_ART.separation} strokeLinejoin="round"/></g>
+        <g data-part={`${key}-occlusion`}><Cut as="path" d={path} fill="black" stroke="black" strokeWidth={FOLDER_ART.separation} strokeLinejoin="round"/></g>
       </mask>)}</defs>
       <g mask={`url(#${id}-cover)`}>
         <g mask={`url(#${id}-front)`}>
@@ -39,9 +40,10 @@ export function FileArtwork({name,draw,texture}:Props){
   if(name==='file')return <>
     <defs><mask id={`${id}-fold`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
       <rect width="24" height="24" fill="white"/>
-      <g data-part="fold-occlusion"><path d={FILE_ART.fold} fill="black" stroke="black" strokeWidth={FILE_ART.separation}/></g>
+      <g data-part="fold-occlusion"><Cut as="path" d={FILE_ART.fold} fill="black" stroke="black" strokeWidth={FILE_ART.separation}/></g>
     </mask></defs>
     {draw(FILE_ART.page+(texture==='solid'?FILE_ART.cutouts:''))}
+    <Under d="M13 2.1H14.6L19.9 7.4V9H13Z" ink="tide" tone={.4}/>
     <g mask={`url(#${id}-fold)`} opacity=".58">{draw(FILE_ART.underside)}</g>
     {texture!=='solid'&&<g opacity=".4">{line(FILE_ART.lines,.6)}</g>}
     <g opacity=".45">{line(FILE_ART.crease,.5)}</g>
@@ -52,9 +54,9 @@ export function FileArtwork({name,draw,texture}:Props){
   if(name==='copy')return <>
     <defs><mask id={`${id}-duplicate`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
       <rect width="24" height="24" fill="white"/>
-      <g data-part="duplicate-occlusion"><path d={COPY_ART.sheet} fill="black" stroke="black" strokeWidth={COPY_ART.separation}/></g>
+      <g data-part="duplicate-occlusion"><Cut as="path" d={COPY_ART.sheet} fill="black" stroke="black" strokeWidth={COPY_ART.separation}/></g>
     </mask></defs>
-    <g mask={`url(#${id}-duplicate)`}><g transform={COPY_ART.sourceOffset} opacity=".5">{draw(COPY_ART.sheet)}</g></g>
+    <g mask={`url(#${id}-duplicate)`}><g transform={COPY_ART.sourceOffset} opacity=".5">{draw(COPY_ART.sheet+' ')}</g></g>
     {accent('source-glint',COPY_ART.sourceMark,.55)}
     <g data-part="duplicate">{draw(COPY_ART.sheet)}{accent('duplicate-edge',COPY_ART.edge,.55)}</g>
     {accent('registration-right',COPY_ART.rightMark,.6)}

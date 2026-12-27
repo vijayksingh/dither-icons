@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "package": "@unlocalhosted/dither-icons",
-  "version": "0.2.6",
-  "count": 89,
+  "version": "0.3.0",
+  "count": 298,
   "license": "MIT",
   "installation": {
     "publishedToNpm": true,
@@ -12,15 +12,17 @@
     }
   },
   "textures": [
+    "color",
+    "soft",
     "dither",
-    "solid",
-    "outline"
+    "solid"
   ],
   "sizing": {
     "viewBox": "0 0 24 24",
     "default": 24,
     "ditherRecommendedMinimum": 48,
-    "compactRecommendation": "solid or outline"
+    "compactRecommendation": "soft",
+    "compactOneInkRecommendation": "solid"
   },
   "icons": [
     {
@@ -32,7 +34,7 @@
       "keywords": [],
       "page": "/icons/bell",
       "motion": {
-        "caption": "The shell swings; the clapper follows.",
+        "caption": "The bell rocks side to side with the clapper trailing behind.",
         "durationMs": 940,
         "stages": [
           "Anticipate",
@@ -158,7 +160,7 @@
       "keywords": [],
       "page": "/icons/close",
       "motion": {
-        "caption": "One stroke. Cross it out.",
+        "caption": "The first stroke sweeps across, and the second cuts through it.",
         "durationMs": 820,
         "stages": [
           "Mark",
@@ -194,7 +196,7 @@
       "keywords": [],
       "page": "/icons/arrow-right",
       "motion": {
-        "caption": "The head leads. The tail holds its place.",
+        "caption": "The arrowhead shifts forward first while the tail stays put.",
         "durationMs": 900,
         "stages": [
           "Draw back",
@@ -248,7 +250,7 @@
       "keywords": [],
       "page": "/icons/download",
       "motion": {
-        "caption": "The arrow leads. The tray catches.",
+        "caption": "The arrow falls downward into the waiting tray.",
         "durationMs": 1120,
         "stages": [
           "Lift",
@@ -302,7 +304,7 @@
       "keywords": [],
       "page": "/icons/file",
       "motion": {
-        "caption": "A held crease. Light follows the curl.",
+        "caption": "The page corner folds back as a highlight sweeps across it.",
         "durationMs": 1160,
         "stages": [
           "Gather",
@@ -428,7 +430,7 @@
       "keywords": [],
       "page": "/icons/lock",
       "motion": {
-        "caption": "Give it a shake. It stays locked.",
+        "caption": "The lock rattles side to side without opening.",
         "durationMs": 1080,
         "stages": [
           "Test",
@@ -524,7 +526,7 @@
       "keywords": [],
       "page": "/icons/volume",
       "motion": {
-        "caption": "A pulse at the source. A widening echo.",
+        "caption": "Sound waves ripple outward from the speaker.",
         "durationMs": 1280,
         "stages": [
           "Source",
@@ -596,7 +598,7 @@
       "keywords": [],
       "page": "/icons/terminal",
       "motion": {
-        "caption": "A command is typed and submitted; a response follows.",
+        "caption": "A command types out, submits, and gets a response right back.",
         "durationMs": 1560,
         "stages": [
           "Type",
@@ -632,7 +634,7 @@
       "keywords": [],
       "page": "/icons/cpu",
       "motion": {
-        "caption": "Load the register. Clock it. Send the result.",
+        "caption": "Data loads into the register, the clock pulses, and the output leaves.",
         "durationMs": 1640,
         "stages": [
           "Load",
@@ -740,7 +742,7 @@
       "keywords": [],
       "page": "/icons/target",
       "motion": {
-        "caption": "Draw back. Find the center.",
+        "caption": "The dart pulls back briefly and strikes the center.",
         "durationMs": 1260,
         "stages": [
           "Aim",
@@ -776,7 +778,7 @@
       "keywords": [],
       "page": "/icons/tensor",
       "motion": {
-        "caption": "One slice. Its cell order stays intact.",
+        "caption": "A single slice pulls out cleanly while its cells keep their order.",
         "durationMs": 1400,
         "stages": [
           "Select",
@@ -794,7 +796,7 @@
       "keywords": [],
       "page": "/icons/network",
       "motion": {
-        "caption": "Two inputs meet. One output answers.",
+        "caption": "Signals from two inputs converge and fire a single output.",
         "durationMs": 1380,
         "stages": [
           "Receive",
@@ -812,7 +814,7 @@
       "keywords": [],
       "page": "/icons/checkpoint",
       "motion": {
-        "caption": "The state marker seats before its retainer closes.",
+        "caption": "The marker settles in as the clip shuts around it.",
         "durationMs": 1320,
         "stages": [
           "Receive",
@@ -920,7 +922,7 @@
       "keywords": [],
       "page": "/icons/sigma",
       "motion": {
-        "caption": "Terms gather at the operator before a result leaves.",
+        "caption": "Individual terms flow into the sigma symbol and exit as one total.",
         "durationMs": 1520,
         "stages": [
           "Gather",
@@ -938,7 +940,7 @@
       "keywords": [],
       "page": "/icons/bug",
       "motion": {
-        "caption": "Follow the trace. Find the fault.",
+        "caption": "A signal traces its way straight to the fault.",
         "durationMs": 1320,
         "stages": [
           "Feel",
@@ -1192,7 +1194,7 @@
       ],
       "page": "/icons/tokenize",
       "motion": {
-        "caption": "Find the boundaries. Keep the order.",
+        "caption": "The text breaks cleanly at token boundaries without reordering.",
         "durationMs": 1420,
         "stages": [
           "Read",
@@ -1216,7 +1218,7 @@
       ],
       "page": "/icons/embedding-lookup",
       "motion": {
-        "caption": "Address one row. Read its vector.",
+        "caption": "One table row highlights and sends its vector out.",
         "durationMs": 1520,
         "stages": [
           "Address",
@@ -1240,7 +1242,7 @@
       ],
       "page": "/icons/attention-focus",
       "motion": {
-        "caption": "Compare every key. Focus the relation.",
+        "caption": "A single query scans across the keys, lighting up the strongest match.",
         "durationMs": 1460,
         "stages": [
           "Query",
@@ -1264,7 +1266,7 @@
       ],
       "page": "/icons/batch-sampling",
       "motion": {
-        "caption": "Take a subset. Keep the source.",
+        "caption": "A handful of items are sampled out while the full batch stays intact.",
         "durationMs": 1540,
         "stages": [
           "Mark",
@@ -1288,7 +1290,7 @@
       ],
       "page": "/icons/save-preferences",
       "motion": {
-        "caption": "The write indicator finishes before the shutter closes.",
+        "caption": "An indicator confirms the save finished before the shutter slides shut.",
         "durationMs": 1380,
         "stages": [
           "Open",
@@ -1384,7 +1386,7 @@
       ],
       "page": "/icons/arrow-left",
       "motion": {
-        "caption": "Return to where you came from.",
+        "caption": "The arrow pulls back briefly before gliding left.",
         "durationMs": 1140,
         "stages": [
           "Recall",
@@ -1483,7 +1485,7 @@
       ],
       "page": "/icons/reading-focus",
       "motion": {
-        "caption": "The timer engages; its margin marker advances to the next line.",
+        "caption": "The timer ticks into motion as the marker advances to the next line.",
         "durationMs": 1240,
         "stages": [
           "Engage",
@@ -1509,7 +1511,7 @@
       ],
       "page": "/icons/start-at-text",
       "motion": {
-        "caption": "The caret selects a sentence; its first word is underlined.",
+        "caption": "The caret drops onto a sentence and underlines its opening word.",
         "durationMs": 1120,
         "stages": [
           "Place",
@@ -1535,7 +1537,7 @@
       ],
       "page": "/icons/listen",
       "motion": {
-        "caption": "A line is read on the page; the two sound arcs answer outward.",
+        "caption": "A line of text lights up and sends out two expanding sound arcs.",
         "durationMs": 1220,
         "stages": [
           "Read",
@@ -1561,7 +1563,7 @@
       ],
       "page": "/icons/read-aloud",
       "motion": {
-        "caption": "The microphone receives speech; the transcript below responds word by word.",
+        "caption": "The microphone captures speech as words light up underneath one at a time.",
         "durationMs": 1340,
         "stages": [
           "Receive",
@@ -1586,7 +1588,7 @@
       ],
       "page": "/icons/drag-handle",
       "motion": {
-        "caption": "The grip snaps back into its stops; both yield before the rebound.",
+        "caption": "The grip pulls tight, flexes slightly, and rebounds into place.",
         "durationMs": 700,
         "stages": [
           "Pull",
@@ -1612,7 +1614,7 @@
       ],
       "page": "/icons/skip-block",
       "motion": {
-        "caption": "The margin bracket bypasses one text block and settles beside the next.",
+        "caption": "The bracket jumps past one block of text and settles beside the next.",
         "durationMs": 1380,
         "stages": [
           "Withdraw",
@@ -1663,7 +1665,7 @@
       ],
       "page": "/icons/headphones",
       "motion": {
-        "caption": "The earcups seat inward; their drivers answer inside the fixed headband.",
+        "caption": "Both earcups press inward as sound lights up inside them.",
         "durationMs": 1260,
         "stages": [
           "Seat",
@@ -1689,7 +1691,7 @@
       ],
       "page": "/icons/reading-pace",
       "motion": {
-        "caption": "The pace thumb clicks into a detent; two words answer in sequence.",
+        "caption": "The pace knob snaps into position, then two words light up one after another.",
         "durationMs": 980,
         "stages": [
           "Adjust",
@@ -1717,7 +1719,7 @@
       ],
       "page": "/icons/reader-path",
       "motion": {
-        "caption": "The gate selects the main column; the aside stays beside it.",
+        "caption": "The switch directs focus to the main column while the aside stays beside it.",
         "durationMs": 980,
         "stages": [
           "Route",
@@ -1743,7 +1745,7 @@
       ],
       "page": "/icons/previous-word",
       "motion": {
-        "caption": "The selector lifts and steps back one word; that word is underlined.",
+        "caption": "The marker jumps back to the previous word and underlines it.",
         "durationMs": 860,
         "stages": [
           "Release",
@@ -1769,7 +1771,7 @@
       ],
       "page": "/icons/next-word",
       "motion": {
-        "caption": "The selector advances one word; its underline opens from the leading edge.",
+        "caption": "The marker hops forward to the next word and underlines it.",
         "durationMs": 780,
         "stages": [
           "Release",
@@ -1794,7 +1796,7 @@
       ],
       "page": "/icons/simplify",
       "motion": {
-        "caption": "Subordinate text folds into a stable reading spine.",
+        "caption": "Extra lines fold inward, leaving only the core lines behind.",
         "durationMs": 1080,
         "stages": [
           "Fold",
@@ -1819,7 +1821,7 @@
       ],
       "page": "/icons/tighten",
       "motion": {
-        "caption": "Ordered word units compress into a shorter text block.",
+        "caption": "The margins pull inward, packing the words into a tighter block.",
         "durationMs": 1040,
         "stages": [
           "Compress",
@@ -1844,7 +1846,7 @@
       ],
       "page": "/icons/vivid",
       "motion": {
-        "caption": "A focus word gains weight and grows one attached ink swash.",
+        "caption": "One word thickens in weight, and a small ink swash extends out from its end.",
         "durationMs": 1040,
         "stages": [
           "Focus",
@@ -1869,12 +1871,5071 @@
       ],
       "page": "/icons/transform-scope",
       "motion": {
-        "caption": "The selected-passage lens corners travel to the page boundary and return.",
+        "caption": "The selection corners expand from the passage out to the full page and return.",
         "durationMs": 1040,
         "stages": [
           "Frame",
           "Expand",
           "Return"
+        ]
+      }
+    },
+    {
+      "name": "chart-line",
+      "component": "ChartLineIcon",
+      "label": "Line Chart",
+      "category": "Charts",
+      "description": "Look back along a line to an earlier value.",
+      "keywords": [
+        "graph",
+        "trend",
+        "time series",
+        "crosshair",
+        "area",
+        "analytics"
+      ],
+      "page": "/icons/chart-line",
+      "motion": {
+        "caption": "A crosshair slides back along the line to an earlier peak.",
+        "durationMs": 1420,
+        "stages": [
+          "Grip",
+          "Look back",
+          "Read"
+        ]
+      }
+    },
+    {
+      "name": "chart-donut",
+      "component": "ChartDonutIcon",
+      "label": "Donut Chart",
+      "category": "Charts",
+      "description": "Pull one share out of the whole.",
+      "keywords": [
+        "graph",
+        "pie",
+        "share",
+        "percentage",
+        "breakdown",
+        "segment"
+      ],
+      "page": "/icons/chart-donut",
+      "motion": {
+        "caption": "One share slides out of the ring and its place is measured.",
+        "durationMs": 1420,
+        "stages": [
+          "Pick",
+          "Pull out",
+          "Measure"
+        ]
+      }
+    },
+    {
+      "name": "chart-scatter",
+      "component": "ChartScatterIcon",
+      "label": "Scatter Chart",
+      "category": "Charts",
+      "description": "Find the trend in a set of points.",
+      "keywords": [
+        "graph",
+        "plot",
+        "points",
+        "correlation",
+        "trend line",
+        "clusters"
+      ],
+      "page": "/icons/chart-scatter",
+      "motion": {
+        "caption": "A trend line crosses the points and shows how far each one is from it.",
+        "durationMs": 1380,
+        "stages": [
+          "Start",
+          "Fit",
+          "Compare"
+        ]
+      }
+    },
+    {
+      "name": "chart-radar",
+      "component": "ChartRadarIcon",
+      "label": "Radar Chart",
+      "category": "Charts",
+      "description": "Compare several values of one thing on their own spokes.",
+      "keywords": [
+        "graph",
+        "spider chart",
+        "profile",
+        "skills",
+        "compare",
+        "attributes"
+      ],
+      "page": "/icons/chart-radar",
+      "motion": {
+        "caption": "Five readings leave the center together and stop at their own values.",
+        "durationMs": 1320,
+        "stages": [
+          "Gather",
+          "Travel",
+          "Join"
+        ]
+      }
+    },
+    {
+      "name": "undo",
+      "component": "UndoIcon",
+      "label": "Undo",
+      "category": "Editing",
+      "description": "Take back the last change.",
+      "keywords": [
+        "take back",
+        "revert",
+        "previous step",
+        "edit",
+        "command z"
+      ],
+      "page": "/icons/undo",
+      "motion": {
+        "caption": "The stroke lifts away from its tail to the arrowhead.",
+        "durationMs": 1300,
+        "stages": [
+          "Grip",
+          "Lift",
+          "Step back"
+        ]
+      }
+    },
+    {
+      "name": "redo",
+      "component": "RedoIcon",
+      "label": "Redo",
+      "category": "Editing",
+      "description": "Put back a change that was undone.",
+      "keywords": [
+        "repeat",
+        "restore",
+        "next step",
+        "edit"
+      ],
+      "page": "/icons/redo",
+      "motion": {
+        "caption": "The stroke is laid down again and pushes the arrowhead forward.",
+        "durationMs": 1140,
+        "stages": [
+          "Clear",
+          "Lay down",
+          "Push on"
+        ]
+      }
+    },
+    {
+      "name": "shuffle",
+      "component": "ShuffleIcon",
+      "label": "Shuffle",
+      "category": "Editing",
+      "description": "Change the order and keep everything.",
+      "keywords": [
+        "random",
+        "mix",
+        "swap",
+        "reorder",
+        "variation"
+      ],
+      "page": "/icons/shuffle",
+      "motion": {
+        "caption": "A disc and a block cross over and trade places.",
+        "durationMs": 1420,
+        "stages": [
+          "Lean",
+          "Cross",
+          "Trade"
+        ]
+      }
+    },
+    {
+      "name": "crop",
+      "component": "CropIcon",
+      "label": "Crop",
+      "category": "Editing",
+      "description": "Frame a smaller part of a picture.",
+      "keywords": [
+        "trim",
+        "frame",
+        "format",
+        "aspect ratio",
+        "resize",
+        "artboard"
+      ],
+      "page": "/icons/crop",
+      "motion": {
+        "caption": "Two corners close in and frame a smaller part of the picture.",
+        "durationMs": 1380,
+        "stages": [
+          "Aim",
+          "Close in",
+          "Frame"
+        ]
+      }
+    },
+    {
+      "name": "palette",
+      "component": "PaletteIcon",
+      "label": "Palette",
+      "category": "Editing",
+      "description": "Pick from a set of colors.",
+      "keywords": [
+        "color",
+        "colors",
+        "swatches",
+        "theme",
+        "swatch book"
+      ],
+      "page": "/icons/palette",
+      "motion": {
+        "caption": "The color cards fold together and fan back out.",
+        "durationMs": 1260,
+        "stages": [
+          "Fold",
+          "Fan",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "image",
+      "component": "ImageIcon",
+      "label": "Image",
+      "category": "Media",
+      "description": "A picture in a frame.",
+      "keywords": [
+        "picture",
+        "photo",
+        "upload picture",
+        "gallery",
+        "landscape"
+      ],
+      "page": "/icons/image",
+      "motion": {
+        "caption": "The sun drops behind the hills and rises again.",
+        "durationMs": 1320,
+        "stages": [
+          "Set",
+          "Rise",
+          "Shine"
+        ]
+      }
+    },
+    {
+      "name": "filter",
+      "component": "FilterIcon",
+      "label": "Filter",
+      "category": "Interface",
+      "description": "Let through only what matches.",
+      "keywords": [
+        "funnel",
+        "narrow down",
+        "category",
+        "refine",
+        "sort"
+      ],
+      "page": "/icons/filter",
+      "motion": {
+        "caption": "Three balls drop into the funnel and only one comes through.",
+        "durationMs": 1300,
+        "stages": [
+          "Drop",
+          "Sort",
+          "Pass"
+        ]
+      }
+    },
+    {
+      "name": "presets",
+      "component": "PresetsIcon",
+      "label": "Presets",
+      "category": "Interface",
+      "description": "Choose one of several ready-made settings.",
+      "keywords": [
+        "templates",
+        "grid",
+        "options",
+        "ready-made",
+        "choose one"
+      ],
+      "page": "/icons/presets",
+      "motion": {
+        "caption": "One key goes down and the last one chosen pops back up.",
+        "durationMs": 1220,
+        "stages": [
+          "Press",
+          "Release",
+          "Hold"
+        ]
+      }
+    },
+    {
+      "name": "agent",
+      "component": "AgentIcon",
+      "label": "Agent",
+      "category": "Agents",
+      "description": "A small robot’s head.",
+      "keywords": [
+        "subagent",
+        "robot",
+        "bot",
+        "assistant",
+        "worker"
+      ],
+      "page": "/icons/agent",
+      "motion": {
+        "caption": "The robot looks left, looks right and blinks.",
+        "durationMs": 1360,
+        "stages": [
+          "Look left",
+          "Look right",
+          "Blink"
+        ]
+      }
+    },
+    {
+      "name": "thinking",
+      "component": "ThinkingIcon",
+      "label": "Thinking",
+      "category": "Agents",
+      "description": "A puzzle being worked out in a cloud.",
+      "keywords": [
+        "reasoning",
+        "thought",
+        "plan",
+        "puzzle",
+        "working it out"
+      ],
+      "page": "/icons/thinking",
+      "motion": {
+        "caption": "The tiles slide round the gap until they fit again.",
+        "durationMs": 1380,
+        "stages": [
+          "Slide",
+          "Turn over",
+          "Fit"
+        ]
+      }
+    },
+    {
+      "name": "waiting",
+      "component": "WaitingIcon",
+      "label": "Waiting",
+      "category": "Agents",
+      "description": "An hourglass.",
+      "keywords": [
+        "pending",
+        "queued",
+        "blocked",
+        "hourglass",
+        "sleep"
+      ],
+      "page": "/icons/waiting",
+      "motion": {
+        "caption": "The sand runs through and the glass is turned over.",
+        "durationMs": 1360,
+        "stages": [
+          "Run",
+          "Run out",
+          "Turn over"
+        ]
+      }
+    },
+    {
+      "name": "hand-off",
+      "component": "HandOffIcon",
+      "label": "Hand-off",
+      "category": "Agents",
+      "description": "One agent passes a box to another.",
+      "keywords": [
+        "delegate",
+        "handover",
+        "message",
+        "send",
+        "subagent",
+        "transfer"
+      ],
+      "page": "/icons/hand-off",
+      "motion": {
+        "caption": "The box flies from one agent to the other and back.",
+        "durationMs": 1420,
+        "stages": [
+          "Toss",
+          "Catch",
+          "Return"
+        ]
+      }
+    },
+    {
+      "name": "read-file",
+      "component": "ReadFileIcon",
+      "label": "Read File",
+      "category": "Agents",
+      "description": "Glasses on a page.",
+      "keywords": [
+        "read",
+        "open file",
+        "glasses",
+        "view"
+      ],
+      "page": "/icons/read-file",
+      "motion": {
+        "caption": "The glasses follow one line, then the next.",
+        "durationMs": 1400,
+        "stages": [
+          "Look up",
+          "First line",
+          "Next line"
+        ]
+      }
+    },
+    {
+      "name": "write-file",
+      "component": "WriteFileIcon",
+      "label": "Write File",
+      "category": "Agents",
+      "description": "A pencil on a page.",
+      "keywords": [
+        "write",
+        "create file",
+        "pencil",
+        "compose",
+        "save"
+      ],
+      "page": "/icons/write-file",
+      "motion": {
+        "caption": "The pencil writes a line from left to right.",
+        "durationMs": 1340,
+        "stages": [
+          "Lift",
+          "Write",
+          "Rest"
+        ]
+      }
+    },
+    {
+      "name": "edit-file",
+      "component": "EditFileIcon",
+      "label": "Edit File",
+      "category": "Agents",
+      "description": "An old line and a new one on a page.",
+      "keywords": [
+        "edit",
+        "diff",
+        "replace",
+        "change",
+        "patch"
+      ],
+      "page": "/icons/edit-file",
+      "motion": {
+        "caption": "The new line pushes the old one off the page.",
+        "durationMs": 1360,
+        "stages": [
+          "Step aside",
+          "Push out",
+          "Hold"
+        ]
+      }
+    },
+    {
+      "name": "browser",
+      "component": "BrowserIcon",
+      "label": "Browser",
+      "category": "Agents",
+      "description": "A window with a pointer on a button.",
+      "keywords": [
+        "web page",
+        "click",
+        "navigate",
+        "screenshot",
+        "playwright",
+        "chrome",
+        "computer use"
+      ],
+      "page": "/icons/browser",
+      "motion": {
+        "caption": "The pointer comes in, presses the button and lets go.",
+        "durationMs": 1300,
+        "stages": [
+          "Aim",
+          "Press",
+          "Let go"
+        ]
+      }
+    },
+    {
+      "name": "web-search",
+      "component": "WebSearchIcon",
+      "label": "Web Search",
+      "category": "Agents",
+      "description": "A lens over a globe.",
+      "keywords": [
+        "web fetch",
+        "internet",
+        "globe",
+        "look up",
+        "google"
+      ],
+      "page": "/icons/web-search",
+      "motion": {
+        "caption": "The world turns under the lens until something shows.",
+        "durationMs": 1420,
+        "stages": [
+          "Search",
+          "Pass",
+          "Find"
+        ]
+      }
+    },
+    {
+      "name": "plan",
+      "component": "PlanIcon",
+      "label": "Plan",
+      "category": "Agents",
+      "description": "A list on a clipboard.",
+      "keywords": [
+        "to-do",
+        "checklist",
+        "tasks",
+        "steps",
+        "update plan"
+      ],
+      "page": "/icons/plan",
+      "motion": {
+        "caption": "The ticks land one by one and the marker drops to the next line.",
+        "durationMs": 1300,
+        "stages": [
+          "Clear",
+          "Tick",
+          "Next"
+        ]
+      }
+    },
+    {
+      "name": "server",
+      "component": "ServerIcon",
+      "label": "Server",
+      "category": "Agents",
+      "description": "Two units of a rack, one with a prompt.",
+      "keywords": [
+        "ssh",
+        "remote",
+        "machine",
+        "host",
+        "vm",
+        "deploy"
+      ],
+      "page": "/icons/server",
+      "motion": {
+        "caption": "The cursor sends a line and the lights answer in turn.",
+        "durationMs": 1260,
+        "stages": [
+          "Type",
+          "Send",
+          "Answer"
+        ]
+      }
+    },
+    {
+      "name": "ask",
+      "component": "AskIcon",
+      "label": "Ask",
+      "category": "Agents",
+      "description": "A question in a speech bubble.",
+      "keywords": [
+        "question",
+        "clarify",
+        "choose",
+        "help",
+        "prompt the user"
+      ],
+      "page": "/icons/ask",
+      "motion": {
+        "caption": "The hook swings and its dot drops and bounces.",
+        "durationMs": 1240,
+        "stages": [
+          "Swing",
+          "Drop",
+          "Bounce"
+        ]
+      }
+    },
+    {
+      "name": "approve",
+      "component": "ApproveIcon",
+      "label": "Approve",
+      "category": "Agents",
+      "description": "A rubber stamp over a sheet with a check on it.",
+      "keywords": [
+        "accept",
+        "allow",
+        "go ahead",
+        "sign off",
+        "confirm",
+        "stamp",
+        "yes"
+      ],
+      "page": "/icons/approve",
+      "motion": {
+        "caption": "The stamp comes down on the sheet, lifts and leaves a check.",
+        "durationMs": 1320,
+        "stages": [
+          "Lift",
+          "Stamp",
+          "Leave the check"
+        ]
+      }
+    },
+    {
+      "name": "stop",
+      "component": "StopIcon",
+      "label": "Stop",
+      "category": "Agents",
+      "description": "A square key in a round housing.",
+      "keywords": [
+        "halt",
+        "cancel",
+        "interrupt",
+        "end",
+        "kill",
+        "abort"
+      ],
+      "page": "/icons/stop",
+      "motion": {
+        "caption": "The key is pressed into its housing and its light goes out.",
+        "durationMs": 1200,
+        "stages": [
+          "Press",
+          "Go dark",
+          "Come back"
+        ]
+      }
+    },
+    {
+      "name": "warning",
+      "component": "WarningIcon",
+      "label": "Warning",
+      "category": "Agents",
+      "description": "A triangular road sign on a post.",
+      "keywords": [
+        "caution",
+        "alert",
+        "attention",
+        "risk",
+        "careful",
+        "danger"
+      ],
+      "page": "/icons/warning",
+      "motion": {
+        "caption": "A pebble hits the sign and it rattles on its post until it stands still.",
+        "durationMs": 1260,
+        "stages": [
+          "Hit",
+          "Rattle",
+          "Stand still"
+        ]
+      }
+    },
+    {
+      "name": "permission",
+      "component": "PermissionIcon",
+      "label": "Permission",
+      "category": "Agents",
+      "description": "A shield with a keyhole, and a key.",
+      "keywords": [
+        "access",
+        "allow",
+        "grant",
+        "authorize",
+        "security",
+        "consent",
+        "scope"
+      ],
+      "page": "/icons/permission",
+      "motion": {
+        "caption": "The key goes in and turns, and light shows through the keyhole.",
+        "durationMs": 1380,
+        "stages": [
+          "Reach",
+          "Turn",
+          "Light"
+        ]
+      }
+    },
+    {
+      "name": "receipt",
+      "component": "ReceiptIcon",
+      "label": "Receipt",
+      "category": "Agents",
+      "description": "A till receipt with a torn edge.",
+      "keywords": [
+        "proof",
+        "evidence",
+        "summary",
+        "result",
+        "log",
+        "what it did"
+      ],
+      "page": "/icons/receipt",
+      "motion": {
+        "caption": "The receipt prints a few lines at a time and gets a check at the end.",
+        "durationMs": 1420,
+        "stages": [
+          "Print",
+          "Finish",
+          "Check"
+        ]
+      }
+    },
+    {
+      "name": "diff",
+      "component": "DiffIcon",
+      "label": "Diff",
+      "category": "Agents",
+      "description": "An old line and a new line, one over the other.",
+      "keywords": [
+        "compare",
+        "changes",
+        "patch",
+        "before and after",
+        "review",
+        "plus minus"
+      ],
+      "page": "/icons/diff",
+      "motion": {
+        "caption": "The new line is laid over the old one and the word that changed lights up.",
+        "durationMs": 1340,
+        "stages": [
+          "Line up",
+          "Compare",
+          "Part"
+        ]
+      }
+    },
+    {
+      "name": "build",
+      "component": "BuildIcon",
+      "label": "Build",
+      "category": "Agents",
+      "description": "A hammer over a wall of blocks.",
+      "keywords": [
+        "compile",
+        "make",
+        "construct",
+        "bundle",
+        "assemble",
+        "cargo",
+        "xcode"
+      ],
+      "page": "/icons/build",
+      "motion": {
+        "caption": "A block works loose and one blow puts it back in the wall.",
+        "durationMs": 1300,
+        "stages": [
+          "Come loose",
+          "Strike",
+          "Seat"
+        ]
+      }
+    },
+    {
+      "name": "branch",
+      "component": "BranchIcon",
+      "label": "Branch",
+      "category": "Agents",
+      "description": "A line with a second line leaving it.",
+      "keywords": [
+        "git branch",
+        "fork",
+        "split",
+        "checkout",
+        "worktree",
+        "feature"
+      ],
+      "page": "/icons/branch",
+      "motion": {
+        "caption": "A dot leaves the main line, runs up the second one and arrives.",
+        "durationMs": 1320,
+        "stages": [
+          "Leave",
+          "Run",
+          "Arrive"
+        ]
+      }
+    },
+    {
+      "name": "merge",
+      "component": "MergeIcon",
+      "label": "Merge",
+      "category": "Agents",
+      "description": "Two lines that become one.",
+      "keywords": [
+        "git merge",
+        "combine",
+        "join",
+        "pull request",
+        "land",
+        "bring together"
+      ],
+      "page": "/icons/merge",
+      "motion": {
+        "caption": "Two dots come up two lines, meet and arrive as one.",
+        "durationMs": 1320,
+        "stages": [
+          "Set off",
+          "Meet",
+          "Arrive"
+        ]
+      }
+    },
+    {
+      "name": "ship",
+      "component": "ShipIcon",
+      "label": "Ship",
+      "category": "Agents",
+      "description": "A rocket on its pad.",
+      "keywords": [
+        "launch",
+        "release",
+        "deploy",
+        "publish",
+        "rocket",
+        "go live"
+      ],
+      "page": "/icons/ship",
+      "motion": {
+        "caption": "The clamps let go and the rocket lifts off its flame.",
+        "durationMs": 1420,
+        "stages": [
+          "Let go",
+          "Lift off",
+          "Come back"
+        ]
+      }
+    },
+    {
+      "name": "context",
+      "component": "ContextIcon",
+      "label": "Context",
+      "category": "Agents",
+      "description": "A glass tank filled in layers, with a line marked on it.",
+      "keywords": [
+        "context window",
+        "tokens",
+        "usage",
+        "limit",
+        "full",
+        "capacity"
+      ],
+      "page": "/icons/context",
+      "motion": {
+        "caption": "The tank fills layer by layer and stops at the line.",
+        "durationMs": 1380,
+        "stages": [
+          "Drain",
+          "Fill",
+          "Reach the line"
+        ]
+      }
+    },
+    {
+      "name": "compact",
+      "component": "CompactIcon",
+      "label": "Compact",
+      "category": "Agents",
+      "description": "A press over a stack of sheets.",
+      "keywords": [
+        "compress",
+        "summarize",
+        "shrink",
+        "context",
+        "squeeze",
+        "condense"
+      ],
+      "page": "/icons/compact",
+      "motion": {
+        "caption": "The press comes down and the stack becomes one thin sheet.",
+        "durationMs": 1400,
+        "stages": [
+          "Turn",
+          "Press",
+          "Let go"
+        ]
+      }
+    },
+    {
+      "name": "memory",
+      "component": "MemoryIcon",
+      "label": "Memory",
+      "category": "Agents",
+      "description": "A drawer of index cards.",
+      "keywords": [
+        "remember",
+        "recall",
+        "notes",
+        "index",
+        "knowledge",
+        "store"
+      ],
+      "page": "/icons/memory",
+      "motion": {
+        "caption": "A card comes up, drops back into its place and the drawer settles.",
+        "durationMs": 1300,
+        "stages": [
+          "Lift",
+          "Drop",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "cost",
+      "component": "CostIcon",
+      "label": "Cost",
+      "category": "Agents",
+      "description": "A coin in the slot of a counter.",
+      "keywords": [
+        "price",
+        "spend",
+        "usage",
+        "tokens",
+        "billing",
+        "credits",
+        "money"
+      ],
+      "page": "/icons/cost",
+      "motion": {
+        "caption": "The coin drops in, the counter rolls and the next coin lands in the slot.",
+        "durationMs": 1380,
+        "stages": [
+          "Drop",
+          "Count",
+          "Next"
+        ]
+      }
+    },
+    {
+      "name": "tool",
+      "component": "ToolIcon",
+      "label": "Tool",
+      "category": "Agents",
+      "description": "A wrench on a nut.",
+      "keywords": [
+        "wrench",
+        "spanner",
+        "tool call",
+        "function",
+        "use",
+        "fix"
+      ],
+      "page": "/icons/tool",
+      "motion": {
+        "caption": "The wrench turns the nut, takes a new hold and turns it again.",
+        "durationMs": 1360,
+        "stages": [
+          "Turn",
+          "New hold",
+          "Turn again"
+        ]
+      }
+    },
+    {
+      "name": "connector",
+      "component": "ConnectorIcon",
+      "label": "Connector",
+      "category": "Agents",
+      "description": "A plug and a socket.",
+      "keywords": [
+        "mcp",
+        "plug",
+        "integration",
+        "connect",
+        "plugin",
+        "server",
+        "socket"
+      ],
+      "page": "/icons/connector",
+      "motion": {
+        "caption": "The plug goes into its socket and the light comes on.",
+        "durationMs": 1320,
+        "stages": [
+          "Draw back",
+          "Connect",
+          "Part"
+        ]
+      }
+    },
+    {
+      "name": "skill",
+      "component": "SkillIcon",
+      "label": "Skill",
+      "category": "Agents",
+      "description": "A folded recipe card with an egg on it and three steps.",
+      "keywords": [
+        "recipe",
+        "instructions",
+        "how to",
+        "ability",
+        "playbook",
+        "guide"
+      ],
+      "page": "/icons/skill",
+      "motion": {
+        "caption": "The card opens and its steps come up one after another.",
+        "durationMs": 1380,
+        "stages": [
+          "Close",
+          "Open",
+          "Step by step"
+        ]
+      }
+    },
+    {
+      "name": "find-in-files",
+      "component": "FindInFilesIcon",
+      "label": "Find in Files",
+      "category": "Agents",
+      "description": "A lens over lines of code.",
+      "keywords": [
+        "grep",
+        "search code",
+        "ripgrep",
+        "glob",
+        "find",
+        "codebase",
+        "match"
+      ],
+      "page": "/icons/find-in-files",
+      "motion": {
+        "caption": "The lens runs down the lines until one of them lights up.",
+        "durationMs": 1420,
+        "stages": [
+          "Look",
+          "Next line",
+          "Found"
+        ]
+      }
+    },
+    {
+      "name": "database",
+      "component": "DatabaseIcon",
+      "label": "Database",
+      "category": "Agents",
+      "description": "Three drums stacked up.",
+      "keywords": [
+        "sql",
+        "query",
+        "table",
+        "storage",
+        "rows",
+        "data"
+      ],
+      "page": "/icons/database",
+      "motion": {
+        "caption": "The middle drum turns, hands out a row and takes it back.",
+        "durationMs": 1340,
+        "stages": [
+          "Turn",
+          "Hand out",
+          "Take back"
+        ]
+      }
+    },
+    {
+      "name": "screenshot",
+      "component": "ScreenshotIcon",
+      "label": "Screenshot",
+      "category": "Agents",
+      "description": "A camera with a picture coming out of it.",
+      "keywords": [
+        "camera",
+        "capture",
+        "photo",
+        "snapshot",
+        "picture",
+        "screen"
+      ],
+      "page": "/icons/screenshot",
+      "motion": {
+        "caption": "The shutter closes, the flash goes and a picture slides out.",
+        "durationMs": 1380,
+        "stages": [
+          "Press",
+          "Flash",
+          "Slide out"
+        ]
+      }
+    },
+    {
+      "name": "subagents",
+      "component": "SubagentsIcon",
+      "label": "Subagents",
+      "category": "Agents",
+      "description": "A robot with two small ones beside it.",
+      "keywords": [
+        "agents",
+        "team",
+        "workers",
+        "parallel",
+        "delegate",
+        "swarm",
+        "spawn"
+      ],
+      "page": "/icons/subagents",
+      "motion": {
+        "caption": "Two small robots step out from behind the big one, first one side, then the other.",
+        "durationMs": 1400,
+        "stages": [
+          "Hide",
+          "Step out",
+          "Step out"
+        ]
+      }
+    },
+    {
+      "name": "trace",
+      "component": "TraceIcon",
+      "label": "Trace",
+      "category": "Agents",
+      "description": "Bars on a time axis.",
+      "keywords": [
+        "timeline",
+        "waterfall",
+        "spans",
+        "gantt",
+        "profile",
+        "observability",
+        "telemetry"
+      ],
+      "page": "/icons/trace",
+      "motion": {
+        "caption": "A line passes along the axis and draws each bar as it ran.",
+        "durationMs": 1360,
+        "stages": [
+          "Start",
+          "Run",
+          "Finish"
+        ]
+      }
+    },
+    {
+      "name": "watch",
+      "component": "WatchIcon",
+      "label": "Watch",
+      "category": "Agents",
+      "description": "A telescope on a stand.",
+      "keywords": [
+        "monitor",
+        "observe",
+        "lookout",
+        "wait for",
+        "poll",
+        "spyglass",
+        "follow"
+      ],
+      "page": "/icons/watch",
+      "motion": {
+        "caption": "The telescope sweeps across, stops, and something far away glints.",
+        "durationMs": 1360,
+        "stages": [
+          "Sweep",
+          "Stop",
+          "Glint"
+        ]
+      }
+    },
+    {
+      "name": "schedule",
+      "component": "ScheduleIcon",
+      "label": "Schedule",
+      "category": "Agents",
+      "description": "An alarm clock.",
+      "keywords": [
+        "cron",
+        "alarm",
+        "timer",
+        "routine",
+        "recurring",
+        "remind",
+        "every day"
+      ],
+      "page": "/icons/schedule",
+      "motion": {
+        "caption": "The hand comes round to the mark and the bells ring.",
+        "durationMs": 1360,
+        "stages": [
+          "Wind",
+          "Reach the mark",
+          "Ring"
+        ]
+      }
+    },
+    {
+      "name": "attach",
+      "component": "AttachIcon",
+      "label": "Attach",
+      "category": "Agents",
+      "description": "A paper clip on the corner of a page.",
+      "keywords": [
+        "attachment",
+        "paperclip",
+        "add file",
+        "upload",
+        "include"
+      ],
+      "page": "/icons/attach",
+      "motion": {
+        "caption": "The clip slides down onto the page and holds it.",
+        "durationMs": 1240,
+        "stages": [
+          "Lift",
+          "Slide on",
+          "Hold"
+        ]
+      }
+    },
+    {
+      "name": "slash-command",
+      "component": "SlashCommandIcon",
+      "label": "Slash Command",
+      "category": "Agents",
+      "description": "A slash key with a menu behind it.",
+      "keywords": [
+        "command",
+        "menu",
+        "shortcut",
+        "run",
+        "palette",
+        "skill"
+      ],
+      "page": "/icons/slash-command",
+      "motion": {
+        "caption": "The key is pressed, a menu springs up and the choice moves down a row.",
+        "durationMs": 1340,
+        "stages": [
+          "Press",
+          "Open",
+          "Choose"
+        ]
+      }
+    },
+    {
+      "name": "microphone",
+      "component": "MicrophoneIcon",
+      "label": "Microphone",
+      "category": "Agents",
+      "description": "A microphone on a stand with its level showing.",
+      "keywords": [
+        "voice",
+        "dictate",
+        "speak",
+        "record",
+        "audio input",
+        "mic"
+      ],
+      "page": "/icons/microphone",
+      "motion": {
+        "caption": "Sound comes in from both sides and the bars in the window jump.",
+        "durationMs": 1340,
+        "stages": [
+          "Hear",
+          "Jump",
+          "Quiet"
+        ]
+      }
+    },
+    {
+      "name": "prompt",
+      "component": "PromptIcon",
+      "label": "Prompt",
+      "category": "Agents",
+      "description": "A text box with a caret and a send button.",
+      "keywords": [
+        "ask",
+        "input",
+        "composer",
+        "message",
+        "instruction",
+        "chat box"
+      ],
+      "page": "/icons/prompt",
+      "motion": {
+        "caption": "A line is typed and the send button is pressed.",
+        "durationMs": 1360,
+        "stages": [
+          "Clear",
+          "Type",
+          "Send"
+        ]
+      }
+    },
+    {
+      "name": "thumbs-up",
+      "component": "ThumbsUpIcon",
+      "label": "Thumbs Up",
+      "category": "Agents",
+      "description": "A hand with its thumb up.",
+      "keywords": [
+        "good",
+        "like",
+        "yes",
+        "approve",
+        "feedback",
+        "helpful"
+      ],
+      "page": "/icons/thumbs-up",
+      "motion": {
+        "caption": "The hand dips and comes up with its thumb high.",
+        "durationMs": 1220,
+        "stages": [
+          "Dip",
+          "Up",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "thumbs-down",
+      "component": "ThumbsDownIcon",
+      "label": "Thumbs Down",
+      "category": "Agents",
+      "description": "A hand with its thumb down.",
+      "keywords": [
+        "bad",
+        "dislike",
+        "no",
+        "reject",
+        "feedback",
+        "unhelpful"
+      ],
+      "page": "/icons/thumbs-down",
+      "motion": {
+        "caption": "The hand lifts and drops with its thumb low.",
+        "durationMs": 1220,
+        "stages": [
+          "Lift",
+          "Drop",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "eval",
+      "component": "EvalIcon",
+      "label": "Eval",
+      "category": "Agents",
+      "description": "A balance with an answer on one side and a check on the other.",
+      "keywords": [
+        "evaluate",
+        "judge",
+        "score",
+        "grade",
+        "benchmark",
+        "rubric",
+        "compare"
+      ],
+      "page": "/icons/eval",
+      "motion": {
+        "caption": "An answer lands on one pan and the beam swings until it is level.",
+        "durationMs": 1380,
+        "stages": [
+          "Set down",
+          "Weigh",
+          "Level"
+        ]
+      }
+    },
+    {
+      "name": "dataset",
+      "component": "DatasetIcon",
+      "label": "Dataset",
+      "category": "Agents",
+      "description": "A tray of circles, squares and triangles, a row of each.",
+      "keywords": [
+        "data",
+        "examples",
+        "samples",
+        "training data",
+        "labels",
+        "golden set"
+      ],
+      "page": "/icons/dataset",
+      "motion": {
+        "caption": "The samples drop into the tray, one kind to a row.",
+        "durationMs": 1360,
+        "stages": [
+          "Empty",
+          "Sort",
+          "Full"
+        ]
+      }
+    },
+    {
+      "name": "sandbox",
+      "component": "SandboxIcon",
+      "label": "Sandbox",
+      "category": "Agents",
+      "description": "A sandcastle inside a wooden box.",
+      "keywords": [
+        "isolated",
+        "safe",
+        "container",
+        "try out",
+        "environment",
+        "playground"
+      ],
+      "page": "/icons/sandbox",
+      "motion": {
+        "caption": "A bucket goes down on the sand and lifts off a castle, inside the box.",
+        "durationMs": 1420,
+        "stages": [
+          "Flatten",
+          "Turn out",
+          "Flag"
+        ]
+      }
+    },
+    {
+      "name": "key",
+      "component": "KeyIcon",
+      "label": "Key",
+      "category": "Agents",
+      "description": "A key with a tag of hidden letters.",
+      "keywords": [
+        "api key",
+        "secret",
+        "token",
+        "credential",
+        "password",
+        "env"
+      ],
+      "page": "/icons/key",
+      "motion": {
+        "caption": "The key swings on its ring and the letters on its tag stay hidden.",
+        "durationMs": 1300,
+        "stages": [
+          "Swing",
+          "Jingle",
+          "Hide"
+        ]
+      }
+    },
+    {
+      "name": "hook",
+      "component": "HookIcon",
+      "label": "Hook",
+      "category": "Agents",
+      "description": "A parcel hanging from a hook.",
+      "keywords": [
+        "trigger",
+        "event",
+        "webhook",
+        "on save",
+        "automation",
+        "before and after"
+      ],
+      "page": "/icons/hook",
+      "motion": {
+        "caption": "A parcel comes past, the hook catches it and they swing together.",
+        "durationMs": 1340,
+        "stages": [
+          "Pass",
+          "Catch",
+          "Swing"
+        ]
+      }
+    },
+    {
+      "name": "queue",
+      "component": "QueueIcon",
+      "label": "Queue",
+      "category": "Agents",
+      "description": "Three parcels on a belt, waiting to go into a machine.",
+      "keywords": [
+        "waiting list",
+        "jobs",
+        "backlog",
+        "line",
+        "next up",
+        "pending"
+      ],
+      "page": "/icons/queue",
+      "motion": {
+        "caption": "The first parcel goes in, the others move up and another joins the end.",
+        "durationMs": 1360,
+        "stages": [
+          "Move up",
+          "Go in",
+          "Join"
+        ]
+      }
+    },
+    {
+      "name": "claude",
+      "component": "ClaudeIcon",
+      "label": "Claude",
+      "category": "Models",
+      "description": "A burst of eleven uneven rays.",
+      "keywords": [
+        "anthropic",
+        "model",
+        "ai",
+        "opus",
+        "sonnet",
+        "fable",
+        "haiku"
+      ],
+      "page": "/icons/claude",
+      "motion": {
+        "caption": "Each ray reaches out in turn, once round the burst.",
+        "durationMs": 1360,
+        "stages": [
+          "Start",
+          "Go round",
+          "Rest"
+        ]
+      }
+    },
+    {
+      "name": "claude-code",
+      "component": "ClaudeCodeIcon",
+      "label": "Claude Code",
+      "category": "Models",
+      "description": "The terminal critter.",
+      "keywords": [
+        "anthropic",
+        "agent",
+        "cli",
+        "coding agent"
+      ],
+      "page": "/icons/claude-code",
+      "motion": {
+        "caption": "The critter crouches, hops and blinks.",
+        "durationMs": 1240,
+        "stages": [
+          "Crouch",
+          "Hop",
+          "Blink"
+        ]
+      }
+    },
+    {
+      "name": "openai",
+      "component": "OpenaiIcon",
+      "label": "OpenAI",
+      "category": "Models",
+      "description": "Six straps woven into a ring.",
+      "keywords": [
+        "gpt",
+        "chatgpt",
+        "model",
+        "ai"
+      ],
+      "page": "/icons/openai",
+      "motion": {
+        "caption": "The straps pull tight, one pair after another, and let go.",
+        "durationMs": 1300,
+        "stages": [
+          "Loosen",
+          "Pull",
+          "Hold"
+        ]
+      }
+    },
+    {
+      "name": "codex",
+      "component": "CodexIcon",
+      "label": "Codex",
+      "category": "Models",
+      "description": "A cloud with a prompt in it.",
+      "keywords": [
+        "openai",
+        "agent",
+        "cli",
+        "coding agent"
+      ],
+      "page": "/icons/codex",
+      "motion": {
+        "caption": "The prompt pushes forward and the cloud swells round it.",
+        "durationMs": 1280,
+        "stages": [
+          "Ready",
+          "Send",
+          "Swell"
+        ]
+      }
+    },
+    {
+      "name": "gemini",
+      "component": "GeminiIcon",
+      "label": "Gemini",
+      "category": "Models",
+      "description": "A four-point star and its twin, cut like gems.",
+      "keywords": [
+        "google",
+        "model",
+        "ai",
+        "antigravity"
+      ],
+      "page": "/icons/gemini",
+      "motion": {
+        "caption": "The star and its twin turn round, one each way.",
+        "durationMs": 1340,
+        "stages": [
+          "Turn away",
+          "Face",
+          "Shine"
+        ]
+      }
+    },
+    {
+      "name": "google",
+      "component": "GoogleIcon",
+      "label": "Google",
+      "category": "Models",
+      "description": "Four pieces of a ring and a bar.",
+      "keywords": [
+        "search",
+        "gemini",
+        "company",
+        "g"
+      ],
+      "page": "/icons/google",
+      "motion": {
+        "caption": "The ring opens piece by piece and the bar slides home.",
+        "durationMs": 1320,
+        "stages": [
+          "Open",
+          "Go round",
+          "Close"
+        ]
+      }
+    },
+    {
+      "name": "mistral",
+      "component": "MistralIcon",
+      "label": "Mistral",
+      "category": "Models",
+      "description": "An M of colored bricks.",
+      "keywords": [
+        "model",
+        "ai",
+        "codestral",
+        "wind"
+      ],
+      "page": "/icons/mistral",
+      "motion": {
+        "caption": "A gust pushes the bricks aside, row after row.",
+        "durationMs": 1300,
+        "stages": [
+          "Lull",
+          "Gust",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "deepseek",
+      "component": "DeepseekIcon",
+      "label": "DeepSeek",
+      "category": "Models",
+      "description": "A whale at the surface.",
+      "keywords": [
+        "model",
+        "ai",
+        "whale",
+        "dive"
+      ],
+      "page": "/icons/deepseek",
+      "motion": {
+        "caption": "The whale goes under and comes up with a breath.",
+        "durationMs": 1420,
+        "stages": [
+          "Arch",
+          "Dive",
+          "Breathe"
+        ]
+      }
+    },
+    {
+      "name": "grok",
+      "component": "GrokIcon",
+      "label": "Grok",
+      "category": "Models",
+      "description": "A split ring with a needle through it.",
+      "keywords": [
+        "xai",
+        "model",
+        "ai"
+      ],
+      "page": "/icons/grok",
+      "motion": {
+        "caption": "The needle draws back and shoots through, and the ring kicks open.",
+        "durationMs": 1240,
+        "stages": [
+          "Draw back",
+          "Shoot",
+          "Ring"
+        ]
+      }
+    },
+    {
+      "name": "kimi",
+      "component": "KimiIcon",
+      "label": "Kimi",
+      "category": "Models",
+      "description": "A K with the moon over its shoulder.",
+      "keywords": [
+        "moonshot",
+        "model",
+        "ai",
+        "moon"
+      ],
+      "page": "/icons/kimi",
+      "motion": {
+        "caption": "The moon sinks behind the K and shoots back up.",
+        "durationMs": 1360,
+        "stages": [
+          "Set",
+          "Load",
+          "Shoot"
+        ]
+      }
+    },
+    {
+      "name": "meta",
+      "component": "MetaIcon",
+      "label": "Meta",
+      "category": "Models",
+      "description": "A ribbon in a loop that crosses itself.",
+      "keywords": [
+        "muse",
+        "llama",
+        "model",
+        "ai",
+        "infinity"
+      ],
+      "page": "/icons/meta",
+      "motion": {
+        "caption": "The ribbon rocks one way and then the other.",
+        "durationMs": 1240,
+        "stages": [
+          "Press",
+          "Rock",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "microsoft",
+      "component": "MicrosoftIcon",
+      "label": "Microsoft",
+      "category": "Models",
+      "description": "Four panes of a waving window.",
+      "keywords": [
+        "mai",
+        "windows",
+        "azure",
+        "company"
+      ],
+      "page": "/icons/microsoft",
+      "motion": {
+        "caption": "A wave runs across the four panes.",
+        "durationMs": 1300,
+        "stages": [
+          "Still",
+          "Wave",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "glm",
+      "component": "GlmIcon",
+      "label": "GLM",
+      "category": "Models",
+      "description": "A Z folded from one strip.",
+      "keywords": [
+        "z.ai",
+        "zhipu",
+        "model",
+        "ai"
+      ],
+      "page": "/icons/glm",
+      "motion": {
+        "caption": "The two ends are pulled out and spring back.",
+        "durationMs": 1200,
+        "stages": [
+          "Hold",
+          "Pull",
+          "Snap"
+        ]
+      }
+    },
+    {
+      "name": "ollama",
+      "component": "OllamaIcon",
+      "label": "Ollama",
+      "category": "Models",
+      "description": "A llama’s head.",
+      "keywords": [
+        "local models",
+        "llama",
+        "run models"
+      ],
+      "page": "/icons/ollama",
+      "motion": {
+        "caption": "The llama flicks an ear, blinks and chews.",
+        "durationMs": 1420,
+        "stages": [
+          "Flick",
+          "Blink",
+          "Chew"
+        ]
+      }
+    },
+    {
+      "name": "github",
+      "component": "GithubIcon",
+      "label": "GitHub",
+      "category": "Companies",
+      "description": "A cat with an octopus’s tail.",
+      "keywords": [
+        "git",
+        "repository",
+        "pull request",
+        "octocat",
+        "code hosting"
+      ],
+      "page": "/icons/github",
+      "motion": {
+        "caption": "The cat wags its tail, tips its head and blinks.",
+        "durationMs": 1300,
+        "stages": [
+          "Wag",
+          "Tip",
+          "Blink"
+        ]
+      }
+    },
+    {
+      "name": "git",
+      "component": "GitIcon",
+      "label": "Git",
+      "category": "Companies",
+      "description": "A diamond tile with a branch cut in.",
+      "keywords": [
+        "version control",
+        "branch",
+        "commit",
+        "merge"
+      ],
+      "page": "/icons/git",
+      "motion": {
+        "caption": "A commit leaves the trunk and lands on the branch.",
+        "durationMs": 1260,
+        "stages": [
+          "Lift",
+          "Cross",
+          "Land"
+        ]
+      }
+    },
+    {
+      "name": "docker",
+      "component": "DockerIcon",
+      "label": "Docker",
+      "category": "Companies",
+      "description": "A whale carrying containers.",
+      "keywords": [
+        "containers",
+        "whale",
+        "image",
+        "devops"
+      ],
+      "page": "/icons/docker",
+      "motion": {
+        "caption": "The last box is lifted, set down, and the whale dips under it.",
+        "durationMs": 1300,
+        "stages": [
+          "Lift",
+          "Lower",
+          "Dip"
+        ]
+      }
+    },
+    {
+      "name": "cloudflare",
+      "component": "CloudflareIcon",
+      "label": "Cloudflare",
+      "category": "Companies",
+      "description": "A cloud with a flare behind it.",
+      "keywords": [
+        "cdn",
+        "workers",
+        "wrangler",
+        "edge",
+        "hosting"
+      ],
+      "page": "/icons/cloudflare",
+      "motion": {
+        "caption": "The flare climbs out from behind the cloud and throws its rays.",
+        "durationMs": 1320,
+        "stages": [
+          "Dip",
+          "Rise",
+          "Flare"
+        ]
+      }
+    },
+    {
+      "name": "hugging-face",
+      "component": "HuggingFaceIcon",
+      "label": "Hugging Face",
+      "category": "Companies",
+      "description": "A round face with its hands out for a hug.",
+      "keywords": [
+        "hf",
+        "models",
+        "datasets",
+        "hub",
+        "emoji"
+      ],
+      "page": "/icons/hugging-face",
+      "motion": {
+        "caption": "The hands come in and squeeze.",
+        "durationMs": 1300,
+        "stages": [
+          "Open",
+          "Hug",
+          "Let go"
+        ]
+      }
+    },
+    {
+      "name": "figma",
+      "component": "FigmaIcon",
+      "label": "Figma",
+      "category": "Companies",
+      "description": "Five colored pieces that slot together.",
+      "keywords": [
+        "design",
+        "design tool",
+        "components",
+        "prototype"
+      ],
+      "page": "/icons/figma",
+      "motion": {
+        "caption": "The round piece rolls away and rolls back into its slot.",
+        "durationMs": 1320,
+        "stages": [
+          "Open",
+          "Roll",
+          "Slot in"
+        ]
+      }
+    },
+    {
+      "name": "npm",
+      "component": "NpmIcon",
+      "label": "npm",
+      "category": "Companies",
+      "description": "A red crate with an n on it.",
+      "keywords": [
+        "package",
+        "registry",
+        "node",
+        "install",
+        "javascript"
+      ],
+      "page": "/icons/npm",
+      "motion": {
+        "caption": "The crate opens and a package comes up out of it.",
+        "durationMs": 1300,
+        "stages": [
+          "Shake",
+          "Open",
+          "Look out"
+        ]
+      }
+    },
+    {
+      "name": "python",
+      "component": "PythonIcon",
+      "label": "Python",
+      "category": "Companies",
+      "description": "Two snakes in each other’s coils.",
+      "keywords": [
+        "script",
+        "language",
+        "pip",
+        "uv",
+        "notebook"
+      ],
+      "page": "/icons/python",
+      "motion": {
+        "caption": "The snakes slide through each other and put out their tongues.",
+        "durationMs": 1300,
+        "stages": [
+          "Slide",
+          "Taste",
+          "Coil"
+        ]
+      }
+    },
+    {
+      "name": "rust",
+      "component": "RustIcon",
+      "label": "Rust",
+      "category": "Companies",
+      "description": "A crab with its claws up.",
+      "keywords": [
+        "cargo",
+        "crate",
+        "ferris",
+        "crab",
+        "language"
+      ],
+      "page": "/icons/rust",
+      "motion": {
+        "caption": "The crab steps from side to side and snaps its claws.",
+        "durationMs": 1240,
+        "stages": [
+          "Step",
+          "Snap",
+          "Stand"
+        ]
+      }
+    },
+    {
+      "name": "react",
+      "component": "ReactIcon",
+      "label": "React",
+      "category": "Companies",
+      "description": "An atom with three orbits.",
+      "keywords": [
+        "jsx",
+        "component",
+        "javascript",
+        "atom",
+        "library"
+      ],
+      "page": "/icons/react",
+      "motion": {
+        "caption": "The orbits swing round the nucleus, one after another.",
+        "durationMs": 1400,
+        "stages": [
+          "Wind",
+          "Swing",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "postgres",
+      "component": "PostgresIcon",
+      "label": "Postgres",
+      "category": "Companies",
+      "description": "An elephant’s head.",
+      "keywords": [
+        "postgresql",
+        "database",
+        "sql",
+        "psql",
+        "elephant"
+      ],
+      "page": "/icons/postgres",
+      "motion": {
+        "caption": "The ears flap and the trunk swings up.",
+        "durationMs": 1320,
+        "stages": [
+          "Flap",
+          "Swing",
+          "Blink"
+        ]
+      }
+    },
+    {
+      "name": "apple",
+      "component": "AppleIcon",
+      "label": "Apple",
+      "category": "Companies",
+      "description": "An apple with a leaf and a bite out of it.",
+      "keywords": [
+        "mac",
+        "iphone",
+        "ios",
+        "swift",
+        "xcode"
+      ],
+      "page": "/icons/apple",
+      "motion": {
+        "caption": "The leaf catches the wind and the apple rocks under it.",
+        "durationMs": 1260,
+        "stages": [
+          "Catch",
+          "Rock",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "bun",
+      "component": "BunIcon",
+      "label": "Bun",
+      "category": "Companies",
+      "description": "A steamed bun with a face.",
+      "keywords": [
+        "javascript",
+        "runtime",
+        "bundler",
+        "bunx"
+      ],
+      "page": "/icons/bun",
+      "motion": {
+        "caption": "The bun bounces once and steams.",
+        "durationMs": 1360,
+        "stages": [
+          "Press",
+          "Bounce",
+          "Steam"
+        ]
+      }
+    },
+    {
+      "name": "colab",
+      "component": "ColabIcon",
+      "label": "Colab",
+      "category": "Companies",
+      "description": "Two rings linked through each other.",
+      "keywords": [
+        "google",
+        "notebook",
+        "jupyter",
+        "gpu"
+      ],
+      "page": "/icons/colab",
+      "motion": {
+        "caption": "The rings roll apart until they catch, and roll back.",
+        "durationMs": 1240,
+        "stages": [
+          "Lean",
+          "Roll",
+          "Catch"
+        ]
+      }
+    },
+    {
+      "name": "x",
+      "component": "XIcon",
+      "label": "X",
+      "category": "Companies",
+      "description": "A thick stroke crossed by a thin one.",
+      "keywords": [
+        "twitter",
+        "social",
+        "post"
+      ],
+      "page": "/icons/x",
+      "motion": {
+        "caption": "The thick stroke lands, then the thin one is struck across it.",
+        "durationMs": 1100,
+        "stages": [
+          "Lift",
+          "Land",
+          "Strike"
+        ]
+      }
+    },
+    {
+      "name": "linkedin",
+      "component": "LinkedinIcon",
+      "label": "LinkedIn",
+      "category": "Companies",
+      "description": "A blue tile with the letters in.",
+      "keywords": [
+        "social",
+        "profile",
+        "network",
+        "jobs"
+      ],
+      "page": "/icons/linkedin",
+      "motion": {
+        "caption": "The dot hops off the i, bounces and settles.",
+        "durationMs": 1120,
+        "stages": [
+          "Crouch",
+          "Hop",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "node",
+      "component": "NodeIcon",
+      "label": "Node",
+      "category": "Companies",
+      "description": "A six-sided track with a ball in it.",
+      "keywords": [
+        "node.js",
+        "nodejs",
+        "javascript",
+        "runtime",
+        "event loop",
+        "server"
+      ],
+      "page": "/icons/node",
+      "motion": {
+        "caption": "The ball runs once round the track and comes back to the top.",
+        "durationMs": 1420,
+        "stages": [
+          "Set off",
+          "Go round",
+          "Come home"
+        ]
+      }
+    },
+    {
+      "name": "typescript",
+      "component": "TypescriptIcon",
+      "label": "TypeScript",
+      "category": "Companies",
+      "description": "A blue block with a T and an S set into it.",
+      "keywords": [
+        "ts",
+        "types",
+        "typed",
+        "javascript",
+        "tsc",
+        "compiler"
+      ],
+      "page": "/icons/typescript",
+      "motion": {
+        "caption": "The T comes out, tries to go in sideways, turns and fits.",
+        "durationMs": 1420,
+        "stages": [
+          "Lift out",
+          "Refused",
+          "Fits"
+        ]
+      }
+    },
+    {
+      "name": "swift",
+      "component": "SwiftIcon",
+      "label": "Swift",
+      "category": "Companies",
+      "description": "A swift in flight.",
+      "keywords": [
+        "swiftui",
+        "ios",
+        "xcode",
+        "bird",
+        "apple",
+        "language"
+      ],
+      "page": "/icons/swift",
+      "motion": {
+        "caption": "The swift beats its wings twice and glides.",
+        "durationMs": 1300,
+        "stages": [
+          "Beat",
+          "Beat",
+          "Glide"
+        ]
+      }
+    },
+    {
+      "name": "vite",
+      "component": "ViteIcon",
+      "label": "Vite",
+      "category": "Companies",
+      "description": "A violet spinning top with a bolt on it.",
+      "keywords": [
+        "bundler",
+        "dev server",
+        "hot reload",
+        "hmr",
+        "build tool",
+        "fast"
+      ],
+      "page": "/icons/vite",
+      "motion": {
+        "caption": "The top spins on its point and its bolt goes round with it.",
+        "durationMs": 1360,
+        "stages": [
+          "Wind",
+          "Spin",
+          "Steady"
+        ]
+      }
+    },
+    {
+      "name": "playwright",
+      "component": "PlaywrightIcon",
+      "label": "Playwright",
+      "category": "Companies",
+      "description": "A laughing mask in front of a sad one.",
+      "keywords": [
+        "browser test",
+        "end to end",
+        "e2e",
+        "automation",
+        "theatre",
+        "chromium"
+      ],
+      "page": "/icons/playwright",
+      "motion": {
+        "caption": "The glad mask tips back and laughs, and the sad one looks out from behind it.",
+        "durationMs": 1320,
+        "stages": [
+          "Tip",
+          "Laugh",
+          "Look out"
+        ]
+      }
+    },
+    {
+      "name": "convex",
+      "component": "ConvexIcon",
+      "label": "Convex",
+      "category": "Companies",
+      "description": "Three curved shells in a ring.",
+      "keywords": [
+        "backend",
+        "database",
+        "realtime",
+        "sync",
+        "functions"
+      ],
+      "page": "/icons/convex",
+      "motion": {
+        "caption": "The shells close like a shutter and open into a ring again.",
+        "durationMs": 1320,
+        "stages": [
+          "Close",
+          "Hold",
+          "Open"
+        ]
+      }
+    },
+    {
+      "name": "supabase",
+      "component": "SupabaseIcon",
+      "label": "Supabase",
+      "category": "Companies",
+      "description": "A green bolt made of two halves.",
+      "keywords": [
+        "backend",
+        "postgres",
+        "auth",
+        "database",
+        "storage",
+        "bolt"
+      ],
+      "page": "/icons/supabase",
+      "motion": {
+        "caption": "The two halves part and snap back together.",
+        "durationMs": 1220,
+        "stages": [
+          "Part",
+          "Snap",
+          "Hold"
+        ]
+      }
+    },
+    {
+      "name": "posthog",
+      "component": "PosthogIcon",
+      "label": "PostHog",
+      "category": "Companies",
+      "description": "A hedgehog with bars of a chart for quills.",
+      "keywords": [
+        "analytics",
+        "product analytics",
+        "hedgehog",
+        "events",
+        "feature flags",
+        "funnels"
+      ],
+      "page": "/icons/posthog",
+      "motion": {
+        "caption": "The quills lie flat and stand up again one after another, like a chart.",
+        "durationMs": 1360,
+        "stages": [
+          "Lie flat",
+          "Rise",
+          "Sniff"
+        ]
+      }
+    },
+    {
+      "name": "sentry",
+      "component": "SentryIcon",
+      "label": "Sentry",
+      "category": "Companies",
+      "description": "A guard in a three-cornered sentry box.",
+      "keywords": [
+        "errors",
+        "crash reports",
+        "monitoring",
+        "alerts",
+        "guard",
+        "exceptions"
+      ],
+      "page": "/icons/sentry",
+      "motion": {
+        "caption": "The guard looks left, looks right and stands to attention.",
+        "durationMs": 1360,
+        "stages": [
+          "Look left",
+          "Look right",
+          "Attention"
+        ]
+      }
+    },
+    {
+      "name": "menu",
+      "component": "MenuIcon",
+      "label": "Menu",
+      "category": "Interface",
+      "description": "Three bars.",
+      "keywords": [
+        "hamburger",
+        "navigation",
+        "more",
+        "drawer",
+        "open menu"
+      ],
+      "page": "/icons/menu",
+      "motion": {
+        "caption": "The bars slide out one after another, like drawers.",
+        "durationMs": 1080,
+        "stages": [
+          "Open",
+          "Follow",
+          "Close"
+        ]
+      }
+    },
+    {
+      "name": "chevron-down",
+      "component": "ChevronDownIcon",
+      "label": "Chevron Down",
+      "category": "Navigation",
+      "description": "A chevron that points down.",
+      "keywords": [
+        "expand",
+        "dropdown",
+        "disclosure",
+        "open",
+        "caret"
+      ],
+      "page": "/icons/chevron-down",
+      "motion": {
+        "caption": "The chevron dips and springs back.",
+        "durationMs": 900,
+        "stages": [
+          "Lift",
+          "Dip",
+          "Spring back"
+        ]
+      }
+    },
+    {
+      "name": "text",
+      "component": "TextIcon",
+      "label": "Text",
+      "category": "Editing",
+      "description": "A letter T with a caret.",
+      "keywords": [
+        "type",
+        "typography",
+        "letter",
+        "font",
+        "caption",
+        "add text"
+      ],
+      "page": "/icons/text",
+      "motion": {
+        "caption": "The letter drops onto its line and the caret blinks.",
+        "durationMs": 1240,
+        "stages": [
+          "Lift",
+          "Set",
+          "Blink"
+        ]
+      }
+    },
+    {
+      "name": "web-page",
+      "component": "WebPageIcon",
+      "label": "Web Page",
+      "category": "Interface",
+      "description": "A page with a night scene at the top.",
+      "keywords": [
+        "in page",
+        "preview",
+        "hero",
+        "landing page",
+        "layout",
+        "website"
+      ],
+      "page": "/icons/web-page",
+      "motion": {
+        "caption": "The hills and the moon rise into place at the top of the page.",
+        "durationMs": 1300,
+        "stages": [
+          "Clear",
+          "Rise",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "chevron-right",
+      "component": "ChevronRightIcon",
+      "label": "Chevron Right",
+      "category": "Navigation",
+      "description": "A chevron that points right.",
+      "keywords": [
+        "next",
+        "forward",
+        "go on",
+        "open",
+        "caret",
+        "breadcrumb"
+      ],
+      "page": "/icons/chevron-right",
+      "motion": {
+        "caption": "The chevron steps forward, and forward again.",
+        "durationMs": 1000,
+        "stages": [
+          "Lean",
+          "Step",
+          "Step"
+        ]
+      }
+    },
+    {
+      "name": "chevron-left",
+      "component": "ChevronLeftIcon",
+      "label": "Chevron Left",
+      "category": "Navigation",
+      "description": "A chevron that points left.",
+      "keywords": [
+        "back",
+        "previous",
+        "return",
+        "caret"
+      ],
+      "page": "/icons/chevron-left",
+      "motion": {
+        "caption": "The chevron is drawn back like a bow and let go.",
+        "durationMs": 940,
+        "stages": [
+          "Draw back",
+          "Let go",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "chevron-up",
+      "component": "ChevronUpIcon",
+      "label": "Chevron Up",
+      "category": "Navigation",
+      "description": "A chevron that points up.",
+      "keywords": [
+        "collapse",
+        "fold away",
+        "close menu",
+        "caret"
+      ],
+      "page": "/icons/chevron-up",
+      "motion": {
+        "caption": "The chevron is pressed down and springs up in the middle.",
+        "durationMs": 900,
+        "stages": [
+          "Press",
+          "Spring",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "chevrons-up-down",
+      "component": "ChevronsUpDownIcon",
+      "label": "Chevrons Up Down",
+      "category": "Navigation",
+      "description": "Two chevrons, one up and one down.",
+      "keywords": [
+        "select",
+        "choose",
+        "dropdown",
+        "sort",
+        "combobox",
+        "stepper"
+      ],
+      "page": "/icons/chevrons-up-down",
+      "motion": {
+        "caption": "The two chevrons are pinched together and spring apart.",
+        "durationMs": 960,
+        "stages": [
+          "Pinch",
+          "Spring apart",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "arrow-down",
+      "component": "ArrowDownIcon",
+      "label": "Arrow Down",
+      "category": "Navigation",
+      "description": "An arrow that points down.",
+      "keywords": [
+        "below",
+        "scroll down",
+        "lower",
+        "decrease",
+        "descending"
+      ],
+      "page": "/icons/arrow-down",
+      "motion": {
+        "caption": "The arrow drops, its head lands and its shaft piles onto it.",
+        "durationMs": 1080,
+        "stages": [
+          "Lift",
+          "Land",
+          "Pile up"
+        ]
+      }
+    },
+    {
+      "name": "arrow-up-right",
+      "component": "ArrowUpRightIcon",
+      "label": "Arrow Up Right",
+      "category": "Navigation",
+      "description": "An arrow that points up and to the right.",
+      "keywords": [
+        "open",
+        "go to",
+        "visit",
+        "increase",
+        "north east"
+      ],
+      "page": "/icons/arrow-up-right",
+      "motion": {
+        "caption": "The head darts for the corner, the shaft stretches and the tail lets go last.",
+        "durationMs": 1060,
+        "stages": [
+          "Pull back",
+          "Dart",
+          "Catch up"
+        ]
+      }
+    },
+    {
+      "name": "refresh",
+      "component": "RefreshIcon",
+      "label": "Refresh",
+      "category": "Navigation",
+      "description": "Two arrows round a ring.",
+      "keywords": [
+        "reload",
+        "sync",
+        "update",
+        "again",
+        "renew"
+      ],
+      "page": "/icons/refresh",
+      "motion": {
+        "caption": "The two arrows go round until each is in the other’s place.",
+        "durationMs": 1040,
+        "stages": [
+          "Wind up",
+          "Go round",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "minus",
+      "component": "MinusIcon",
+      "label": "Minus",
+      "category": "Interface",
+      "description": "One bar.",
+      "keywords": [
+        "remove",
+        "subtract",
+        "less",
+        "decrease",
+        "collapse"
+      ],
+      "page": "/icons/minus",
+      "motion": {
+        "caption": "A ball lands on the bar, the bar tips and the ball rolls off.",
+        "durationMs": 1160,
+        "stages": [
+          "Weigh",
+          "Tip",
+          "One less"
+        ]
+      }
+    },
+    {
+      "name": "more",
+      "component": "MoreIcon",
+      "label": "More",
+      "category": "Interface",
+      "description": "Three dots in a row.",
+      "keywords": [
+        "three dots",
+        "ellipsis",
+        "overflow",
+        "options",
+        "kebab",
+        "meatballs"
+      ],
+      "page": "/icons/more",
+      "motion": {
+        "caption": "The dots huddle together and roll apart again.",
+        "durationMs": 1000,
+        "stages": [
+          "Huddle",
+          "Roll apart",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "list",
+      "component": "ListIcon",
+      "label": "List",
+      "category": "Interface",
+      "description": "Three rows, each with a dot and a bar.",
+      "keywords": [
+        "items",
+        "rows",
+        "list view",
+        "bullets",
+        "bullet list",
+        "unordered list",
+        "index"
+      ],
+      "page": "/icons/list",
+      "motion": {
+        "caption": "The rows move up and another comes in below them.",
+        "durationMs": 1120,
+        "stages": [
+          "Make room",
+          "Move up",
+          "Join"
+        ]
+      }
+    },
+    {
+      "name": "grid",
+      "component": "GridIcon",
+      "label": "Grid",
+      "category": "Interface",
+      "description": "Nine tiles.",
+      "keywords": [
+        "tiles",
+        "grid view",
+        "gallery",
+        "apps",
+        "layout"
+      ],
+      "page": "/icons/grid",
+      "motion": {
+        "caption": "A wave goes through the tiles from corner to corner.",
+        "durationMs": 1060,
+        "stages": [
+          "Dip",
+          "Pass",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "link",
+      "component": "LinkIcon",
+      "label": "Link",
+      "category": "Communication",
+      "description": "Two links of a chain.",
+      "keywords": [
+        "chain",
+        "url",
+        "connect",
+        "hyperlink",
+        "address"
+      ],
+      "page": "/icons/link",
+      "motion": {
+        "caption": "The two links slide together and are pulled until they hold.",
+        "durationMs": 1120,
+        "stages": [
+          "Slack",
+          "Pull",
+          "Hold"
+        ]
+      }
+    },
+    {
+      "name": "share",
+      "component": "ShareIcon",
+      "label": "Share",
+      "category": "Communication",
+      "description": "One dot joined to two others.",
+      "keywords": [
+        "send to",
+        "spread",
+        "publish",
+        "social",
+        "invite"
+      ],
+      "page": "/icons/share",
+      "motion": {
+        "caption": "The first dot sends a copy along both lines and the others swell as it arrives.",
+        "durationMs": 1180,
+        "stages": [
+          "Press",
+          "Send",
+          "Arrive"
+        ]
+      }
+    },
+    {
+      "name": "pencil",
+      "component": "PencilIcon",
+      "label": "Pencil",
+      "category": "Editing",
+      "description": "A pencil.",
+      "keywords": [
+        "edit",
+        "write",
+        "rename",
+        "draw",
+        "compose"
+      ],
+      "page": "/icons/pencil",
+      "motion": {
+        "caption": "The pencil writes a short line and stands up again.",
+        "durationMs": 1260,
+        "stages": [
+          "Lean",
+          "Write",
+          "Lift"
+        ]
+      }
+    },
+    {
+      "name": "loading",
+      "component": "LoadingIcon",
+      "label": "Loading",
+      "category": "Interface",
+      "description": "A ring of beads that get smaller.",
+      "keywords": [
+        "spinner",
+        "busy",
+        "progress",
+        "wait",
+        "please wait"
+      ],
+      "page": "/icons/loading",
+      "motion": {
+        "caption": "The beads run round the ring, the brightest one in front.",
+        "durationMs": 1200,
+        "stages": [
+          "Set off",
+          "Run",
+          "Come round"
+        ]
+      }
+    },
+    {
+      "name": "check-circle",
+      "component": "CheckCircleIcon",
+      "label": "Check Circle",
+      "category": "Interface",
+      "description": "A check in a circle.",
+      "keywords": [
+        "done",
+        "success",
+        "complete",
+        "passed",
+        "verified",
+        "ok"
+      ],
+      "page": "/icons/check-circle",
+      "motion": {
+        "caption": "The check is ticked into the badge, the short stroke first.",
+        "durationMs": 1180,
+        "stages": [
+          "Draw in",
+          "Tick",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "info",
+      "component": "InfoIcon",
+      "label": "Info",
+      "category": "Interface",
+      "description": "The letter i in a circle.",
+      "keywords": [
+        "information",
+        "about",
+        "details",
+        "note",
+        "tooltip"
+      ],
+      "page": "/icons/info",
+      "motion": {
+        "caption": "The dot of the i hops and lands on its stem.",
+        "durationMs": 1080,
+        "stages": [
+          "Crouch",
+          "Hop",
+          "Land"
+        ]
+      }
+    },
+    {
+      "name": "help",
+      "component": "HelpIcon",
+      "label": "Help",
+      "category": "Interface",
+      "description": "A question mark in a circle.",
+      "keywords": [
+        "question",
+        "faq",
+        "support",
+        "what is this",
+        "how to"
+      ],
+      "page": "/icons/help",
+      "motion": {
+        "caption": "The question mark tips its head to one side, then the other.",
+        "durationMs": 1160,
+        "stages": [
+          "Tip",
+          "Tip back",
+          "Nod"
+        ]
+      }
+    },
+    {
+      "name": "error",
+      "component": "ErrorIcon",
+      "label": "Error",
+      "category": "Interface",
+      "description": "An exclamation mark on an eight-sided sign.",
+      "keywords": [
+        "alert",
+        "failed",
+        "problem",
+        "critical",
+        "invalid",
+        "exclamation"
+      ],
+      "page": "/icons/error",
+      "motion": {
+        "caption": "The mark comes down hard and the sign jolts.",
+        "durationMs": 1080,
+        "stages": [
+          "Lift",
+          "Hit",
+          "Jolt"
+        ]
+      }
+    },
+    {
+      "name": "shield",
+      "component": "ShieldIcon",
+      "label": "Shield",
+      "category": "Interface",
+      "description": "A shield with a round boss.",
+      "keywords": [
+        "security",
+        "protected",
+        "safe",
+        "privacy",
+        "defend",
+        "secure"
+      ],
+      "page": "/icons/shield",
+      "motion": {
+        "caption": "A spark flies at the shield and glances off, and the shield hardly moves.",
+        "durationMs": 1120,
+        "stages": [
+          "Brace",
+          "Hit",
+          "Glance off"
+        ]
+      }
+    },
+    {
+      "name": "eye-off",
+      "component": "EyeOffIcon",
+      "label": "Eye Off",
+      "category": "Interface",
+      "description": "An eye with a bar across it.",
+      "keywords": [
+        "hide",
+        "hidden",
+        "invisible",
+        "private",
+        "show password"
+      ],
+      "page": "/icons/eye-off",
+      "motion": {
+        "caption": "The bar lifts, the eye peeks out under it and the bar drops back across.",
+        "durationMs": 1160,
+        "stages": [
+          "Lift",
+          "Peek",
+          "Shut out"
+        ]
+      }
+    },
+    {
+      "name": "star",
+      "component": "StarIcon",
+      "label": "Star",
+      "category": "Interface",
+      "description": "A star with five points.",
+      "keywords": [
+        "favorite",
+        "rate",
+        "rating",
+        "featured",
+        "important"
+      ],
+      "page": "/icons/star",
+      "motion": {
+        "caption": "The star crouches, jumps with a turn and lands.",
+        "durationMs": 1100,
+        "stages": [
+          "Crouch",
+          "Jump",
+          "Land"
+        ]
+      }
+    },
+    {
+      "name": "bookmark",
+      "component": "BookmarkIcon",
+      "label": "Bookmark",
+      "category": "Interface",
+      "description": "A ribbon with a notch in its end.",
+      "keywords": [
+        "save",
+        "read later",
+        "saved",
+        "keep",
+        "ribbon"
+      ],
+      "page": "/icons/bookmark",
+      "motion": {
+        "caption": "The ribbon falls open and swings.",
+        "durationMs": 1140,
+        "stages": [
+          "Roll up",
+          "Fall open",
+          "Swing"
+        ]
+      }
+    },
+    {
+      "name": "document",
+      "component": "DocumentIcon",
+      "label": "Document",
+      "category": "Files",
+      "description": "A page with a heading and lines of text.",
+      "keywords": [
+        "text",
+        "page",
+        "article",
+        "doc",
+        "report",
+        "notes"
+      ],
+      "page": "/icons/document",
+      "motion": {
+        "caption": "The heading and the lines are set on the page one by one.",
+        "durationMs": 1160,
+        "stages": [
+          "Draw in",
+          "Head",
+          "Text"
+        ]
+      }
+    },
+    {
+      "name": "clock",
+      "component": "ClockIcon",
+      "label": "Clock",
+      "category": "Interface",
+      "description": "A clock.",
+      "keywords": [
+        "time",
+        "hour",
+        "duration",
+        "recent",
+        "when"
+      ],
+      "page": "/icons/clock",
+      "motion": {
+        "caption": "The red hand goes round in four ticks.",
+        "durationMs": 1180,
+        "stages": [
+          "Quarter",
+          "Half",
+          "Full"
+        ]
+      }
+    },
+    {
+      "name": "calendar",
+      "component": "CalendarIcon",
+      "label": "Calendar",
+      "category": "Interface",
+      "description": "A calendar with a day marked.",
+      "keywords": [
+        "date",
+        "day",
+        "month",
+        "event",
+        "schedule",
+        "deadline"
+      ],
+      "page": "/icons/calendar",
+      "motion": {
+        "caption": "The page lifts to the next day and falls back.",
+        "durationMs": 1180,
+        "stages": [
+          "Lift",
+          "Look",
+          "Fall back"
+        ]
+      }
+    },
+    {
+      "name": "globe",
+      "component": "GlobeIcon",
+      "label": "Globe",
+      "category": "Interface",
+      "description": "A globe on a stand.",
+      "keywords": [
+        "world",
+        "web",
+        "language",
+        "region",
+        "international",
+        "public",
+        "earth"
+      ],
+      "page": "/icons/globe",
+      "motion": {
+        "caption": "The globe is given a push and turns once.",
+        "durationMs": 1300,
+        "stages": [
+          "Push",
+          "Turn",
+          "Slow down"
+        ]
+      }
+    },
+    {
+      "name": "users",
+      "component": "UsersIcon",
+      "label": "Users",
+      "category": "Interface",
+      "description": "Two people, one behind the other.",
+      "keywords": [
+        "people",
+        "team",
+        "group",
+        "members",
+        "everyone"
+      ],
+      "page": "/icons/users",
+      "motion": {
+        "caption": "The one behind ducks away and comes back out beside the first.",
+        "durationMs": 1200,
+        "stages": [
+          "Duck",
+          "Come out",
+          "Nod"
+        ]
+      }
+    },
+    {
+      "name": "bold",
+      "component": "BoldIcon",
+      "label": "Bold",
+      "category": "Editing",
+      "description": "A heavy letter B.",
+      "keywords": [
+        "strong",
+        "weight",
+        "heavy",
+        "format",
+        "type"
+      ],
+      "page": "/icons/bold",
+      "motion": {
+        "caption": "A thin letter is pumped up in two strokes.",
+        "durationMs": 1080,
+        "stages": [
+          "Thin",
+          "Pump",
+          "Pump"
+        ]
+      }
+    },
+    {
+      "name": "italic",
+      "component": "ItalicIcon",
+      "label": "Italic",
+      "category": "Editing",
+      "description": "A slanted letter I.",
+      "keywords": [
+        "slant",
+        "emphasis",
+        "format",
+        "type"
+      ],
+      "page": "/icons/italic",
+      "motion": {
+        "caption": "The letter stands up straight and leans over.",
+        "durationMs": 1060,
+        "stages": [
+          "Stand",
+          "Lean",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "underline",
+      "component": "UnderlineIcon",
+      "label": "Underline",
+      "category": "Editing",
+      "description": "A letter U with a line under it.",
+      "keywords": [
+        "line under",
+        "format",
+        "type"
+      ],
+      "page": "/icons/underline",
+      "motion": {
+        "caption": "A line is drawn under the letter, which lifts to make room.",
+        "durationMs": 1080,
+        "stages": [
+          "Lift",
+          "Draw",
+          "Rest on it"
+        ]
+      }
+    },
+    {
+      "name": "strikethrough",
+      "component": "StrikethroughIcon",
+      "label": "Strikethrough",
+      "category": "Editing",
+      "description": "A letter S with a line through it.",
+      "keywords": [
+        "cross out",
+        "deleted",
+        "line through",
+        "format",
+        "type"
+      ],
+      "page": "/icons/strikethrough",
+      "motion": {
+        "caption": "A line is shot through the letter, which gives a little.",
+        "durationMs": 1040,
+        "stages": [
+          "Aim",
+          "Through",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "heading",
+      "component": "HeadingIcon",
+      "label": "Heading",
+      "category": "Editing",
+      "description": "A large letter H.",
+      "keywords": [
+        "title",
+        "header",
+        "h1",
+        "headline",
+        "type"
+      ],
+      "page": "/icons/heading",
+      "motion": {
+        "caption": "The letter steps up through three sizes.",
+        "durationMs": 1100,
+        "stages": [
+          "Small",
+          "Medium",
+          "Large"
+        ]
+      }
+    },
+    {
+      "name": "list-numbered",
+      "component": "ListNumberedIcon",
+      "label": "Numbered List",
+      "category": "Editing",
+      "description": "Three rows, numbered one to three.",
+      "keywords": [
+        "ordered list",
+        "steps",
+        "ranking",
+        "numbers",
+        "type"
+      ],
+      "page": "/icons/list-numbered",
+      "motion": {
+        "caption": "The rows are counted off: one, two, three.",
+        "durationMs": 1240,
+        "stages": [
+          "One",
+          "Two",
+          "Three"
+        ]
+      }
+    },
+    {
+      "name": "align-left",
+      "component": "AlignLeftIcon",
+      "label": "Align Left",
+      "category": "Editing",
+      "description": "Four lines that start at the same edge.",
+      "keywords": [
+        "left aligned",
+        "flush left",
+        "paragraph",
+        "layout"
+      ],
+      "page": "/icons/align-left",
+      "motion": {
+        "caption": "The lines slide over one by one until they meet the edge.",
+        "durationMs": 1100,
+        "stages": [
+          "Loose",
+          "Slide",
+          "Line up"
+        ]
+      }
+    },
+    {
+      "name": "align-center",
+      "component": "AlignCenterIcon",
+      "label": "Align Center",
+      "category": "Editing",
+      "description": "Four lines round the same middle.",
+      "keywords": [
+        "centered",
+        "middle",
+        "paragraph",
+        "layout"
+      ],
+      "page": "/icons/align-center",
+      "motion": {
+        "caption": "The lines come in from both sides and settle on the middle.",
+        "durationMs": 1100,
+        "stages": [
+          "Loose",
+          "Swing in",
+          "Balance"
+        ]
+      }
+    },
+    {
+      "name": "quote",
+      "component": "QuoteIcon",
+      "label": "Quote",
+      "category": "Editing",
+      "description": "Two opening quotation marks.",
+      "keywords": [
+        "quotation",
+        "blockquote",
+        "citation",
+        "saying",
+        "type"
+      ],
+      "page": "/icons/quote",
+      "motion": {
+        "caption": "One mark hops, and the other answers.",
+        "durationMs": 1100,
+        "stages": [
+          "Crouch",
+          "Hop",
+          "Answer"
+        ]
+      }
+    },
+    {
+      "name": "table",
+      "component": "TableIcon",
+      "label": "Table",
+      "category": "Editing",
+      "description": "A table with two columns and three rows.",
+      "keywords": [
+        "rows",
+        "columns",
+        "cells",
+        "data",
+        "layout"
+      ],
+      "page": "/icons/table",
+      "motion": {
+        "caption": "The line between the columns is dragged across and put back.",
+        "durationMs": 1160,
+        "stages": [
+          "Grab",
+          "Drag",
+          "Put back"
+        ]
+      }
+    },
+    {
+      "name": "scissors",
+      "component": "ScissorsIcon",
+      "label": "Scissors",
+      "category": "Editing",
+      "description": "Open scissors.",
+      "keywords": [
+        "cut",
+        "snip",
+        "trim",
+        "clip",
+        "split"
+      ],
+      "page": "/icons/scissors",
+      "motion": {
+        "caption": "The scissors take two snips along a dotted line.",
+        "durationMs": 1160,
+        "stages": [
+          "Open",
+          "Snip",
+          "Snip"
+        ]
+      }
+    },
+    {
+      "name": "eraser",
+      "component": "EraserIcon",
+      "label": "Eraser",
+      "category": "Editing",
+      "description": "An eraser on a line.",
+      "keywords": [
+        "rub out",
+        "clear",
+        "remove",
+        "undo ink",
+        "correct"
+      ],
+      "page": "/icons/eraser",
+      "motion": {
+        "caption": "The eraser rubs along the line until its end is gone.",
+        "durationMs": 1240,
+        "stages": [
+          "Start",
+          "Rub",
+          "Gone"
+        ]
+      }
+    },
+    {
+      "name": "magic-wand",
+      "component": "MagicWandIcon",
+      "label": "Magic Wand",
+      "category": "Editing",
+      "description": "A wand and the star it made.",
+      "keywords": [
+        "auto",
+        "enhance",
+        "improve",
+        "magic",
+        "generate",
+        "ai"
+      ],
+      "page": "/icons/magic-wand",
+      "motion": {
+        "caption": "The wand taps a grey star and it turns gold.",
+        "durationMs": 1260,
+        "stages": [
+          "Grey",
+          "Tap",
+          "Gold"
+        ]
+      }
+    },
+    {
+      "name": "folder-open",
+      "component": "FolderOpenIcon",
+      "label": "Folder Open",
+      "category": "Files",
+      "description": "An open folder with a sheet in it.",
+      "keywords": [
+        "open folder",
+        "directory",
+        "browse",
+        "current folder"
+      ],
+      "page": "/icons/folder-open",
+      "motion": {
+        "caption": "The front of the folder leans out and the sheet inside comes up.",
+        "durationMs": 1120,
+        "stages": [
+          "Lean out",
+          "Look",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "folder-plus",
+      "component": "FolderPlusIcon",
+      "label": "New Folder",
+      "category": "Files",
+      "description": "A folder with a plus on it.",
+      "keywords": [
+        "add folder",
+        "create folder",
+        "folder plus",
+        "new directory"
+      ],
+      "page": "/icons/folder-plus",
+      "motion": {
+        "caption": "The folder is pressed down, springs up and a plus pops onto it.",
+        "durationMs": 1180,
+        "stages": [
+          "Press",
+          "Spring",
+          "Add"
+        ]
+      }
+    },
+    {
+      "name": "file-plus",
+      "component": "FilePlusIcon",
+      "label": "New File",
+      "category": "Files",
+      "description": "A page with a plus on it.",
+      "keywords": [
+        "add file",
+        "create file",
+        "file plus",
+        "new document"
+      ],
+      "page": "/icons/file-plus",
+      "motion": {
+        "caption": "A page is dealt onto the desk and a plus is stamped on it.",
+        "durationMs": 1160,
+        "stages": [
+          "Deal",
+          "Straighten",
+          "Stamp"
+        ]
+      }
+    },
+    {
+      "name": "archive",
+      "component": "ArchiveIcon",
+      "label": "Archive",
+      "category": "Files",
+      "description": "A box with a lid.",
+      "keywords": [
+        "store",
+        "put away",
+        "box",
+        "old",
+        "zip"
+      ],
+      "page": "/icons/archive",
+      "motion": {
+        "caption": "The lid tips up, a sheet goes in and the lid comes down on it.",
+        "durationMs": 1160,
+        "stages": [
+          "Open",
+          "Put away",
+          "Shut"
+        ]
+      }
+    },
+    {
+      "name": "clipboard",
+      "component": "ClipboardIcon",
+      "label": "Clipboard",
+      "category": "Files",
+      "description": "A clipboard with a sheet of text.",
+      "keywords": [
+        "paste",
+        "copied",
+        "form",
+        "notes"
+      ],
+      "page": "/icons/clipboard",
+      "motion": {
+        "caption": "The clip opens, a fresh sheet slides up under it and it snaps shut.",
+        "durationMs": 1140,
+        "stages": [
+          "Open",
+          "Slide in",
+          "Snap"
+        ]
+      }
+    },
+    {
+      "name": "spreadsheet",
+      "component": "SpreadsheetIcon",
+      "label": "Spreadsheet",
+      "category": "Files",
+      "description": "A green page with cells on it.",
+      "keywords": [
+        "csv",
+        "excel",
+        "numbers",
+        "sheet",
+        "table",
+        "budget"
+      ],
+      "page": "/icons/spreadsheet",
+      "motion": {
+        "caption": "The numbers are read down the column and the total swells.",
+        "durationMs": 1080,
+        "stages": [
+          "Read",
+          "Add",
+          "Total"
+        ]
+      }
+    },
+    {
+      "name": "pdf",
+      "component": "PdfIcon",
+      "label": "PDF",
+      "category": "Files",
+      "description": "A page with a PDF label.",
+      "keywords": [
+        "portable document",
+        "print",
+        "export",
+        "acrobat",
+        "paper"
+      ],
+      "page": "/icons/pdf",
+      "motion": {
+        "caption": "The label is pressed onto the page.",
+        "durationMs": 1060,
+        "stages": [
+          "Aim",
+          "Press",
+          "Hold"
+        ]
+      }
+    },
+    {
+      "name": "cloud",
+      "component": "CloudIcon",
+      "label": "Cloud",
+      "category": "Files",
+      "description": "A cloud with a smaller one behind it.",
+      "keywords": [
+        "online",
+        "storage",
+        "sync",
+        "remote",
+        "weather"
+      ],
+      "page": "/icons/cloud",
+      "motion": {
+        "caption": "The cloud swells and settles while a smaller one goes by behind it.",
+        "durationMs": 1300,
+        "stages": [
+          "Breathe in",
+          "Pass",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "mute",
+      "component": "MuteIcon",
+      "label": "Mute",
+      "category": "Media",
+      "description": "A speaker with a cross beside it.",
+      "keywords": [
+        "silent",
+        "no sound",
+        "volume off",
+        "quiet"
+      ],
+      "page": "/icons/mute",
+      "motion": {
+        "caption": "The speaker pushes twice and the cross holds.",
+        "durationMs": 1140,
+        "stages": [
+          "Push",
+          "Push",
+          "Quiet"
+        ]
+      }
+    },
+    {
+      "name": "microphone-off",
+      "component": "MicrophoneOffIcon",
+      "label": "Microphone Off",
+      "category": "Media",
+      "description": "A microphone with a bar across it.",
+      "keywords": [
+        "mute microphone",
+        "mic off",
+        "muted",
+        "not recording"
+      ],
+      "page": "/icons/microphone-off",
+      "motion": {
+        "caption": "The bar slides aside and the levels jump, then it slides back and they go flat.",
+        "durationMs": 1200,
+        "stages": [
+          "Slide off",
+          "Listen",
+          "Shut"
+        ]
+      }
+    },
+    {
+      "name": "skip-forward",
+      "component": "SkipForwardIcon",
+      "label": "Skip Forward",
+      "category": "Media",
+      "description": "A triangle and a bar, pointing right.",
+      "keywords": [
+        "next track",
+        "next",
+        "forward",
+        "skip"
+      ],
+      "page": "/icons/skip-forward",
+      "motion": {
+        "caption": "The arrow runs into the bar and knocks it on.",
+        "durationMs": 1020,
+        "stages": [
+          "Back up",
+          "Run",
+          "Knock"
+        ]
+      }
+    },
+    {
+      "name": "skip-back",
+      "component": "SkipBackIcon",
+      "label": "Skip Back",
+      "category": "Media",
+      "description": "A bar and a triangle, pointing left.",
+      "keywords": [
+        "previous track",
+        "previous",
+        "back",
+        "start over"
+      ],
+      "page": "/icons/skip-back",
+      "motion": {
+        "caption": "The arrow drifts off and the bar reels it back in with two tugs.",
+        "durationMs": 1080,
+        "stages": [
+          "Drift",
+          "Tug",
+          "Home"
+        ]
+      }
+    },
+    {
+      "name": "repeat",
+      "component": "RepeatIcon",
+      "label": "Repeat",
+      "category": "Media",
+      "description": "Two arrows that make a loop.",
+      "keywords": [
+        "loop",
+        "again",
+        "replay",
+        "cycle"
+      ],
+      "page": "/icons/repeat",
+      "motion": {
+        "caption": "A bead runs round the loop and is back where it began.",
+        "durationMs": 1340,
+        "stages": [
+          "Set off",
+          "Go round",
+          "Again"
+        ]
+      }
+    },
+    {
+      "name": "video",
+      "component": "VideoIcon",
+      "label": "Video",
+      "category": "Media",
+      "description": "A video camera with its lamp on.",
+      "keywords": [
+        "camera",
+        "film",
+        "movie",
+        "clip",
+        "video call"
+      ],
+      "page": "/icons/video",
+      "motion": {
+        "caption": "The camera pans one way and the other while its lamp blinks.",
+        "durationMs": 1280,
+        "stages": [
+          "Pan left",
+          "Pan right",
+          "Centre"
+        ]
+      }
+    },
+    {
+      "name": "music",
+      "component": "MusicIcon",
+      "label": "Music",
+      "category": "Media",
+      "description": "Two notes joined by a beam.",
+      "keywords": [
+        "song",
+        "track",
+        "audio",
+        "sound",
+        "tune"
+      ],
+      "page": "/icons/music",
+      "motion": {
+        "caption": "The notes rock from one side to the other, down on each beat.",
+        "durationMs": 1160,
+        "stages": [
+          "Left",
+          "Right",
+          "Rest"
+        ]
+      }
+    },
+    {
+      "name": "record",
+      "component": "RecordIcon",
+      "label": "Record",
+      "category": "Media",
+      "description": "A red button in a white ring.",
+      "keywords": [
+        "rec",
+        "capture",
+        "start recording",
+        "live"
+      ],
+      "page": "/icons/record",
+      "motion": {
+        "caption": "The button goes down and two rings go out from it.",
+        "durationMs": 1260,
+        "stages": [
+          "Press",
+          "Ring",
+          "Ring"
+        ]
+      }
+    },
+    {
+      "name": "close-circle",
+      "component": "CloseCircleIcon",
+      "label": "Close Circle",
+      "category": "Interface",
+      "description": "A cross in a circle.",
+      "keywords": [
+        "x circle",
+        "failed",
+        "cancel",
+        "clear",
+        "dismiss",
+        "remove"
+      ],
+      "page": "/icons/close-circle",
+      "motion": {
+        "caption": "The cross is struck into the badge, one stroke and then the other.",
+        "durationMs": 1060,
+        "stages": [
+          "Draw in",
+          "Strike",
+          "Strike"
+        ]
+      }
+    },
+    {
+      "name": "blocked",
+      "component": "BlockedIcon",
+      "label": "Blocked",
+      "category": "Interface",
+      "description": "A ring with a bar across it.",
+      "keywords": [
+        "ban",
+        "forbidden",
+        "not allowed",
+        "disabled",
+        "no entry"
+      ],
+      "page": "/icons/blocked",
+      "motion": {
+        "caption": "The bar goes up like a barrier and comes down across the ring.",
+        "durationMs": 1060,
+        "stages": [
+          "Raise",
+          "Drop",
+          "Hold"
+        ]
+      }
+    },
+    {
+      "name": "tag",
+      "component": "TagIcon",
+      "label": "Tag",
+      "category": "Interface",
+      "description": "A price tag on a string.",
+      "keywords": [
+        "label",
+        "price",
+        "category",
+        "topic",
+        "sale"
+      ],
+      "page": "/icons/tag",
+      "motion": {
+        "caption": "The tag swings on its string.",
+        "durationMs": 1180,
+        "stages": [
+          "Lift",
+          "Swing",
+          "Hang"
+        ]
+      }
+    },
+    {
+      "name": "pin",
+      "component": "PinIcon",
+      "label": "Pin",
+      "category": "Interface",
+      "description": "A push pin.",
+      "keywords": [
+        "pinned",
+        "keep on top",
+        "stick",
+        "attach",
+        "fix"
+      ],
+      "page": "/icons/pin",
+      "motion": {
+        "caption": "The pin is pulled out, pushed back in and quivers.",
+        "durationMs": 1100,
+        "stages": [
+          "Pull",
+          "Push",
+          "Quiver"
+        ]
+      }
+    },
+    {
+      "name": "sort",
+      "component": "SortIcon",
+      "label": "Sort",
+      "category": "Interface",
+      "description": "Three bars from long to short, and an arrow.",
+      "keywords": [
+        "order",
+        "arrange",
+        "descending",
+        "sort by",
+        "rank"
+      ],
+      "page": "/icons/sort",
+      "motion": {
+        "caption": "The longest and the shortest bar change places and the arrow nods.",
+        "durationMs": 1180,
+        "stages": [
+          "Mixed",
+          "Trade",
+          "In order"
+        ]
+      }
+    },
+    {
+      "name": "columns",
+      "component": "ColumnsIcon",
+      "label": "Columns",
+      "category": "Interface",
+      "description": "A frame with three tall panels in it.",
+      "keywords": [
+        "layout",
+        "split view",
+        "side by side",
+        "panes"
+      ],
+      "page": "/icons/columns",
+      "motion": {
+        "caption": "The outer panels slide out from behind the middle one.",
+        "durationMs": 1080,
+        "stages": [
+          "Close up",
+          "Slide out",
+          "Stand"
+        ]
+      }
+    },
+    {
+      "name": "dashboard",
+      "component": "DashboardIcon",
+      "label": "Dashboard",
+      "category": "Interface",
+      "description": "Four panels, one with bars and one with a ring.",
+      "keywords": [
+        "overview",
+        "home",
+        "widgets",
+        "analytics",
+        "panels"
+      ],
+      "page": "/icons/dashboard",
+      "motion": {
+        "caption": "The bars grow, the ring goes round and the other panels settle.",
+        "durationMs": 1220,
+        "stages": [
+          "Settle",
+          "Grow",
+          "Go round"
+        ]
+      }
+    },
+    {
+      "name": "board",
+      "component": "BoardIcon",
+      "label": "Board",
+      "category": "Interface",
+      "description": "A board with cards in three columns.",
+      "keywords": [
+        "kanban",
+        "tasks",
+        "project",
+        "trello",
+        "columns of cards"
+      ],
+      "page": "/icons/board",
+      "motion": {
+        "caption": "A card is picked up in one column and put down in the next.",
+        "durationMs": 1200,
+        "stages": [
+          "Pick up",
+          "Carry",
+          "Put down"
+        ]
+      }
+    },
+    {
+      "name": "cursor",
+      "component": "CursorIcon",
+      "label": "Cursor",
+      "category": "Interface",
+      "description": "A mouse pointer.",
+      "keywords": [
+        "pointer",
+        "mouse",
+        "click",
+        "select",
+        "arrow"
+      ],
+      "page": "/icons/cursor",
+      "motion": {
+        "caption": "The pointer comes in and clicks.",
+        "durationMs": 1080,
+        "stages": [
+          "Come in",
+          "Press",
+          "Let go"
+        ]
+      }
+    },
+    {
+      "name": "minimize",
+      "component": "MinimizeIcon",
+      "label": "Minimize",
+      "category": "Interface",
+      "description": "Two arrows that point at each other.",
+      "keywords": [
+        "shrink",
+        "exit full screen",
+        "collapse",
+        "smaller"
+      ],
+      "page": "/icons/minimize",
+      "motion": {
+        "caption": "The two arrows draw back and push in from the corners.",
+        "durationMs": 980,
+        "stages": [
+          "Draw back",
+          "Push in",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "sign-in",
+      "component": "SignInIcon",
+      "label": "Sign In",
+      "category": "Interface",
+      "description": "An arrow that goes into a doorway.",
+      "keywords": [
+        "log in",
+        "login",
+        "enter",
+        "account",
+        "access"
+      ],
+      "page": "/icons/sign-in",
+      "motion": {
+        "caption": "The door opens and the arrow goes in.",
+        "durationMs": 1120,
+        "stages": [
+          "Open",
+          "Go in",
+          "Come back"
+        ]
+      }
+    },
+    {
+      "name": "zoom-in",
+      "component": "ZoomInIcon",
+      "label": "Zoom In",
+      "category": "Navigation",
+      "description": "A lens with a plus in it.",
+      "keywords": [
+        "enlarge",
+        "magnify",
+        "closer",
+        "bigger",
+        "plus"
+      ],
+      "page": "/icons/zoom-in",
+      "motion": {
+        "caption": "The lens leans closer and the plus in it swells.",
+        "durationMs": 1100,
+        "stages": [
+          "Lean in",
+          "Swell",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "trophy",
+      "component": "TrophyIcon",
+      "label": "Trophy",
+      "category": "Learning",
+      "description": "A cup with a number one on it.",
+      "keywords": [
+        "win",
+        "award",
+        "achievement",
+        "first",
+        "prize"
+      ],
+      "page": "/icons/trophy",
+      "motion": {
+        "caption": "The cup is lifted and tilted, and light goes across it.",
+        "durationMs": 1200,
+        "stages": [
+          "Lift",
+          "Tilt",
+          "Set down"
+        ]
+      }
+    },
+    {
+      "name": "streak",
+      "component": "StreakIcon",
+      "label": "Streak",
+      "category": "Learning",
+      "description": "A flame.",
+      "keywords": [
+        "fire",
+        "flame",
+        "daily streak",
+        "hot",
+        "trending",
+        "days in a row"
+      ],
+      "page": "/icons/streak",
+      "motion": {
+        "caption": "The flame leaps and dips, the inside a little after the outside.",
+        "durationMs": 1160,
+        "stages": [
+          "Dip",
+          "Leap",
+          "Burn"
+        ]
+      }
+    },
+    {
+      "name": "brain",
+      "component": "BrainIcon",
+      "label": "Brain",
+      "category": "Learning",
+      "description": "The two halves of a brain.",
+      "keywords": [
+        "think",
+        "mind",
+        "intelligence",
+        "knowledge",
+        "smart"
+      ],
+      "page": "/icons/brain",
+      "motion": {
+        "caption": "A thought jumps from one half of the brain to the other.",
+        "durationMs": 1200,
+        "stages": [
+          "Start",
+          "Jump",
+          "Land"
+        ]
+      }
+    },
+    {
+      "name": "notebook",
+      "component": "NotebookIcon",
+      "label": "Notebook",
+      "category": "Learning",
+      "description": "A ring notebook with a label.",
+      "keywords": [
+        "journal",
+        "notes",
+        "exercise book",
+        "diary",
+        "write down"
+      ],
+      "page": "/icons/notebook",
+      "motion": {
+        "caption": "The cover lifts a little and falls shut.",
+        "durationMs": 1100,
+        "stages": [
+          "Lift",
+          "Look in",
+          "Shut"
+        ]
+      }
+    },
+    {
+      "name": "library",
+      "component": "LibraryIcon",
+      "label": "Library",
+      "category": "Learning",
+      "description": "Three books on a shelf.",
+      "keywords": [
+        "books",
+        "collection",
+        "shelf",
+        "reading list",
+        "reference"
+      ],
+      "page": "/icons/library",
+      "motion": {
+        "caption": "One book is tipped out of the row and pushed back.",
+        "durationMs": 1160,
+        "stages": [
+          "Tip",
+          "Pull",
+          "Push back"
+        ]
+      }
+    },
+    {
+      "name": "calculator",
+      "component": "CalculatorIcon",
+      "label": "Calculator",
+      "category": "Learning",
+      "description": "A calculator with an amber equals key.",
+      "keywords": [
+        "math",
+        "sum",
+        "count",
+        "add up",
+        "numbers"
+      ],
+      "page": "/icons/calculator",
+      "motion": {
+        "caption": "Two keys and then the equals key are pressed, and the answer comes up.",
+        "durationMs": 1120,
+        "stages": [
+          "Press",
+          "Press",
+          "Equals"
+        ]
+      }
+    },
+    {
+      "name": "leaf",
+      "component": "LeafIcon",
+      "label": "Leaf",
+      "category": "Learning",
+      "description": "A leaf with its vein.",
+      "keywords": [
+        "nature",
+        "growth",
+        "eco",
+        "green",
+        "plant"
+      ],
+      "page": "/icons/leaf",
+      "motion": {
+        "caption": "The leaf bends on its stem and swings back.",
+        "durationMs": 1240,
+        "stages": [
+          "Bend",
+          "Swing",
+          "Rest"
+        ]
+      }
+    },
+    {
+      "name": "inbox",
+      "component": "InboxIcon",
+      "label": "Inbox",
+      "category": "Communication",
+      "description": "A letter in a tray.",
+      "keywords": [
+        "tray",
+        "received",
+        "messages",
+        "incoming",
+        "mailbox"
+      ],
+      "page": "/icons/inbox",
+      "motion": {
+        "caption": "A letter drops into the tray, which gives a little.",
+        "durationMs": 1100,
+        "stages": [
+          "Lift",
+          "Drop",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "reply",
+      "component": "ReplyIcon",
+      "label": "Reply",
+      "category": "Communication",
+      "description": "A speech bubble with an arrow going back.",
+      "keywords": [
+        "answer",
+        "respond",
+        "write back",
+        "comment"
+      ],
+      "page": "/icons/reply",
+      "motion": {
+        "caption": "The arrow flicks back the way the message came.",
+        "durationMs": 1060,
+        "stages": [
+          "Pull",
+          "Flick",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "call",
+      "component": "CallIcon",
+      "label": "Call",
+      "category": "Communication",
+      "description": "A telephone handset.",
+      "keywords": [
+        "phone",
+        "telephone",
+        "ring",
+        "dial",
+        "contact"
+      ],
+      "page": "/icons/call",
+      "motion": {
+        "caption": "The handset shakes as it rings, twice.",
+        "durationMs": 1240,
+        "stages": [
+          "Ring",
+          "Ring",
+          "Wait"
+        ]
+      }
+    },
+    {
+      "name": "video-call",
+      "component": "VideoCallIcon",
+      "label": "Video Call",
+      "category": "Communication",
+      "description": "A person on a screen, with a red button under them.",
+      "keywords": [
+        "meeting",
+        "facetime",
+        "conference",
+        "zoom",
+        "webcam"
+      ],
+      "page": "/icons/video-call",
+      "motion": {
+        "caption": "The person on the screen leans in and nods.",
+        "durationMs": 1180,
+        "stages": [
+          "Lean in",
+          "Nod",
+          "Sit back"
+        ]
+      }
+    },
+    {
+      "name": "user-plus",
+      "component": "UserPlusIcon",
+      "label": "Add Person",
+      "category": "Communication",
+      "description": "A person with a plus.",
+      "keywords": [
+        "add user",
+        "invite",
+        "new member",
+        "follow",
+        "user plus"
+      ],
+      "page": "/icons/user-plus",
+      "motion": {
+        "caption": "A person steps up and a plus is pinned on.",
+        "durationMs": 1120,
+        "stages": [
+          "Step up",
+          "Pin",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "smile",
+      "component": "SmileIcon",
+      "label": "Smile",
+      "category": "Communication",
+      "description": "A smiling face.",
+      "keywords": [
+        "happy",
+        "emoji",
+        "face",
+        "reaction",
+        "feedback"
+      ],
+      "page": "/icons/smile",
+      "motion": {
+        "caption": "The face blinks and its smile gets wider.",
+        "durationMs": 1140,
+        "stages": [
+          "Blink",
+          "Grin",
+          "Rest"
+        ]
+      }
+    },
+    {
+      "name": "trend-up",
+      "component": "TrendUpIcon",
+      "label": "Trend Up",
+      "category": "Charts",
+      "description": "A line that climbs to an arrow.",
+      "keywords": [
+        "growth",
+        "increase",
+        "rising",
+        "gain",
+        "up"
+      ],
+      "page": "/icons/trend-up",
+      "motion": {
+        "caption": "The line dips and springs up steeper than before.",
+        "durationMs": 1100,
+        "stages": [
+          "Dip",
+          "Climb",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "trend-down",
+      "component": "TrendDownIcon",
+      "label": "Trend Down",
+      "category": "Charts",
+      "description": "A line that falls to an arrow.",
+      "keywords": [
+        "decline",
+        "decrease",
+        "falling",
+        "loss",
+        "down"
+      ],
+      "page": "/icons/trend-down",
+      "motion": {
+        "caption": "The line holds up for a moment, slumps and bounces once.",
+        "durationMs": 1140,
+        "stages": [
+          "Hold",
+          "Slump",
+          "Bounce"
+        ]
+      }
+    },
+    {
+      "name": "chart-stacked",
+      "component": "ChartStackedIcon",
+      "label": "Stacked Chart",
+      "category": "Charts",
+      "description": "Three bars, each made of parts.",
+      "keywords": [
+        "bar chart",
+        "composition",
+        "breakdown",
+        "parts",
+        "graph"
+      ],
+      "page": "/icons/chart-stacked",
+      "motion": {
+        "caption": "The upper parts lift and drop back onto the lower ones.",
+        "durationMs": 1200,
+        "stages": [
+          "Lift",
+          "Drop",
+          "Stack"
+        ]
+      }
+    },
+    {
+      "name": "chart-ranked",
+      "component": "ChartRankedIcon",
+      "label": "Ranked Chart",
+      "category": "Charts",
+      "description": "Three bars from a line at the left, longest first.",
+      "keywords": [
+        "leaderboard",
+        "horizontal bars",
+        "top list",
+        "ranking",
+        "graph"
+      ],
+      "page": "/icons/chart-ranked",
+      "motion": {
+        "caption": "The bars race out from the line and the first one wins.",
+        "durationMs": 1180,
+        "stages": [
+          "Line up",
+          "Race",
+          "Win"
+        ]
+      }
+    },
+    {
+      "name": "chart-matrix",
+      "component": "ChartMatrixIcon",
+      "label": "Matrix Chart",
+      "category": "Charts",
+      "description": "A grid of cells from dark to light.",
+      "keywords": [
+        "heatmap",
+        "heat map",
+        "correlation",
+        "confusion matrix",
+        "graph"
+      ],
+      "page": "/icons/chart-matrix",
+      "motion": {
+        "caption": "One row and one column are read until they meet.",
+        "durationMs": 1140,
+        "stages": [
+          "Across",
+          "Down",
+          "Meet"
+        ]
+      }
+    },
+    {
+      "name": "chart-forecast",
+      "component": "ChartForecastIcon",
+      "label": "Forecast Chart",
+      "category": "Charts",
+      "description": "A line that spreads out after today.",
+      "keywords": [
+        "prediction",
+        "projection",
+        "estimate",
+        "future",
+        "uncertainty",
+        "graph"
+      ],
+      "page": "/icons/chart-forecast",
+      "motion": {
+        "caption": "The fan after today opens and closes as the guess changes.",
+        "durationMs": 1240,
+        "stages": [
+          "Narrow",
+          "Open",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "commit",
+      "component": "CommitIcon",
+      "label": "Commit",
+      "category": "Development",
+      "description": "A large ring on a line, after a small dot.",
+      "keywords": [
+        "git commit",
+        "save point",
+        "change",
+        "revision",
+        "history"
+      ],
+      "page": "/icons/commit",
+      "motion": {
+        "caption": "One more ring is dropped onto the line.",
+        "durationMs": 1080,
+        "stages": [
+          "Lift",
+          "Drop",
+          "Hold"
+        ]
+      }
+    },
+    {
+      "name": "pull-request",
+      "component": "PullRequestIcon",
+      "label": "Pull Request",
+      "category": "Development",
+      "description": "A line with an arrow pointing to another line.",
+      "keywords": [
+        "pr",
+        "merge request",
+        "review",
+        "propose changes",
+        "contribute"
+      ],
+      "page": "/icons/pull-request",
+      "motion": {
+        "caption": "A dot comes up the second line and the arrow knocks at the first.",
+        "durationMs": 1240,
+        "stages": [
+          "Set off",
+          "Climb",
+          "Knock"
+        ]
+      }
+    },
+    {
+      "name": "workflow",
+      "component": "WorkflowIcon",
+      "label": "Workflow",
+      "category": "Development",
+      "description": "A box joined to two others.",
+      "keywords": [
+        "automation",
+        "process",
+        "flow",
+        "pipeline",
+        "steps",
+        "diagram"
+      ],
+      "page": "/icons/workflow",
+      "motion": {
+        "caption": "The first box finishes and its signal sets off the other two.",
+        "durationMs": 1240,
+        "stages": [
+          "Finish",
+          "Signal",
+          "Start"
+        ]
+      }
+    },
+    {
+      "name": "package",
+      "component": "PackageIcon",
+      "label": "Package",
+      "category": "Development",
+      "description": "A cardboard box with tape over the top.",
+      "keywords": [
+        "npm",
+        "module",
+        "box",
+        "parcel",
+        "bundle",
+        "delivery"
+      ],
+      "page": "/icons/package",
+      "motion": {
+        "caption": "The box is lifted, set down and settles.",
+        "durationMs": 1080,
+        "stages": [
+          "Lift",
+          "Set down",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "laptop",
+      "component": "LaptopIcon",
+      "label": "Laptop",
+      "category": "Devices",
+      "description": "An open laptop.",
+      "keywords": [
+        "computer",
+        "notebook",
+        "macbook",
+        "desktop",
+        "device"
+      ],
+      "page": "/icons/laptop",
+      "motion": {
+        "caption": "The lid tips forward and opens again.",
+        "durationMs": 1080,
+        "stages": [
+          "Tip",
+          "Open",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "phone",
+      "component": "PhoneIcon",
+      "label": "Phone",
+      "category": "Devices",
+      "description": "A phone with a message on its screen.",
+      "keywords": [
+        "mobile",
+        "smartphone",
+        "iphone",
+        "android",
+        "device"
+      ],
+      "page": "/icons/phone",
+      "motion": {
+        "caption": "The phone buzzes and a message drops in at the top.",
+        "durationMs": 1100,
+        "stages": [
+          "Buzz",
+          "Drop in",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "keyboard",
+      "component": "KeyboardIcon",
+      "label": "Keyboard",
+      "category": "Devices",
+      "description": "A keyboard with an amber space bar.",
+      "keywords": [
+        "type",
+        "keys",
+        "shortcut",
+        "input",
+        "device"
+      ],
+      "page": "/icons/keyboard",
+      "motion": {
+        "caption": "Three keys go down one after another, and then the space bar.",
+        "durationMs": 1040,
+        "stages": [
+          "Type",
+          "Type",
+          "Space"
+        ]
+      }
+    },
+    {
+      "name": "wifi",
+      "component": "WifiIcon",
+      "label": "Wifi",
+      "category": "Devices",
+      "description": "A dot with three arcs over it.",
+      "keywords": [
+        "wireless",
+        "network",
+        "signal",
+        "internet",
+        "connection"
+      ],
+      "page": "/icons/wifi",
+      "motion": {
+        "caption": "The signal goes out from the dot, one arc after another.",
+        "durationMs": 1140,
+        "stages": [
+          "Send",
+          "Spread",
+          "Rest"
+        ]
+      }
+    },
+    {
+      "name": "battery",
+      "component": "BatteryIcon",
+      "label": "Battery",
+      "category": "Devices",
+      "description": "A battery with three cells.",
+      "keywords": [
+        "charge",
+        "power",
+        "energy",
+        "full",
+        "device"
+      ],
+      "page": "/icons/battery",
+      "motion": {
+        "caption": "The battery fills, one cell after another.",
+        "durationMs": 1160,
+        "stages": [
+          "Low",
+          "Fill",
+          "Full"
+        ]
+      }
+    },
+    {
+      "name": "hard-drive",
+      "component": "HardDriveIcon",
+      "label": "Hard Drive",
+      "category": "Devices",
+      "description": "An open drive with its arm on the platter.",
+      "keywords": [
+        "disk",
+        "storage",
+        "ssd",
+        "drive",
+        "backup"
+      ],
+      "page": "/icons/hard-drive",
+      "motion": {
+        "caption": "The arm looks for its place on the platter and finds it.",
+        "durationMs": 1160,
+        "stages": [
+          "Seek",
+          "Seek",
+          "Found"
+        ]
+      }
+    },
+    {
+      "name": "cart",
+      "component": "CartIcon",
+      "label": "Cart",
+      "category": "Shopping",
+      "description": "A shopping cart with a parcel in it.",
+      "keywords": [
+        "shopping cart",
+        "basket",
+        "checkout",
+        "buy",
+        "store"
+      ],
+      "page": "/icons/cart",
+      "motion": {
+        "caption": "The cart is pushed off and the parcel in it hops.",
+        "durationMs": 1120,
+        "stages": [
+          "Lean",
+          "Push",
+          "Roll"
+        ]
+      }
+    },
+    {
+      "name": "credit-card",
+      "component": "CreditCardIcon",
+      "label": "Credit Card",
+      "category": "Shopping",
+      "description": "A bank card with a chip.",
+      "keywords": [
+        "payment",
+        "pay",
+        "billing",
+        "debit card",
+        "subscription"
+      ],
+      "page": "/icons/credit-card",
+      "motion": {
+        "caption": "The card is tilted and swiped across.",
+        "durationMs": 1100,
+        "stages": [
+          "Tilt",
+          "Swipe",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "wallet",
+      "component": "WalletIcon",
+      "label": "Wallet",
+      "category": "Shopping",
+      "description": "A wallet with a note in it.",
+      "keywords": [
+        "money",
+        "cash",
+        "balance",
+        "pay",
+        "funds"
+      ],
+      "page": "/icons/wallet",
+      "motion": {
+        "caption": "A note comes up out of the wallet and goes back in.",
+        "durationMs": 1120,
+        "stages": [
+          "Unclasp",
+          "Show",
+          "Put away"
+        ]
+      }
+    },
+    {
+      "name": "gift",
+      "component": "GiftIcon",
+      "label": "Gift",
+      "category": "Shopping",
+      "description": "A wrapped box with a bow.",
+      "keywords": [
+        "present",
+        "reward",
+        "surprise",
+        "bonus",
+        "birthday"
+      ],
+      "page": "/icons/gift",
+      "motion": {
+        "caption": "The lid jumps twice, as if something inside wants out.",
+        "durationMs": 1080,
+        "stages": [
+          "Crouch",
+          "Jump",
+          "Jump"
+        ]
+      }
+    },
+    {
+      "name": "truck",
+      "component": "TruckIcon",
+      "label": "Truck",
+      "category": "Shopping",
+      "description": "A delivery truck.",
+      "keywords": [
+        "delivery",
+        "shipping",
+        "transport",
+        "order",
+        "van"
+      ],
+      "page": "/icons/truck",
+      "motion": {
+        "caption": "The truck pulls away and stops, and its load leans back and forward.",
+        "durationMs": 1140,
+        "stages": [
+          "Rev",
+          "Pull away",
+          "Stop"
+        ]
+      }
+    },
+    {
+      "name": "map",
+      "component": "MapIcon",
+      "label": "Map",
+      "category": "Places",
+      "description": "A folded map with a cross on it.",
+      "keywords": [
+        "directions",
+        "route",
+        "location",
+        "travel",
+        "find"
+      ],
+      "page": "/icons/map",
+      "motion": {
+        "caption": "The map folds a little, opens flat and its cross marks the place.",
+        "durationMs": 1160,
+        "stages": [
+          "Fold",
+          "Open",
+          "Mark"
+        ]
+      }
+    },
+    {
+      "name": "map-pin",
+      "component": "MapPinIcon",
+      "label": "Map Pin",
+      "category": "Places",
+      "description": "A marker with a round hole.",
+      "keywords": [
+        "location",
+        "place",
+        "address",
+        "here",
+        "gps",
+        "marker"
+      ],
+      "page": "/icons/map-pin",
+      "motion": {
+        "caption": "The marker drops onto its spot and the ground answers.",
+        "durationMs": 1080,
+        "stages": [
+          "Lift",
+          "Drop",
+          "Answer"
+        ]
+      }
+    },
+    {
+      "name": "compass",
+      "component": "CompassIcon",
+      "label": "Compass",
+      "category": "Places",
+      "description": "A compass with a red and blue needle.",
+      "keywords": [
+        "direction",
+        "explore",
+        "navigate",
+        "north",
+        "discover"
+      ],
+      "page": "/icons/compass",
+      "motion": {
+        "caption": "The needle swings past north and back until it finds it.",
+        "durationMs": 1240,
+        "stages": [
+          "Turn",
+          "Swing",
+          "Find north"
         ]
       }
     }

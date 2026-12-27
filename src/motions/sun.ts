@@ -18,7 +18,6 @@ export const SUN_GEOMETRY={coreRadius:4.4,waveRadius:4.65,rayInner:4.35,rayOuter
 export const SUN_ART={
  disc:'M12 7.6a4.4 4.4 0 1 0 0 8.8a4.4 4.4 0 1 0 0-8.8Z',
  ray:'M11.175 2.3a.825.825 0 0 1 1.65 0v2.05a.825.825 0 0 1-1.65 0Z',
- rayLine:'M12 2.3v2.05',
  tips:'M11.65 .55h.7',
 };
 const T=SUN_TIMING,G=SUN_GEOMETRY;

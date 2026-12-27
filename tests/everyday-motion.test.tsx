@@ -50,7 +50,7 @@ test('settings leaves the aperture empty and its rim response follows the stoppe
    assert.ok(Math.hypot(x+t*dx,y+t*dy)>8.2);
   }
  }
- for(const texture of ['dither','solid','outline'] as const){
+ for(const texture of ['dither','solid'] as const){
   const svg=renderToStaticMarkup(<DitherIcon name="settings" texture={texture}/>);
   const parts=[...svg.matchAll(/<g data-part="([^"]+)"/g)].map(m=>m[1]);
   assert.deepEqual(parts,['settings-gear','tooth-light','rim-ticks'],'no inserted mechanism inside the gear');
@@ -63,7 +63,7 @@ test('user retains neck clearance and a fixed base through the nod; greeting fol
   const [,tx,ty,degrees,sx,sy]=frame.transform!.match(/^translate\(([-\d.]+)px,([-\d.]+)px\) rotate\(([-\d.]+)deg\) scale\(([-\d.]+),([-\d.]+)\)$/)!;
   assert.ok(Math.abs(Number(tx))<.5);
   const angle=Number(degrees)*Math.PI/180;
-  // Support function of the actual drawn ellipse, including rotation and outline.
+  // Support function of the actual drawn ellipse, including rotation.
   const centerY=11.35+(7.3-11.35)*Number(sy)*Math.cos(angle)+Number(ty);
   const radiusY=Math.hypot(3.65*Number(sx)*Math.sin(angle),4.05*Number(sy)*Math.cos(angle));
   bottom=Math.max(bottom,centerY+radiusY+.7);
@@ -73,13 +73,13 @@ test('user retains neck clearance and a fixed base through the nod; greeting fol
  for(const frame of shoulders.frames){
   const sy=Number(frame.transform!.match(/^scale\([\d.]+,([\d.]+)\)$/)![1]);
   const top=21.2+(14.45-21.2)*sy-.7;
-  assert.ok(top-bottom>.55,'head and shoulders never merge, including the outline stroke');
+  assert.ok(top-bottom>.55,'head and shoulders never merge');
  }
  for(const part of ['greeting-0','greeting-1'])assert.ok(user.tracks.find(t=>t.part===part)!.frames.filter(f=>f.at<=USER_TIMING.rise).every(f=>f.opacity===0));
 });
 
 test('multiple everyday icons keep mask and clip references isolated in each texture',()=>{
- for(const texture of ['dither','solid','outline'] as const){
+ for(const texture of ['dither','solid'] as const){
   const svg=renderToStaticMarkup(<>{['search','home','settings','user','search','home','settings','user'].map((name,i)=><DitherIcon key={i} name={name} texture={texture}/>)}</>);
   const ids=[...svg.matchAll(/<(?:mask|clipPath) id="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(ids.length,new Set(ids).size);

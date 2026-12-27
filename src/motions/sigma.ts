@@ -31,7 +31,6 @@ const TIMING={
 export const SIGMA_GEOMETRY={waist:[12.7,12] as const,corner:[6.5,19] as const,result:[18.2,19] as const};
 export const SIGMA_ART={
  body:'M5.7 3.2H19v4h-1.65V5H8.1l6.1 7-6.1 7h9.25v-2.2H19v4H5.7a.85.85 0 0 1-.64-1.4l6.9-7.4-6.9-7.4a.85.85 0 0 1 .64-1.4Z',
- line:'M18.2 6.2V4.1H5.9l7.2 7.9-7.2 7.9h12.3v-2.2',
  terminal:'M17.95 17.2v2.2h-2.4',
  upperWitness:'M20.5 17.5l1.25-.45',lowerWitness:'M20.5 20l1.25.45',
 };
@@ -44,7 +43,7 @@ const TERM={small:'scale(.45)',ink:.85,ease:'cubic-bezier(.5,0,.35,1)'};
 const TRACE={origin:'12.7px 12px',rest:'translate(0px,0px)',corner:'translate(-6.2px,7px)',result:'translate(5.5px,7px)',ink:.9};
 const RECEIVER={origin:'12.7px 12px',small:'scale(.5)',full:'scale(1.35)',ink:.85};
 const RESULT={origin:'18px 19px',small:'scale(.7)',full:'scale(1)',ink:.95};
-export const sigma=motion(TIMING.settle,'Terms gather at the operator before a result leaves.',['Gather','Combine','Release'],[
+export const sigma=motion(TIMING.settle,'Individual terms flow into the sigma symbol and exit as one total.',['Gather','Combine','Release'],[
  ...SIGMA_TERMS.map(t=>{
   const start=`translate(${t.x-12.7}px,${t.y-12}px) ${TERM.small}`;
   const arrival='translate(0px,0px) scale(.85)';

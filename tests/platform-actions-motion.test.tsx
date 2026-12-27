@@ -16,7 +16,7 @@ const peak=(t:Track)=>t.frames.reduce((a,b)=>(b.opacity??0)>(a.opacity??0)?b:a).
 test('platform action exports have semantic labels and isolated masks in all materials',()=>{
  for(const [name,label,Icon] of [['save-preferences','Save Preferences',SavePreferencesIcon],['file-explorer','File Explorer',FileExplorerIcon],['expand-view','Expand View',ExpandViewIcon],['sign-out','Sign Out',SignOutIcon]] as const){
   assert.equal(definitions.find(d=>d.name===name)?.label,label);
-  for(const texture of ['dither','solid','outline'] as const){
+  for(const texture of ['dither','solid'] as const){
    const svg=renderToStaticMarkup(<><Icon texture={texture} title={label}/><Icon texture={texture} animate={false}/></>);
    assert.ok(svg.includes(`aria-label="${label}"`));
    const ids=[...svg.matchAll(/<(?:mask|clipPath) id="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);

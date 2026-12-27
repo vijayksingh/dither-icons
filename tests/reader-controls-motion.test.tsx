@@ -6,27 +6,24 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {Resvg} from '@resvg/resvg-js';
 import * as library from '../src';
 import {keyframesFor, styleForStudy, type Study} from '../src/choreography';
-import {SETS} from '../demo/MotionStudies';
 import {filterIcons} from '../demo/model';
 import {sharePage, socialMetadata} from '../demo/content/social';
 import {READER_CONTROLS_STYLE as INK} from '../src/motions/reader-controls-style';
-import {READER_STYLE as READER, READER_OUTLINE as OUTLINE} from '../src/motions/reader-style';
+import {READER_STYLE as READER} from '../src/motions/reader-style';
 import {dragHandle, dragTransform, dragSeatArt, DRAG_HANDLE_EASE as DE, DRAG_HANDLE_POSES as DP, DRAG_HANDLE_ART as DA, DRAG_HANDLE_GEOMETRY as D, DRAG_HANDLE_TIMING as DT} from '../src/motions/drag-handle';
 import {skipBlock, SKIP_BLOCK_ART as SA, SKIP_BLOCK_GEOMETRY as S, SKIP_BLOCK_TIMING as ST} from '../src/motions/skip-block';
 import {collapseRail, COLLAPSE_RAIL_ART as CA, COLLAPSE_RAIL_GEOMETRY as C, COLLAPSE_RAIL_TIMING as CT} from '../src/motions/collapse-rail';
 import {headphones, HEADPHONES_ART as HA, HEADPHONES_GEOMETRY as H, HEADPHONES_TIMING as HT} from '../src/motions/headphones';
 
 const names = ['drag-handle', 'skip-block', 'collapse-rail', 'headphones'];
-const textures = ['dither', 'solid', 'outline'] as const;
+const textures = ['dither','solid'] as const;
 const track = (study: Study, part: string) => study.tracks.find(t => t.part === part)!;
 const darkThrough = (study: Study, part: string, time: number) => {
   assert.ok(track(study, part).frames.filter(f => f.at <= time).every(f => f.opacity === 0), `${part}: response must follow its cause`);
 };
 const svgFor = (name: string, texture: library.Texture = 'solid', size = 48) => renderToStaticMarkup(<library.DitherIcon name={name} texture={texture} size={size} animate={false}/>);
 
-test('reader controls expose exactly four named additions, a separate studio family, and searchable meanings', () => {
-  assert.deepEqual(SETS['Cognimated reader controls'], names);
-  assert.deepEqual(SETS['Cognimated reader'], ['reading-focus', 'start-at-text', 'listen', 'read-aloud']);
+test('reader controls expose exactly four named additions and searchable meanings', () => {
   const entries = [
     ['drag-handle', library.DragHandleIcon, 'reposition'], ['skip-block', library.SkipBlockIcon, 'bypass'],
     ['collapse-rail', library.CollapseRailIcon, 'floating rail'], ['headphones', library.HeadphonesIcon, 'audio output'],
@@ -78,7 +75,7 @@ test('Drag Handle accelerates into real stops, transfers weight, then rebounds',
   assert.ok(!dragHandle.tracks.some(t => t.part === 'drag-contact'), 'a floating shadow must not substitute for a receiver');
   for (const texture of textures) {
     const contour = texture === 'solid' ? INK.solidContour : D.contour;
-    const response = texture === 'outline' ? INK.outlineResponse : INK.response;
+    const response = INK.response;
     const seat = dragSeatArt(contour, response);
     assert.ok(svgFor('drag-handle', texture).includes(`d="${seat.stop}"`), 'test the actual material-specific drawn receiving surface');
     for (let i = 0; i <= 100; i++) {
@@ -126,7 +123,7 @@ test('Skip Block passes a whole retained chunk through an empty gutter before cu
   assert.ok(S.markerX + S.cap + S.contour / 2 < S.textX - .625, 'bracket never crosses the prose');
   assert.equal((SA.bypass.match(/M/g) ?? []).length, 1, 'one connected arrow outline, no overlaid arrowhead');
   assert.ok(SA.bypass.endsWith('Z'), 'filled arrow contour closes without crossing a stroke joint');
-  assert.ok(S.arrowTipX + INK.outlineEdge / 2 < S.markerX + S.gutterTravel - S.contour / 2);
+  assert.ok(S.arrowTipX + .25 < S.markerX + S.gutterTravel - S.contour / 2);
   assert.ok(S.markerBottom + S.step + S.contour / 2 < 24);
   darkThrough(skipBlock, 'skip-next-line', ST.arrive);
   assert.ok(!skipBlock.tracks.some(t => /current|next-block|bypass/.test(t.part)));
@@ -205,7 +202,7 @@ test('React and SVG share neutral tracks, finite playback and a motion-free redu
   }
 });
 
-test('new silhouettes rasterize distinctly at compact sizes and Outline has transparent contour cores', () => {
+test('new silhouettes rasterize distinctly at compact sizes', () => {
   const cache = new Map<string, Buffer>();
   const raster = (name: string, texture: library.Texture, size: number) => {
     const key = `${name}/${texture}/${size}`;
@@ -217,10 +214,9 @@ test('new silhouettes rasterize distinctly at compact sizes and Outline has tran
   for (const [i, name] of names.entries()) {
     const [x, y] = cores[i], alphaIndex = (Math.floor(y * 8) * 192 + Math.floor(x * 8)) * 4 + 3;
     assert.ok(raster(name, 'solid', 192)[alphaIndex] > 240, `${name}: solid contour spine`);
-    assert.equal(raster(name, 'outline', 192)[alphaIndex], 0, `${name}: true transparent outline core`);
     for (const size of [16, 24, 48]) {
-      const solid = raster(name, 'solid', size), outline = raster(name, 'outline', size);
-      assert.ok(mass(outline) > 0 && mass(outline) < mass(solid));
+      const solid = raster(name, 'solid', size);
+      assert.ok(mass(solid) > 0);
       assert.ok(mass(raster(name, 'dither', size)) > 0);
       for (const other of [...names.filter(n => n !== name), 'panel-left-close', 'volume', 'listen']) {
         assert.notDeepEqual(solid, raster(other, 'solid', size), `${name}/${other}: must have distinct static drawings`);
@@ -229,22 +225,16 @@ test('new silhouettes rasterize distinctly at compact sizes and Outline has tran
   }
 });
 
-test('screenshot regressions: centered grip, lighter solid bands and no outline lines through receiving joints', () => {
+test('screenshot regressions: centered grip, and solid bands at the reader weights', () => {
   assert.equal((D.left + D.right) / 2, 12);
   assert.equal((D.top + D.bottom) / 2, 12);
   assert.equal((D.ribStart + D.ribEnd) / 2, 12);
   assert.equal((DA.registration.match(/M/g) ?? []).length, 4, 'balanced registration corners');
   assert.deepEqual(
-    [INK.contour, INK.solidContour, INK.text, INK.outlineText, INK.response, INK.outlineResponse, INK.outlineEdge],
-    [READER.contour, READER.contour, READER.text, OUTLINE.text, READER.response, OUTLINE.response, OUTLINE.edge],
+    [INK.contour, INK.solidContour, INK.text, INK.response],
+    [READER.contour, READER.contour, READER.text, READER.response],
     'material weights match the initial reader batch instead of the rejected thin revision',
   );
-  const alpha = (name: string, x: number, y: number) => {
-    const pixels = new Resvg(svgFor(name, 'outline', 192), {font: {loadSystemFonts: false}}).render().pixels;
-    return pixels[(Math.floor(y * 8) * 192 + Math.floor(x * 8)) * 4 + 3];
-  };
-  assert.equal(alpha('headphones', 4.5, 12), 0, 'headband cannot cross the cup transparent core');
-  assert.equal(alpha('collapse-rail', 16.5, 8), 0, 'retracting rail cannot cross the cap transparent core');
 });
 
 test('generated manifest, agent reference and share metadata agree with the four public names and timings', () => {

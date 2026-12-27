@@ -12,7 +12,7 @@ import {lifebuoy,LIFEBUOY_GEOMETRY} from '../src/motions/lifebuoy';
 const track=(s:Study,p:string)=>s.tracks.find(t=>t.part===p)!;
 const peak=(t:Track)=>t.frames.reduce((a,b)=>(b.opacity??0)>(a.opacity??0)?b:a).at;
 test('platform navigation exports render named static icons with isolated masks in every material',()=>{
- for(const Icon of [WorkspaceIcon,GaugeIcon,OrbitIcon,LifebuoyIcon])for(const texture of ['dither','solid','outline'] as const){
+ for(const Icon of [WorkspaceIcon,GaugeIcon,OrbitIcon,LifebuoyIcon])for(const texture of ['dither','solid'] as const){
   const svg=renderToStaticMarkup(<><Icon texture={texture} title="Navigate" animate={false}/><Icon texture={texture}/></>);
   assert.match(svg,/role="img" aria-label="Navigate"/);assert.match(svg,/data-animate="false"/);
   const ids=[...svg.matchAll(/<(?:mask|clipPath) id="([^"]+)"/g)].map(m=>m[1]);
@@ -58,7 +58,7 @@ test('orbit maintains one elliptical trajectory across front, rear, occlusion, a
   const x=sx+dx-g.x,y=sy+dy-g.y;
   assert.ok(Math.abs((x/g.rx)**2+(y/g.ry)**2-1)<.00002,'sample must lie on the actual ellipse');
   const px=g.x+x*Math.cos(tilt)-y*Math.sin(tilt),py=g.y+x*Math.sin(tilt)+y*Math.cos(tilt),r=(g.satelliteRadius+.7)*scale;
-  assert.ok(px-r>0&&px+r<24&&py-r>0&&py+r<24,'outline satellite stays in the icon');
+  assert.ok(px-r>0&&px+r<24&&py-r>0&&py+r<24,'the satellite stays in the icon');
   return {x,y};
  });
  for(let i=1;i<points.length;i++){

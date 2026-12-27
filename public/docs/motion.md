@@ -10,6 +10,7 @@ Each icon plays a short animation and returns to its starting pose. In Download,
 - Pointer entry, keyboard focus and a click or tap can trigger playback.
 - Leaving the target lets the gesture finish. Repeated input during playback is ignored.
 - Unmounting, animate={false}, or a reduced-motion preference cancels the running tracks.
+- Loading and Refresh are the two that go on: they repeat while active is true, then finish the turn they are in.
 
 ## Trigger from the parent button
 

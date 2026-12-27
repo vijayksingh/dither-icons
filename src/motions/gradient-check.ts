@@ -21,7 +21,6 @@ const TIMING={
 export const GRADIENT_GEOMETRY={center:12,restSpan:6,pickupSpan:6.25,inspectSpan:2.5,radius:1.25};
 export const gradientY=(x:number)=>15-.5*(x-12)-.04*(x-12)**2;
 export const GRADIENT_ART={
- curve:'M3 16.26Q12 18.24 21 7.26',
  band:'M3 15.66Q12 17.64 21 6.66L21 7.86Q12 18.84 3 16.86Z',
  axes:'M2.5 5v16h19',
  tangent:'M9.2 16.4 14.8 13.6',

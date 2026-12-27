@@ -29,10 +29,8 @@ const TIMING={
 export const CAP_GEOMETRY={pivot:[12,16] as const,hinge:[20,9.4] as const,tuft:[20,16.3] as const};
 export const CAP_ART={
  board:'M2.4 8.3 11.6 3.7a.9.9 0 0 1 .8 0l9.2 4.6a.5.5 0 0 1 0 .9l-9.2 4.6a.9.9 0 0 1-.8 0L2.4 9.2a.5.5 0 0 1 0-.9Z',
- boardLine:'M2.7 8.75 12 4.1l9.3 4.65L12 13.4Z',
  rim:'M2.3 9.1 12 13.95 21.7 9.1v.8L12 14.75 2.3 9.9Z',
  crown:'M6.4 11.3v4.35c0 3.75 11.2 3.75 11.2 0V11.3L12 14.1Z',
- crownLine:'M7.1 12.1v3.4c0 2.8 9.8 2.8 9.8 0v-3.4',
  cord:'M12 8.6 20 9.4',hanging:'M20 9.4v6.9',
  tuft:'M19.4 16.3h1.2l.55 3.1h-2.3Z',
  edge:'M5.2 8.6 12 5.2l5.1 2.55',

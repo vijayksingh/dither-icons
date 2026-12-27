@@ -24,7 +24,6 @@ const TIMING={
 export const RHYTHM_GEOMETRY={pivot:[12,17.8] as const,rest:-12,pickup:-16,beat:16};
 export const RHYTHM_ART={
  case:'M9 2.6h6a1 1 0 0 1 .96.73l4.83 17a.8.8 0 0 1-.77 1.02H3.98a.8.8 0 0 1-.77-1.02l4.83-17A1 1 0 0 1 9 2.6ZM9.4 4.1 5 19.9h14L14.6 4.1Z',
- outline:'M9 3.35h6l4.7 17.25H4.3Z',
  arm:'M11.5 7.2a.5.5 0 0 1 1 0v2.1h-1ZM11.5 12.4h1v5.4h-1Z',
  weight:'M10.6 9.3h2.8a.65.65 0 0 1 .65.65v1.8a.65.65 0 0 1-.65.65h-2.8a.65.65 0 0 1-.65-.65v-1.8a.65.65 0 0 1 .65-.65Z',
  foot:'M5.5 22.1h13',

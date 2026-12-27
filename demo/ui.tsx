@@ -1,4 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { DitherIcon } from '../src';
+import { useSite } from './settings';
 
 // ANIMATION STORYBOARD — site surfaces, separate from icon performances.
 //    0ms: press acknowledges input; opened surface starts at 97% / +8px.
@@ -7,17 +9,21 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 // 2000ms: successful copy feedback returns to its resting label.
 export const TIMING = { dismiss: 160, enter: 280, copied: 2000 };
 
-export function Glyph({ name, size = 18 }: { name: 'arrow' | 'down' | 'copy' | 'check' | 'close' | 'search' | 'replay' | 'sun' | 'moon' | 'code' | 'chevron' | 'menu'; size?: number }) {
-  const paths = {
-    menu: 'M5 7h14M5 12h14M5 17h14',
-    arrow: 'M5 12h14M13 6l6 6-6 6', down: 'M12 4v12M7 11l5 5 5-5M5 19h14',
-    copy: 'M9 9h11v11H9zM15 9V4H4v11h5', check: 'm5 12 4 4L19 6',
-    close: 'm6 6 12 12M6 18 18 6', search: 'M21 21l-5-5M18 10a8 8 0 1 1-16 0 8 8 0 0 1 16 0',
-    replay: 'M4 10a8 8 0 1 1 1 7M4 4v6h6',
-    sun: 'M12 3V1M12 23v-2M3 12H1M23 12h-2M4 4l2 2M18 18l2 2M4 20l2-2M18 6l2-2M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0',
-    moon: 'M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14', code: 'm8 6-6 6 6 6M16 6l6 6-6 6m-3-15-2 18', chevron: 'm7 10 5 5 5-5',
-  };
-  return <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>;
+const ICONS = { arrow: 'arrow-right', back: 'arrow-left', next: 'arrow-right', down: 'download', chevron: 'chevron-down', replay: 'retry', undo: 'undo', redo: 'redo', page: 'web-page', format: 'crop', adjust: 'sliders', presets: 'presets', palette: 'palette', text: 'text', play: 'play', pause: 'pause', copy: 'copy', check: 'check', close: 'close', search: 'search', sun: 'sun', moon: 'moon', code: 'code', menu: 'menu', shuffle: 'shuffle', github: 'github', x: 'x', linkedin: 'linkedin' } as const;
+/** These follow a word instead of standing for an action, so they stay in the word's own color. */
+const TRAILING: string[] = ['arrow', 'chevron'];
+
+/**
+ * An icon from the kit in one of the site's own buttons. It plays when the pointer or the keyboard reaches the button,
+ * not only the few pixels of the icon. `size` is the size of the text it stands beside; in color it is drawn a little larger.
+ */
+export function Glyph({ name, size = 18 }: { name: keyof typeof ICONS; size?: number }) {
+  const { motion } = useSite();
+  const mark = useRef<SVGSVGElement>(null);
+  // Before the icon looks for its trigger, which it does once it is on the page.
+  useLayoutEffect(() => { mark.current?.closest('button, a, summary')?.classList.add('di-trigger'); }, []);
+  const flat = TRAILING.includes(name);
+  return <DitherIcon ref={mark} name={ICONS[name]} className="glyph" size={flat ? size : Math.max(18, size + 3)} texture={flat ? 'solid' : 'color'} animate={motion} active={name === 'check'} />;
 }
 
 export function CopyButton({ value, label = 'Copy code', compact = false, onError }: { value: string; label?: string; compact?: boolean; onError: () => void }) {
@@ -37,6 +43,14 @@ export function CopyButton({ value, label = 'Copy code', compact = false, onErro
     {!compact && <span>{copied ? 'Copied' : label}</span>}
     {compact && <span className="tooltip">{copied ? 'Copied!' : 'Copy'}</span>}
     <span className="sr-only" role="status">{copied ? `${label} copied to clipboard` : ''}</span>
+  </button>;
+}
+
+/** Moves a demo to another look. */
+export function ShuffleButton({ label, onShuffle }: { label: string; onShuffle: () => void }) {
+  return <button type="button" className="shuffle-button icon-button" aria-label={label} onClick={onShuffle}>
+    <Glyph name="shuffle" size={16} />
+    <span className="tooltip">Shuffle</span>
   </button>;
 }
 

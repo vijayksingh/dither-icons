@@ -49,7 +49,7 @@ const MARKER = {
   arrived: `translate(0px, ${G.step}px)`,
 };
 const RESPONSE = {origin: `${G.textX}px ${G.responseY}px`, start: 'scaleX(.15)', full: 'scaleX(1)', ink: .9};
-export const skipBlock = motion(T.settle, 'The margin bracket bypasses one text block and settles beside the next.', ['Withdraw', 'Bypass', 'Resume'], [
+export const skipBlock = motion(T.settle, 'The bracket jumps past one block of text and settles beside the next.', ['Withdraw', 'Bypass', 'Resume'], [
   actor('skip-marker', MARKER.origin, [
     pose(T.rest, MARKER.rest), pose(T.withdraw, MARKER.outside, ease.settle),
     pose(T.bypass, MARKER.bypassed), pose(T.arrive, MARKER.arrived),

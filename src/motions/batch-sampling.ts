@@ -30,12 +30,11 @@ export const BATCH_GEOMETRY={radius:1.25,seatY:19.25,floor:20.5};
 export const BATCH_ART={
  source:'M3.1 12.5V3a.8.8 0 0 1 .8-.8h16.2a.8.8 0 0 1 .8.8v9.5',
  tray:'M2.9 16.8h1.2v3.7h15.8v-3.7h1.2v4.1a.8.8 0 0 1-.8.8H3.7a.8.8 0 0 1-.8-.8Z',
- trayLine:'M3.5 16.8v4.3h17v-4.3',
  receipt:'M8.5 23h7',
 };
 const COPY={origin:'0px 0px',rest:'translateY(0px)'};
 const SEAT={rest:'scaleX(.4)',open:'scaleX(1)'};
-export const batchSampling=motion(TIMING.settle,'Take a subset. Keep the source.',['Mark','Collect','Hold'],[
+export const batchSampling=motion(TIMING.settle,'A handful of items are sampled out while the full batch stays intact.',['Mark','Collect','Hold'],[
  ...BATCH_SELECTION.flatMap((p,i)=>{
   const delay=i*TIMING.stagger,distance=BATCH_GEOMETRY.seatY-p.y,land=`translateY(${distance}px)`;
   const copyFrames=[light(TIMING.rest,0,COPY.rest),{...light(TIMING.depart+delay,0,COPY.rest),easing:ease.accelerate},{...light(TIMING.emerge+delay,1,`translateY(${distance*.18}px)`),easing:ease.accelerate},light(TIMING.contact+delay,1,land),light(TIMING.hold,1,land),light(TIMING.fade,0,land),light(TIMING.settle,0,COPY.rest)];

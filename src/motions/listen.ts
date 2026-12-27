@@ -45,7 +45,7 @@ const T = LISTEN_TIMING;
 const NEAR = {rest: 'translateX(0px)', crest: `translateX(${G.nearTravel}px)`};
 const FAR = {rest: 'translateX(0px)', crest: `translateX(${G.farTravel}px)`};
 const SOURCE = {origin: `${G.textX}px ${G.responseY}px`, start: 'scaleX(.12)', full: 'scaleX(1)', ink: .9};
-export const listen = motion(T.settle, 'A line is read on the page; the two sound arcs answer outward.', ['Read', 'Speak', 'Carry'], [
+export const listen = motion(T.settle, 'A line of text lights up and sends out two expanding sound arcs.', ['Read', 'Speak', 'Carry'], [
   actor('listen-source', SOURCE.origin, [light(T.rest, 0, SOURCE.start), light(T.read, 0, SOURCE.start), light(T.phrase, SOURCE.ink, SOURCE.full), light(T.sourceHold, SOURCE.ink, SOURCE.full), light(T.clear, 0, SOURCE.full), light(T.settle, 0, SOURCE.start)]),
   actor('listen-near', G.origin, [pose(T.rest, NEAR.rest), pose(T.phrase, NEAR.rest, ease.settle), pose(T.near, NEAR.crest), pose(T.far, NEAR.crest), pose(T.nearRest, NEAR.rest), pose(T.settle, NEAR.rest)]),
   actor('listen-far', G.origin, [pose(T.rest, FAR.rest), pose(T.farStart, FAR.rest, ease.settle), pose(T.far, FAR.crest), pose(T.sourceHold, FAR.crest), pose(T.farRest, FAR.rest), pose(T.settle, FAR.rest)]),

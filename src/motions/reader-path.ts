@@ -35,7 +35,7 @@ const TONGUE = {origin: `${G.spineX}px ${G.hingeY}px`, rest: 'rotate(0deg)', sel
 const RESPONSE = {ink: .95, narrow: 'scaleY(.1)', full: 'scaleY(1)', short: 'scaleX(.1)', wide: 'scaleX(1)'};
 const frames = [pose(T.rest, TONGUE.rest), pose(T.brace, `rotate(${G.takeUp}deg)`, ease.accelerate),
   pose(T.seat, TONGUE.selected), pose(T.return, TONGUE.selected, ease.smooth), pose(T.settle, TONGUE.rest)];
-export const readerPath = motion(T.settle, 'The gate selects the main column; the aside stays beside it.', ['Route', 'Latch', 'Continue'], [
+export const readerPath = motion(T.settle, 'The switch directs focus to the main column while the aside stays beside it.', ['Route', 'Latch', 'Continue'], [
   actor('reader-route-gate', TONGUE.origin, frames), actor('reader-route-cut', TONGUE.origin, frames),
   actor('reader-route-junction', `${G.spineX}px ${G.hingeY + G.tongueLength}px`, [
     light(T.rest, 0, RESPONSE.narrow), light(T.seat, 0, RESPONSE.narrow), light(T.junction, RESPONSE.ink, RESPONSE.full),

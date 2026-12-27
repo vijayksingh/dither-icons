@@ -6,6 +6,8 @@ import * as library from '../src';
 import { docs } from '../demo/content/docs';
 import { agentPrompt } from '../demo/content/agent';
 import { canonicalPath } from '../demo/routing';
+import { sharePages } from '../demo/content/social';
+import { releases } from '../demo/content/changelog';
 
 const read = (path: string) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const manifest = JSON.parse(read('public/icons.json'));
@@ -41,13 +43,13 @@ test('every downloadable guide contains the published sections and working local
     }
     assert.ok(full.includes(markdown.trim()), `${path} is in the complete guide`);
   }
-  for (const [, path] of index.matchAll(/\]\((\/[^)]+)\)/g)) assert.ok(existsSync(new URL(`../public${path}`, import.meta.url)), `${path} exists`);
+  for (const [, path] of index.matchAll(/\]\((\/[^)]+)\)/g)) assert.ok(sharePages.some(page => page.path === path) || existsSync(new URL(`../public${path}`, import.meta.url)), `${path} exists`);
   for (const icon of manifest.icons) assert.ok(full.includes(`| ${icon.name} | ${icon.component} |`));
 });
 
 test('agent instructions carry the selected component and host integration contract', () => {
-  const prompt = agentPrompt('sign-out', 'outline', 24, 'https://icons.example');
-  for (const token of ['SignOutIcon', 'texture="outline"', 'size={24}', 'color="currentColor"', 'aria-label="Sign Out"', 'di-trigger', 'https://icons.example/icons.json', 'reduced motion', 'existing application action and state', 'Install @unlocalhosted/dither-icons from npm']) assert.ok(prompt.includes(token), token);
+  const prompt = agentPrompt('sign-out', 'solid', 24, 'https://icons.example');
+  for (const token of ['SignOutIcon', 'texture="solid"', 'size={24}', 'color="currentColor"', 'aria-label="Sign Out"', 'di-trigger', 'https://icons.example/icons.json', 'reduced motion', 'existing application action and state', 'Install @unlocalhosted/dither-icons from npm']) assert.ok(prompt.includes(token), token);
   assert.ok(!prompt.includes('SavePreferencesIcon'));
 });
 
@@ -79,4 +81,13 @@ test('serialized SVG contains actual motion and reduced-motion CSS, not an empty
     assert.ok(svg.includes('@media(prefers-reduced-motion:reduce)'), `${icon.name}: stillness fallback survives`);
     assert.ok(!svg.includes('<style></style>'), icon.name);
   }
+});
+
+test('the changelog starts with the version being released and names only icons that exist', () => {
+  const version = JSON.parse(read('package.json')).version;
+  assert.equal(releases.find(release => release.kit === 'Icons')!.version, version);
+  const names = new Set(library.definitions.map(icon => icon.name)), added = releases.flatMap(release => release.icons ?? []);
+  for (const name of added) assert.ok(names.has(name), name);
+  assert.equal(new Set(added).size, added.length, 'an icon is new once');
+  for (const release of releases) assert.ok(read('CHANGELOG.md').includes(`${release.version} (${release.date})`), release.version);
 });

@@ -26,8 +26,6 @@ export const MILESTONE_ART={
  base:'M5.1 19.5h7.4v1.3H5.1ZM3.6 21h10.4v1.3H3.6Z',
  root:'M9.5 5C11 4.4 12.4 4.8 14 5.5v7c-1.6-.7-3-1.1-4.5-.5Z',
  free:'M14 5.5c2.1.9 4.1.8 6-.5v7c-1.9 1.3-3.9 1.4-6 .5Z',
- rootLine:'M9.5 5C11 4.4 12.4 4.8 14 5.5M9.5 12c1.5-.6 2.9-.2 4.5.5',
- freeLine:'M14 5.5c2.1.9 4.1.8 6-.5v7c-1.9 1.3-3.9 1.4-6 .5',
  edge:'M19.35 6.4v4.8',upper:'M21.4 6.4q.8-.5 1-.9',lower:'M21.4 10.8q.7-.2 1.1-.6',
 };
 const ROOT={origin:'9.5px 8.5px',gather:'skewY(2deg) scaleX(.99)',pull:'skewY(-5deg) scaleX(1.035)',return:'skewY(1.5deg) scaleX(.995)'};

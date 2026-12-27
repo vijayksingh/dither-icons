@@ -7,7 +7,7 @@ import {studies,keyframesFor,styleForStudy} from '../src/choreography';
 
 test('every timeline binds to real SVG parts, covers the full clock, and animates only transform or opacity',()=>{
  assert.deepEqual(Object.keys(studies).sort(),definitions.map(d=>d.name).sort(),'every catalog icon has authored motion');
- for(const [name,study] of Object.entries(studies))for(const texture of ['dither','solid','outline'] as const){
+ for(const [name,study] of Object.entries(studies))for(const texture of ['dither','solid'] as const){
   const svg=renderToStaticMarkup(<DitherIcon name={name} texture={texture}/>);
   assert.equal(new Set(study.tracks.map(t=>t.part)).size,study.tracks.length);
   for(const track of study.tracks){
@@ -32,7 +32,7 @@ test('standalone SVG carries the same choreography and reduced-motion fallback w
  }
 });
 test('every visible actor preserves opacity and returns without a snap; every accent ends hidden',()=>{
- for(const [name,study] of Object.entries(studies))for(const texture of ['dither','solid','outline'] as const){
+ for(const [name,study] of Object.entries(studies))for(const texture of ['dither','solid'] as const){
   const svg=renderToStaticMarkup(<DitherIcon name={name} texture={texture}/>);
   for(const {part,frames} of study.tracks){
    const tag=svg.match(new RegExp(`<(?:g|path)\\b[^>]*data-part="${part}"[^>]*>`))![0];

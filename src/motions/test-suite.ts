@@ -30,7 +30,6 @@ export const SUITE_CASES=[{x:5.5,top:5.1,startY:10.4},{x:12,top:3.1,startY:9.1},
 export const SUITE_ART={
  glass:(x:number,top:number)=>`M${x-1.8} ${top}h3.6v${15.7-top}a1.8 1.8 0 0 1-3.6 0ZM${x-.9} ${top+.9}v${15.7-top-.9}a.9.9 0 0 0 1.8 0V${top+.9}Z`,
  chamber:(x:number,top:number)=>`M${x-.9} ${top+.9}h1.8v${15.7-top-.9}a.9.9 0 0 1-1.8 0Z`,
- centerline:(x:number,top:number)=>`M${x-1.35} ${top+.45}v${15.7-top-.45}a1.35 1.35 0 0 0 2.7 0V${top+.45}Z`,
  rack:'M2.5 13.8h19M3.1 13.8v6.7h17.8v-6.7',datum:'M4.6 19h14.8',
 };
 const SPECIMEN={lift:-.5,rebound:-.32,ease:'cubic-bezier(.55,0,.8,.5)'};

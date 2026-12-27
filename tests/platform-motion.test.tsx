@@ -17,7 +17,7 @@ const paired=(study:Study,visible:string,occluder:string)=>{
 const peak=(t:Track)=>t.frames.reduce((a,b)=>(b.opacity??0)>(a.opacity??0)?b:a).at;
 
 test('platform learning exports render accessible, isolated artwork in every material',()=>{
- for(const Icon of [TensorIcon,NetworkIcon,CheckpointIcon,HintIcon])for(const texture of ['dither','solid','outline'] as const){
+ for(const Icon of [TensorIcon,NetworkIcon,CheckpointIcon,HintIcon])for(const texture of ['dither','solid'] as const){
   const svg=renderToStaticMarkup(<><Icon texture={texture} title="Explore" animate={false}/><Icon texture={texture}/></>);
   assert.match(svg,/role="img" aria-label="Explore"/);assert.match(svg,/data-animate="false"/);
   const ids=[...svg.matchAll(/<(?:mask|clipPath) id="([^"]+)"/g)].map(m=>m[1]);
@@ -26,7 +26,7 @@ test('platform learning exports render accessible, isolated artwork in every mat
  }
 });
 
-test('tensor extraction preserves cell order and stays inside the viewBox including outline',()=>{
+test('tensor extraction preserves cell order and stays inside the viewBox',()=>{
  paired(tensor,'slice','slice-occlusion');
  const corners=[[16.5,5.05],[21,7.3],[21,16.7],[12,21.2],[7.5,18.95],[7.5,9.55]];
  for(const f of track(tensor,'slice').frames){
@@ -76,7 +76,7 @@ test('hint illumination stays inside fixed glass and conducts before the outward
  const order=['stem-light','filament-light','illumination','idea-top','idea-left'].map(p=>peak(track(hint,p)));
  assert.ok(order.every((t,i)=>i===0||t>order[i-1]));
  assert.ok(hint.tracks.every(t=>t.frames.every(f=>typeof f.opacity==='number')),'only light responds; no whole-bulb bounce');
- for(const texture of ['dither','solid','outline'] as const){
+ for(const texture of ['dither','solid'] as const){
   const svg=renderToStaticMarkup(<HintIcon texture={texture}/>);
   assert.ok(svg.includes(`<path d="${HINT_ART.inside}"`));
   assert.match(svg,/<g clip-path="url\(#[^)]+\)"><g data-part="illumination"/);

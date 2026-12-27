@@ -49,7 +49,6 @@ export const VOLUME_ART={
  cone:'M7 9l5-4.25q.4-.35.4.2v14.1q0 .55-.4.2L7 15Z',
  diaphragm:'M12.05 7.3v9.4',
  near:band(VOLUME_GEOMETRY.nearRadius),far:band(VOLUME_GEOMETRY.farRadius),
- nearOutline:arc(4.65,VOLUME_GEOMETRY.angle),farOutline:arc(7.7,VOLUME_GEOMETRY.angle),
  farLight:arc(7.7,26),front:arc(9.75,26),
 };
 const CONE={origin:'7px 12px',gather:.955,source:1.04,recoil:.992};
@@ -60,7 +59,7 @@ const LIGHT={origin:NEAR.origin,ink:.86};
 const FRONT={origin:NEAR.origin,ink:.88,start:'scale(.82)',peak:'scale(1)',end:'scale(1.12)'};
 const EASE={gather:'cubic-bezier(.4,0,.7,1)',release:'cubic-bezier(.18,.8,.32,1)',relax:'cubic-bezier(.3,0,.4,1)',settle:'cubic-bezier(.22,0,.3,1)'};
 const REST='translateX(0px) scale(1)';
-export const volume=motion(TIMING.settle,'A pulse at the source. A widening echo.',['Source','Propagate','Dissipate'],[
+export const volume=motion(TIMING.settle,'Sound waves ripple outward from the speaker.',['Source','Propagate','Dissipate'],[
  actor('cone',CONE.origin,[pose(TIMING.rest,'scaleX(1)',EASE.gather),pose(TIMING.gather,`scaleX(${CONE.gather})`,EASE.release),
  pose(TIMING.source,`scaleX(${CONE.source})`,EASE.relax),pose(TIMING.sourceRecoil,`scaleX(${CONE.recoil})`,EASE.settle),pose(TIMING.sourceRest,'scaleX(1)'),pose(TIMING.settle,'scaleX(1)')]),
  actor('wave-near',NEAR.origin,[pose(TIMING.rest,REST),pose(TIMING.nearStart,REST,EASE.release),pose(TIMING.near,NEAR.peak,EASE.relax),

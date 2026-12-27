@@ -51,7 +51,7 @@ export function Router({ children }: { children: ReactNode }) {
     if (position) {
       scrollTo({ left: position.x, top: position.y, behavior: 'instant' });
       if (position.focus) document.querySelector<HTMLElement>(`[data-route-focus="${CSS.escape(position.focus)}"]`)?.focus({ preventScroll: true });
-    } else if (anchor) anchor.scrollIntoView({ behavior: 'instant' });
+    } else if (anchor) { anchor.scrollIntoView({ behavior: 'instant' }); anchor.focus({ preventScroll: true }); }
     else { scrollTo({ top: 0, behavior: 'instant' }); document.querySelector<HTMLElement>('[data-page-heading]')?.focus({ preventScroll: true }); }
   }
 

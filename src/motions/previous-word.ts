@@ -24,7 +24,7 @@ export const PREVIOUS_WORD_POSES = {
 const T = PREVIOUS_WORD_TIMING, P = PREVIOUS_WORD_POSES;
 const CURSOR = {origin: `12px ${G.cursorBottom}px`};
 const RECALL = {origin: `${G.centers[0] + G.wordWidth / 2}px ${G.responseY}px`, start: 'scaleX(.1)', full: 'scaleX(1)', ink: .95};
-export const previousWord = motion(T.settle, 'The selector lifts and steps back one word; that word is underlined.', ['Release', 'Recall', 'Hold'], [
+export const previousWord = motion(T.settle, 'The marker jumps back to the previous word and underlines it.', ['Release', 'Recall', 'Hold'], [
   actor('previous-word-selector', CURSOR.origin, [
     pose(T.rest, P.rest), pose(T.lift, P.lifted, ease.accelerate), pose(T.arrive, P.over, ease.settle),
     pose(T.seat, P.seated), pose(T.return, P.seated, ease.smooth), pose(T.settle, P.rest),

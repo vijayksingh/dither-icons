@@ -37,7 +37,7 @@ const RING={origin:DART.origin,compress:.965,relax:1.014};
 const LIGHT={origin:DART.origin,ink:.9};
 const EASE={gather:'cubic-bezier(.4,0,.6,1)',flight:'cubic-bezier(.6,0,.85,.5)',contact:'cubic-bezier(.16,.8,.3,1)',settle:'cubic-bezier(.25,0,.3,1)'};
 const dartFrames=[pose(TIMING.rest,DART.rest,EASE.gather),pose(TIMING.gather,DART.gather,EASE.flight),pose(TIMING.contact,DART.contact,EASE.contact),pose(TIMING.compression,DART.compress,EASE.settle),pose(TIMING.recoil,DART.recoil,EASE.settle),pose(TIMING.dartRest,DART.rest),pose(TIMING.settle,DART.rest)];
-export const target=motion(TIMING.settle,'Draw back. Find the center.',['Aim','Seat','Resolve'],[
+export const target=motion(TIMING.settle,'The dart pulls back briefly and strikes the center.',['Aim','Seat','Resolve'],[
  actor('dart',DART.origin,dartFrames),actor('dart-occlusion',DART.origin,dartFrames),
  actor('inner-ring',RING.origin,[pose(TIMING.rest,'scale(1)'),pose(TIMING.contact,'scale(1)',EASE.contact),pose(TIMING.compression,`scale(${RING.compress})`,EASE.settle),pose(TIMING.ringRelax,`scale(${RING.relax})`,EASE.settle),pose(TIMING.ringRest,'scale(1)'),pose(TIMING.settle,'scale(1)')]),
  actor('center-response',LIGHT.origin,[light(TIMING.rest,0,'scale(.6)'),light(TIMING.contact,0,'scale(.6)'),light(TIMING.centerPeak,LIGHT.ink,'scale(1)'),light(TIMING.lightOut,0,'scale(1.2)'),light(TIMING.settle,0,'scale(.6)')]),

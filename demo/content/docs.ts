@@ -1,3 +1,4 @@
+import { chartCode, chartInstall, charts } from './charts';
 import { definitions } from '../../src';
 import { installCommand } from '../model';
 export type Block =
@@ -28,8 +29,8 @@ export function ReplayExample() {
 export const docs: Doc[] = [
   { slug: '', title: 'Using Dither Icons', eyebrow: 'INTRODUCTION', description: 'Install an icon, choose a material, and configure playback.', sections: [
     { id: 'the-library', title: 'The library', blocks: [
-      { type: 'text', text: `Dither Icons includes ${definitions.length} original SVG icons with individual animations. Each drawing comes in dither, solid, and outline. The dither texture sits inside the vector shape and moves with it.` },
-      { type: 'image', src: '/reference/textures.svg', alt: 'The same Download icon in dither, solid and outline textures.', caption: 'The Download icon in dither, solid, and outline.' },
+      { type: 'text', text: `Dither Icons includes ${definitions.length} original SVG icons with individual animations. Each comes in color, soft, dither, and solid. The dither texture sits inside the vector shape and moves with it. Soft is a simpler drawing for small sizes, in light lines over a pale tint.` },
+      { type: 'image', src: '/reference/textures.svg', alt: 'The same Download icon in color, soft, dither and solid.', caption: 'The Download icon in color, soft, dither, and solid.' },
     ] },
     { id: 'your-first-icon', title: 'Add your first icon', blocks: [
       { type: 'text', text: 'Install the package, import a named component, and add it to a real button. The icon inherits your text color and needs no separate stylesheet.' },
@@ -37,23 +38,28 @@ export const docs: Doc[] = [
       { type: 'demo', kind: 'button' },
     ] },
     { id: 'choose-the-material', title: 'Choose a material', blocks: [
-      { type: 'list', items: ['Dither: a fine dot pattern within the vector shape. Best at 48px and above.', 'Solid: filled shapes for compact controls, usually 16–24px.', 'Outline: stroked shapes for navigation and toolbars.'] },
-      { type: 'text', text: 'All three materials use the same geometry. Icons inherit currentColor; check contrast against your background.' },
+      { type: 'list', items: ['Color: raised parts in the kit’s palettes. Best at 24px and above.', 'Soft: light lines over a pale tint in the same palettes. Best at 16 to 24px.', 'Dither: a fine dot pattern within the vector shape. Best at 48px and above.', 'Solid: filled shapes for compact controls, usually 16–24px.'] },
+      { type: 'text', text: 'Color, dither, and solid use the same geometry. Soft is a separate, simpler drawing of the same thing. Color and soft bring their own palettes; the other two inherit currentColor. Check contrast against your background.' },
     ] },
     { id: 'what-ships', title: 'What the package includes', blocks: [
       { type: 'list', items: ['React 18+ is the only peer dependency. ESM and TypeScript declarations are included.', 'Hover, focus and tap play once. A gesture finishes after the pointer leaves.', 'Reduced-motion preferences are respected automatically. Static icons remain useful.', 'MIT licensed. Original geometry and individually authored animation tracks.'] },
       { type: 'note', text: 'Install the React package from npm. Named exports share the complete geometry catalog; per-icon bundle splitting is not implemented.' },
     ] },
   ] },
-  { slug: 'installation', title: 'Install Dither Icons', eyebrow: 'INSTALLATION', description: 'Use the React package or download individual SVGs from the catalog.', sections: [
-    { id: 'download', title: '1. Install the package', blocks: [
-      { type: 'text', text: 'Install the package from npm using your package manager.' },
+  { slug: 'installation', title: 'Install the packages', eyebrow: 'INSTALLATION', description: 'Add Dither Icons or Dither Charts to a React project, or download individual SVGs.', sections: [
+    { id: 'download', title: '1. Install Dither Icons', blocks: [
+      { type: 'text', text: 'Install the icon package from npm using your package manager.' },
       { type: 'code', language: 'sh', title: 'Terminal', value: installCommand },
       { type: 'note', text: 'React 18 or newer is the only peer dependency.' },
     ] },
     { id: 'use', title: '2. Add an icon', blocks: [
       { type: 'code', language: 'tsx', title: 'DownloadButton.tsx', value: basicExample },
       { type: 'text', text: 'Add di-trigger to the parent button to make its entire hit area respond. Keep your real onClick action on that button. Playing a preview does not perform a download or change application state.' },
+    ] },
+    { id: 'charts', title: 'Install Dither Charts', blocks: [
+      { type: 'text', text: 'Charts are a separate package. Import its stylesheet once, then pass your data to a chart. The Charts page has code for each chart, material and color.' },
+      { type: 'code', language: 'sh', title: 'Terminal', value: chartInstall },
+      { type: 'code', language: 'tsx', title: 'Forecast.tsx', value: chartCode(charts[0], 'dither', 'tide') },
     ] },
     { id: 'frameworks', title: 'Framework support', blocks: [
       { type: 'table', columns: ['Environment', 'Integration'], rows: [['React 18 / 19', 'Use the named exports in your existing React build.'], ['Server-component frameworks', 'Import animated icons from a client component. Put "use client" at the top of that wrapper where your framework requires it.'], ['Plain HTML / other frameworks', 'Open an icon page and download its standalone SVG. Inline the markup for hover animation.'], ['Image elements', 'Use a downloaded SVG in an <img> for its static appearance. Image embedding does not expose its internal hover targets.']] },
@@ -66,7 +72,7 @@ export const docs: Doc[] = [
       { type: 'text', text: 'Install the Dither Icon adapter into a shadcn project. The registry adds @unlocalhosted/dither-icons as a dependency and places a client-safe DitherIcon export in your components/ui directory.' },
       { type: 'code', language: 'sh', title: 'Terminal', value: 'npx shadcn@latest add https://dithered.dev/r/dither-icon.json' },
       { type: 'code', language: 'tsx', title: 'Reader.tsx', value: `import { DitherIcon } from '@/components/ui/dither-icon';\n\n<button type="button" aria-label="Listen to article" className="di-trigger">\n  <DitherIcon name="listen" size={24} texture="solid" />\n</button>` },
-      { type: 'note', text: 'The adapter preserves the library’s React playback, reduced-motion behavior, and three materials. Use icons.json for valid names. Keep the real action, state, loading feedback, and accessible label on the host control.' },
+      { type: 'note', text: 'The adapter preserves the library’s React playback, reduced-motion behavior, and four materials. Use icons.json for valid names. Keep the real action, state, loading feedback, and accessible label on the host control.' },
     ] },
   ] },
   { slug: 'react', title: 'React API', eyebrow: 'REACT API', description: 'Component imports, SVG props, and playback controls.', sections: [
@@ -76,7 +82,7 @@ export const docs: Doc[] = [
     ] },
     { id: 'props', title: 'Props', blocks: [
       { type: 'table', columns: ['Prop', 'Default', 'Behavior'], rows: [
-        ['size', '24', 'Width and height. Number or CSS-compatible string.'], ['texture', 'dither', 'dither, solid, or outline.'], ['animate', 'true', 'Enable one-shot gestures. false also overrides active and replay.'], ['active', 'false', 'Play when this becomes true. Set false before triggering true again.'], ['replayKey', '0', 'Change this number to request another gesture. Retriggers during playback are ignored.'], ['speed', '1', 'Playback rate. 0.5 is half speed; use a positive number.'], ['progress', 'undefined', 'A normalized frame from 0 to 1. Omit to restore interaction.'], ['title', 'undefined', 'Accessible image name. Without a title the icon is decorative.'],
+        ['size', '24', 'Width and height. Number or CSS-compatible string.'], ['texture', 'dither', 'color, soft, dither, or solid. color draws raised parts in the kit’s palettes. soft draws light lines over a pale tint in the same palettes, for 16 to 24px. The others draw one ink, your text color.'], ['palette', 'undefined', 'The lead palette in color and soft: iris, tide, moss, phosphor, ember, riso or ash. Leave it out and each icon uses its own.'], ['appearance', 'inherit', 'Which page a colored icon is on: inherit, light, or dark. inherit reads the text color around the icon.'], ['animate', 'true', 'Enable one-shot gestures. false also overrides active and replay.'], ['active', 'false', 'Play when this becomes true. Set false before triggering true again. Loading and Refresh repeat while it is true, then finish the turn they are in.'], ['replayKey', '0', 'Change this number to request another gesture. Retriggers during playback are ignored.'], ['speed', '1', 'Playback rate. 0.5 is half speed; use a positive number.'], ['progress', 'undefined', 'A normalized frame from 0 to 1. Omit to restore interaction.'], ['title', 'undefined', 'Accessible image name. Without a title the icon is decorative.'],
       ] },
     ] },
     { id: 'dynamic-icons', title: 'Select an icon at runtime', blocks: [
@@ -92,7 +98,7 @@ export const docs: Doc[] = [
   { slug: 'motion', title: 'Animation controls', eyebrow: 'MOTION', description: 'Configure triggers, inspect frames, and handle reduced motion.', sections: [
     { id: 'a-gesture-not-a-loop', title: 'Playback behavior', blocks: [
       { type: 'text', text: 'Each icon plays a short animation and returns to its starting pose. In Download, the arrow lands before the tray responds. In Bell, the clapper follows the swinging shell.' },
-      { type: 'list', items: ['React playback uses native Web Animations. Tracks change transform and opacity.', 'Pointer entry, keyboard focus and a click or tap can trigger playback.', 'Leaving the target lets the gesture finish. Repeated input during playback is ignored.', 'Unmounting, animate={false}, or a reduced-motion preference cancels the running tracks.'] },
+      { type: 'list', items: ['React playback uses native Web Animations. Tracks change transform and opacity.', 'Pointer entry, keyboard focus and a click or tap can trigger playback.', 'Leaving the target lets the gesture finish. Repeated input during playback is ignored.', 'Unmounting, animate={false}, or a reduced-motion preference cancels the running tracks.', 'Loading and Refresh are the two that go on: they repeat while active is true, then finish the turn they are in.'] },
     ] },
     { id: 'the-whole-hit-area', title: 'Trigger from the parent button', blocks: [
       { type: 'code', language: 'tsx', title: 'SavePreferences.tsx', value: `import { SavePreferencesIcon } from '@unlocalhosted/dither-icons';\n\n<button\n  className="di-trigger"\n  disabled={saving}\n  onClick={savePreferences}\n>\n  <SavePreferencesIcon size={24} texture="solid" />\n  {saving ? 'Saving…' : 'Save preferences'}\n</button>` },
@@ -117,13 +123,13 @@ export const docs: Doc[] = [
     ] },
     { id: 'reduced-motion', title: 'Reduced motion', blocks: [
       { type: 'text', text: 'prefers-reduced-motion: reduce is respected automatically by both the React runtime and the standalone CSS. Active motion is cancelled when that preference changes. You can also set animate={false} for any icon, independent of the system setting.' },
-      { type: 'list', items: ['Use a real button or link with a visible focus treatment.', 'Keep disabled and loading states in the parent control.', 'Never communicate a result through motion alone.', 'At small sizes, prefer solid or outline and check contrast against the actual surface.'] },
+      { type: 'list', items: ['Use a real button or link with a visible focus treatment.', 'Keep disabled and loading states in the parent control.', 'Never communicate a result through motion alone.', 'At small sizes, use soft or solid and check contrast against the actual surface.'] },
     ] },
   ] },
   { slug: 'svg', title: 'Export SVGs', eyebrow: 'SVG EXPORT', description: 'Download icons with your selected material, color, size, and motion setting.', sections: [
     { id: 'export', title: 'Download an icon', blocks: [
       { type: 'text', text: 'Open any icon page. Choose a material, color and export size, then use Download SVG. The SVG tab shows the exact source you receive, including its internal definitions and motion styles.' },
-      { type: 'image', src: '/reference/textures.svg', alt: 'Dither, solid and outline Download exports compared at equal size.', caption: 'All three materials retain the same vector contour.' },
+      { type: 'image', src: '/reference/textures.svg', alt: 'Color, soft, dither and solid Download exports compared at equal size.', caption: 'The four materials at equal size.' },
     ] },
     { id: 'embedding', title: 'Embed the SVG', blocks: [
       { type: 'code', language: 'html', title: 'A static image', value: '<img src="/download-dither.svg" width="48" height="48" alt="" />' },

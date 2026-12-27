@@ -42,7 +42,7 @@ const MARKER = {origin: `${G.markerX}px ${G.lineY[0]}px`, rest: 'translateY(0px)
 const CROWN = {origin: '12px 2.75px', rest: 'translateY(0px)', pressed: `translateY(${G.crownTravel}px)`};
 const RESPONSE = {origin: `${G.lineX}px ${G.responseY}px`, start: 'scaleX(.12)', full: 'scaleX(1)', ink: .9};
 const T = READING_FOCUS_TIMING;
-export const readingFocus = motion(T.settle, 'The timer engages; its margin marker advances to the next line.', ['Engage', 'Advance', 'Attend'], [
+export const readingFocus = motion(T.settle, 'The timer ticks into motion as the marker advances to the next line.', ['Engage', 'Advance', 'Attend'], [
   actor('reading-crown', CROWN.origin, [pose(T.rest, CROWN.rest), pose(T.press, CROWN.pressed), pose(T.release, CROWN.rest), pose(T.settle, CROWN.rest)]),
   actor('reading-marker', MARKER.origin, [pose(T.rest, MARKER.rest), pose(T.release, MARKER.rest, ease.settle), pose(T.arrive, MARKER.next), pose(T.return, MARKER.next), pose(T.settle, MARKER.rest)]),
   actor('reading-line-response', RESPONSE.origin, [light(T.rest, 0, RESPONSE.start), light(T.arrive, 0, RESPONSE.start), light(T.answer, RESPONSE.ink, RESPONSE.full), light(T.hold, RESPONSE.ink, RESPONSE.full), light(T.clear, 0, RESPONSE.full), light(T.settle, 0, RESPONSE.start)]),

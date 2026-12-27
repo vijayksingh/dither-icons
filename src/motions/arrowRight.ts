@@ -31,7 +31,7 @@ const beats = [
 ];
 // Both ends use identical times/easing. Their shared edge stays joined BETWEEN frames too.
 export const arrowRight = motion(TIMING.settle,
-  'The head leads. The tail holds its place.', ['Draw back','Extend','Resolve'], [
+  'The arrowhead shifts forward first while the tail stays put.', ['Draw back','Extend','Resolve'], [
     actor('head','0px 0px',beats.map(b=>pose(b.at,`translateX(${b.x}px)`,b.ease))),
     actor('shaft',`${RIGHT_SHAFT.tail}px ${RIGHT_SHAFT.y}px`,beats.map(b=>
       pose(b.at,`scaleX(${1+b.x/(RIGHT_SHAFT.joint-RIGHT_SHAFT.tail)})`,b.ease))),

@@ -18,6 +18,6 @@ test('search combines semantic keywords, whitespace, and category filters', () =
 });
 
 test('copied React example includes the chosen material, color, size, motion and accessible target', () => {
-  const code = reactCode('save-preferences', 32, 'outline', '#315bc4', false);
-  for (const token of ['SavePreferencesIcon', 'size={32}', 'texture="outline"', 'color="#315bc4"', 'animate={false}', 'className="di-trigger"', 'aria-label="Save Preferences"']) assert.ok(code.includes(token), token);
+  const code = reactCode('save-preferences', 32, 'solid', '#315bc4', false);
+  for (const token of ['SavePreferencesIcon', 'size={32}', 'texture="solid"', 'color="#315bc4"', 'animate={false}', 'className="di-trigger"', 'aria-label="Save Preferences"']) assert.ok(code.includes(token), token);
 });

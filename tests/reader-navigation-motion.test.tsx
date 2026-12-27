@@ -6,7 +6,6 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {Resvg} from '@resvg/resvg-js';
 import * as library from '../src';
 import {keyframesFor, styleForStudy, type Study} from '../src/choreography';
-import {SETS} from '../demo/MotionStudies';
 import {componentName, filterIcons} from '../demo/model';
 import {READING_PACE_ART as PA, READING_PACE_GEOMETRY as P, READING_PACE_TIMING as PT, readingPace} from '../src/motions/reading-pace';
 import {READER_PATH_ART as RA, READER_PATH_GEOMETRY as R, READER_PATH_TIMING as RT, readerPath} from '../src/motions/reader-path';
@@ -14,19 +13,17 @@ import {PREVIOUS_WORD_ART as BA, PREVIOUS_WORD_TIMING as BT, PREVIOUS_WORD_POSES
 import {NEXT_WORD_ART as NA, NEXT_WORD_TIMING as NT, NEXT_WORD_POSES as NP, nextWord} from '../src/motions/next-word';
 import {WORD_SEEK_GEOMETRY as W} from '../src/motions/word-seek-geometry';
 import {READER_CONTROLS_STYLE as INK} from '../src/motions/reader-controls-style';
-import {READER_STYLE as READER, READER_OUTLINE as OUTLINE} from '../src/motions/reader-style';
+import {READER_STYLE as READER} from '../src/motions/reader-style';
 
 const names = ['reading-pace', 'reader-path', 'previous-word', 'next-word'];
-const textures = ['dither', 'solid', 'outline'] as const;
+const textures = ['dither','solid'] as const;
 const track = (s: Study, part: string) => s.tracks.find(t => t.part === part)!;
 const at = (s: Study, part: string, time: number) => track(s, part).frames.find(f => f.at === time)!;
 const darkThrough = (s: Study, part: string, time: number) => assert.ok(track(s, part).frames.filter(f => f.at <= time).every(f => f.opacity === 0), `${part}: response follows its cause`);
 const svg = (name: string, texture: library.Texture = 'solid', size = 48) => renderToStaticMarkup(<library.DitherIcon name={name} texture={texture} size={size} animate={false}/>);
 const numbers = (s: string) => s.match(/-?(?:\d*\.)?\d+/g)!.map(Number);
 
-test('four named reader exports have distinct meanings and a dedicated studio set', () => {
-  assert.deepEqual(SETS['Cognimated pace and navigation'], names);
-  assert.deepEqual(SETS['Cognimated reader controls'], ['drag-handle', 'skip-block', 'collapse-rail', 'headphones']);
+test('four named reader exports have distinct meanings', () => {
   const exports = [library.ReadingPaceIcon, library.ReaderPathIcon, library.PreviousWordIcon, library.NextWordIcon];
   const queries = ['words per minute', 'skip detours', 'one word backward', 'one word forward'];
   for (const [i, name] of names.entries()) {
@@ -131,33 +128,13 @@ test('all new shapes rasterize at compact sizes and remain distinct from generic
   const mass = (p: Buffer) => p.reduce((s, v, i) => s + (i % 4 === 3 ? v : 0), 0);
   for (const [i, name] of names.entries()) for (const size of [16, 24, 48]) {
     for (const texture of textures) assert.ok(mass(raster(name, texture, size)) > 0);
-    assert.ok(mass(raster(name, 'outline', size)) < mass(raster(name, 'solid', size)));
     assert.notDeepEqual(raster(name, 'solid', size), raster(['gauge', 'path', 'arrow-left', 'arrow-right'][i], 'solid', size));
     for (const other of names.filter(n => n !== name)) assert.notDeepEqual(raster(name, 'solid', size), raster(other, 'solid', size));
   }
 });
 
-test('Outline cores stay transparent at resting and moving mechanical joints', () => {
-  const alpha = (markup: string, x: number, y: number) => {
-    const pixels = new Resvg(markup, {font: {loadSystemFonts: false}}).render().pixels;
-    return pixels[(Math.floor(y * 8) * 192 + Math.floor(x * 8)) * 4 + 3];
-  };
-  for (const [name, x, y] of [['reading-pace', 12, 13.8], ['reader-path', 8, 7], ['previous-word', 12, 13.5], ['next-word', 12, 13.5]] as const) {
-    assert.equal(alpha(svg(name, 'outline', 192), x, y), 0, `${name}: hollow core`);
-    assert.ok(alpha(svg(name, 'solid', 192), x, y) > 240, `${name}: thin solid spine`);
-  }
-  // Render authored mechanical endpoints as SVG transforms, not a CSS/WAAPI emulator.
-  let gate = svg('reader-path', 'outline', 192).replace(/<style>[\s\S]*?<\/style>/g, '');
-  for (const part of ['reader-route-gate', 'reader-route-cut']) gate = gate.replace(`data-part="${part}"`, `data-part="${part}" transform="rotate(90 ${R.spineX} ${R.hingeY})"`);
-  assert.equal(alpha(gate, R.spineX, 10), 0, 'fixed route cannot cross the seated gate core');
-  let pace = svg('reading-pace', 'outline', 192).replace(/<style>[\s\S]*?<\/style>/g, '');
-  for (const part of ['pace-thumb', 'pace-thumb-cut']) pace = pace.replace(`data-part="${part}"`, `data-part="${part}" transform="translate(${P.step} 0)"`);
-  assert.equal(alpha(pace, P.targetX, P.railY), 0, 'rail and detent cannot cross the moving thumb interior');
-  assert.deepEqual(
-    [INK.contour, INK.solidContour, INK.text, INK.outlineText, INK.response, INK.outlineResponse, INK.outlineEdge],
-    [READER.contour, READER.contour, READER.text, OUTLINE.text, READER.response, OUTLINE.response, OUTLINE.edge],
-    'material weights match the initial reader batch instead of the rejected thin revision',
-  );
+test('reader navigation keeps the weights of the initial reader batch', () => {
+  assert.deepEqual([INK.contour, INK.solidContour, INK.text, INK.response], [READER.contour, READER.contour, READER.text, READER.response]);
 });
 
 test('new timelines share React/SVG frames, neutral return, stillness and unique material IDs', () => {

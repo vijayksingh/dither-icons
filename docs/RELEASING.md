@@ -6,7 +6,8 @@ One stable tag releases **`@unlocalhosted/dither-icons`** and **https://dithered
 
 1. Finish and commit the scoped work on `main`; wait for CI to pass.
 2. Choose the next unused stable SemVer version. Use a patch for compatible fixes, minor for compatible features, and major for breaking changes. During 0.x, describe any breaking changes explicitly. This workflow rejects prerelease tags.
-3. Run `npm version patch --no-git-tag-version` (or the intended explicit version), then `npm run generate:docs` so generated manifests and references carry the new version. Commit the version, lockfile, and regenerated tracked docs together. Push main and wait for CI.
+3. Add the version to `demo/content/changelog.ts`, with every new icon by name. The `/changelog` page and `CHANGELOG.md` are made from it. Run `npm version patch --no-git-tag-version` (or the intended explicit version), then `npm run generate:docs` so generated manifests and references carry the new version. Commit the version, lockfile, and regenerated tracked docs together. Push main and wait for CI.
+   If the minor version changed, move the `@unlocalhosted/dither-icons` range in `registry.json` too: `^0.2.3` never installs 0.3.0.
 4. Tag that exact commit with the version chosen above: `git tag -a vX.Y.Z -m 'Release vX.Y.Z'`, then `git push origin vX.Y.Z`. Replace `X.Y.Z` with that version. Never reuse or force-move release tags.
 5. Follow the **Release** workflow with `gh run list --workflow release.yml` and `gh run watch <run-id> --exit-status`. A successful tag push is not a completed release.
 6. Open `https://dithered.dev` in a normal browser and perform the checks in [DEPLOYMENT.md](DEPLOYMENT.md). Report the npm version, source SHA, successful workflow URL, and verified domain.
@@ -20,6 +21,14 @@ The built tarball, website archive, package integrity, version, and source SHA a
 Registry publication can precede availability in the metadata used by `npm install`. The publish job waits up to three minutes for that public metadata and `latest` before checking the consumer. A successful publish response alone is insufficient.
 
 Only after npm passes does deployment upload the prepared website to Cloudflare Pages `dither-icons`, branch `main`. The public `/release.json` identifies its package version, commit, and tarball integrity. The final check uses normal DNS and HTTPS, verifies that source SHA, page metadata, sharing PNGs, scripts/styles, and crawler files. A GitHub Release with package artifacts is created after those checks succeed.
+
+## What is on the site
+
+The site builds with [Dither Charts](https://github.com/vijayksingh/dither-charts) from the package file in `public/`, and serves that file, because the charts aren't on npm yet. When they are: set `chartsOnNpm` to `true` in `demo/content/live.json`, run `npm install -D @unlocalhosted/dither-charts@^0.1.0`, and delete the file.
+
+The same `live.json` says whether the Components section is served. When it says `false`, there is no page, menu entry, sharing picture or registry file for it, and `npm run generate:registry` deletes the ones left from an earlier build.
+
+The sharing pictures in `public/og` are made by `npm run generate:social` before the tests and again by the build. They aren't in git.
 
 ## One-time credentials and bootstrap
 

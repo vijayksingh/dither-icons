@@ -14,7 +14,7 @@ const track=(study:Study,part:string)=>study.tracks.find(t=>t.part===part)!;
 const hiddenThrough=(study:Study,part:string,time:number)=>assert.ok(track(study,part).frames.filter(f=>f.at<=time).every(f=>f.opacity===0),`${part} waits for its cause`);
 
 test('check trace stays on the drawn ascending stroke and reaches its tip before the response',()=>{
- const points=CHECK_ART.centerline.match(/[\d.]+/g)!.map(Number);
+ const points='M4.2 12.2 9.2 17.2 19.8 6.6'.match(/[\d.]+/g)!.map(Number);
  const [, ,vx,vy,tx,ty]=points;
  assert.equal(track(check,'check-stroke').origin,`${vx}px ${vy}px`,'the drawn vertex is the rotation pivot');
  const [x,y,dx,dy]=CHECK_ART.trace.match(/-?[\d.]+/g)!.map(Number);
@@ -70,7 +70,7 @@ test('UnlockIcon is open at rest and keeps a clear free end throughout its motio
 });
 
 test('lock rattles rigidly while both drawn feet stay captured by the fixed housing',()=>{
- const [,left,feet]=LOCK_ART.shackleLine.match(/^M([\d.]+) ([\d.]+)/)!;
+ const [,left,feet]='M7.6 11.3V8a4.4 4.4 0 0 1 8.8 0v3.3'.match(/^M([\d.]+) ([\d.]+)/)!;
  const [,flatLeft,bodyTop,flatWidth,radius]=LOCK_ART.body.match(/^M([\d.]+) ([\d.]+)h([\d.]+)a([\d.]+)/)!;
  const shackle=track(lock,'lock-shackle');
  assert.equal(shackle.origin,`12px ${feet}px`);
@@ -99,7 +99,7 @@ test('lock rattles rigidly while both drawn feet stay captured by the fixed hous
 });
 
 test('multiple action instances preserve isolated, resolvable artwork masks in all materials',()=>{
- for(const texture of ['dither','solid','outline'] as const){
+ for(const texture of ['dither','solid'] as const){
   const svg=renderToStaticMarkup(<>{['check','close','plus','lock','unlock','close','plus','unlock'].map((name,i)=><DitherIcon key={i} name={name} texture={texture}/>)}</>);
   const ids=[...svg.matchAll(/<mask id="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(ids.length,new Set(ids).size);

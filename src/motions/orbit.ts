@@ -34,7 +34,6 @@ const start=orbitPoint(ORBIT_GEOMETRY.startAngle);
 export const ORBIT_ART={
  rear:'M2.35 12A9.65 4.75 0 0 1 21.65 12H20.75A8.75 3.85 0 0 0 3.25 12Z',
  front:'M21.65 12A9.65 4.75 0 0 1 2.35 12H3.25A8.75 3.85 0 0 0 20.75 12Z',
- rearLine:'M2.8 12A9.2 4.3 0 0 1 21.2 12',frontLine:'M21.2 12A9.2 4.3 0 0 1 2.8 12',
  core:circlePath(12,12,4.5),satellite:circlePath(start[0],start[1],1.3),
  wake:`M${orbitPoint(40).join(' ')}A9.2 4.3 0 0 1 ${orbitPoint(105).join(' ')}`,
  surface:'M9.3 10.3a3.2 3.2 0 0 1 2.3-1.5',

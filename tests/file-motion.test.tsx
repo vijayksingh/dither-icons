@@ -16,7 +16,7 @@ test('file and copy moving surfaces occlude their backing without instance colli
   const occluder=study.tracks.find(t=>t.part===mask)!;
   assert.equal(visible.origin,occluder.origin,name+' origin');
   assert.deepEqual(visible.frames,occluder.frames,name+' interpolation');
-  for(const texture of ['dither','solid','outline'] as const){
+  for(const texture of ['dither','solid'] as const){
    const svg=renderToStaticMarkup(<><DitherIcon name={name} texture={texture}/><DitherIcon name={name} texture={texture}/></>);
    const masks=[...svg.matchAll(/<mask id="([^"]+-file-layers-[^"]+)"/g)].map(m=>m[1]);
    assert.equal(masks.length,2);assert.equal(new Set(masks).size,2);
@@ -55,7 +55,7 @@ test('folder occlusion stays registered to each physical sheet in React and expo
   assert.equal(visible.origin,occluder.origin,plane+' origin');
   assert.deepEqual(visible.frames,occluder.frames,plane+' complete interpolation');
  }
- for(const texture of ['dither','solid','outline'] as const){
+ for(const texture of ['dither','solid'] as const){
   const svg=renderToStaticMarkup(<><DitherIcon name="folder" texture={texture}/><DitherIcon name="folder" texture={texture}/></>);
   const masks=[...svg.matchAll(/<mask id="([^"]+-file-layers-[^"]+)"/g)].map(m=>m[1]);
   assert.equal(masks.length,6);

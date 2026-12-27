@@ -5,9 +5,9 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {LearningRhythmIcon,GradientCheckIcon,ExperimentCompareIcon,TrainingStepIcon,definitions} from '../src';
 import type {Study,Track} from '../src/choreography';
 import {learningRhythm,RHYTHM_GEOMETRY} from '../src/motions/learning-rhythm';
-import {gradientCheck,gradientPose,gradientY,gradientChord,GRADIENT_POSES,GRADIENT_ART} from '../src/motions/gradient-check';
+import {gradientCheck,gradientPose,gradientY,gradientChord,GRADIENT_POSES} from '../src/motions/gradient-check';
 import {experimentCompare,comparePoint,COMPARE_GEOMETRY,COMPARE_ART} from '../src/motions/experiment-compare';
-import {trainingStep,stepPoint,STEP_GEOMETRY,STEP_POSES,STEP_ART} from '../src/motions/training-step';
+import {trainingStep,stepPoint,STEP_GEOMETRY,STEP_POSES} from '../src/motions/training-step';
 const track=(s:Study,p:string)=>s.tracks.find(t=>t.part===p)!;
 const peak=(t:Track)=>t.frames.reduce((a,b)=>(b.opacity??0)>(a.opacity??0)?b:a).at;
 const xy=(s:string)=>s.match(/translate\(([-\d.]+)px,([-\d.]+)px\)/)!.slice(1).map(Number);
@@ -18,7 +18,7 @@ const near=(a:number,b:number,tol=1e-8)=>assert.ok(Math.abs(a-b)<tol,`${a} shoul
 test('practice icons have semantic exports, isolated masks and valid static grain coordinates',()=>{
  for(const [name,label,Icon] of [['learning-rhythm','Learning Rhythm',LearningRhythmIcon],['gradient-check','Gradient Check',GradientCheckIcon],['experiment-compare','Experiment Compare',ExperimentCompareIcon],['training-step','Training Step',TrainingStepIcon]] as const){
   assert.equal(definitions.find(d=>d.name===name)?.label,label);
-  for(const texture of ['dither','solid','outline'] as const){
+  for(const texture of ['dither','solid'] as const){
    const svg=renderToStaticMarkup(<><Icon title={label} texture={texture} animate={false}/><Icon texture={texture}/></>);
    assert.ok(svg.includes(`aria-label="${label}"`));
    const ids=[...svg.matchAll(/<(?:mask|clipPath) id="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);
@@ -52,7 +52,7 @@ test('centered gradient probes and their secant remain coupled between every aut
  for(let i=0;i<GRADIENT_POSES.length;i++){
   const span=GRADIENT_POSES[i].span,left=gradientPose(span,-1),right=gradientPose(span,1);
   near(12-left.x,right.x-12);near(left.y,gradientY(left.x));near(right.y,gradientY(right.x));
-  const curve=pathNumbers(GRADIENT_ART.curve);for(const p of [left,right]){const t=(p.x-curve[0])/(curve[4]-curve[0]),u=1-t;near(p.y,u*u*curve[1]+2*u*t*curve[3]+t*t*curve[5]);}
+  const curve=pathNumbers('M3 16.26Q12 18.24 21 7.26');for(const p of [left,right]){const t=(p.x-curve[0])/(curve[4]-curve[0]),u=1-t;near(p.y,u*u*curve[1]+2*u*t*curve[3]+t*t*curve[5]);}
   for(const side of [-1,1] as const){const p=gradientPose(span,side),rest=gradientPose(6,side),end=chord(span,rest.x,rest.y);near(end[0],p.x);near(end[1],p.y);}
   if(i)for(const t of [.25,.5,.75])for(const side of [-1,1] as const){
    const a=gradientPose(GRADIENT_POSES[i-1].span,side),b=gradientPose(span,side),x=a.x+(b.x-a.x)*t,y=a.y+(b.y-a.y)*t;
@@ -79,7 +79,7 @@ test('comparison samples both distinct curves in the same phase and answers only
 test('one training step follows the actual loss curve with an attached knockout and stops before the minimum',()=>{
  const point=track(trainingStep,'training-point');assert.deepEqual(point,{...track(trainingStep,'training-knockout'),part:'training-point'});
  const start=stepPoint(STEP_GEOMETRY.start);
- point.frames.forEach((f,i)=>{const offset=xy(f.transform!),expected=stepPoint(STEP_POSES[i].t);near(offset[0]+start[0],expected[0]);near(offset[1]+start[1],expected[1]);const drawn=cubicPath(STEP_ART.curve,STEP_POSES[i].t);near(expected[0],drawn[0]);near(expected[1],drawn[1]);});
+ point.frames.forEach((f,i)=>{const offset=xy(f.transform!),expected=stepPoint(STEP_POSES[i].t);near(offset[0]+start[0],expected[0]);near(offset[1]+start[1],expected[1]);const drawn=cubicPath('M3 7C6 9 7.5 18 13.5 18C17.5 18 19.5 12 21 7',STEP_POSES[i].t);near(expected[0],drawn[0]);near(expected[1],drawn[1]);});
  const end=stepPoint(STEP_GEOMETRY.end);assert.ok(end[0]<13.5&&end[1]<18,'new point stays on the slope, before the minimum');
  for(let i=1;i<STEP_POSES.length;i++){const a=stepPoint(STEP_POSES[i-1].t),b=stepPoint(STEP_POSES[i].t),mid=stepPoint((STEP_POSES[i-1].t+STEP_POSES[i].t)/2);near((a[0]+b[0])/2,mid[0],.005);near((a[1]+b[1])/2,mid[1],.005);}
  for(const p of ['training-ring','training-normal-upper','training-normal-lower'])assert.ok(peak(track(trainingStep,p))>720);

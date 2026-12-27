@@ -20,7 +20,6 @@ export const LOCK_TIMING={rest:0,tug:110,right:185,left:245,rightReturn:305,left
 export const LOCK_GEOMETRY={feetY:11.3,left:7.6,right:16.4,top:2.6};
 export const LOCK_ART={
  shackle:'M6.6 11.3V8a5.4 5.4 0 0 1 10.8 0v3.3h-2V8a3.4 3.4 0 0 0-6.8 0v3.3Z',
- shackleLine:'M7.6 11.3V8a4.4 4.4 0 0 1 8.8 0v3.3',
  body:'M6.2 10.3h11.6a2.2 2.2 0 0 1 2.2 2.2v6.7a2.2 2.2 0 0 1-2.2 2.2H6.2A2.2 2.2 0 0 1 4 19.2v-6.7a2.2 2.2 0 0 1 2.2-2.2Z',
  keyhole:'M11.3 16.05a1.35 1.35 0 1 1 1.4 0v2.05h-1.4Z',
  seats:'M6.9 10.3h1.4M15.7 10.3h1.4',
@@ -38,7 +37,7 @@ const rattle=[
  [T.right,SHACKLE.right],[T.left,SHACKLE.left],[T.rightReturn,SHACKLE.rightReturn],
  [T.leftReturn,SHACKLE.leftReturn],[T.lastReturn,SHACKLE.lastReturn],
 ];
-export const lock=motion(T.settle,'Give it a shake. It stays locked.',['Test','Resist','Hold'],[
+export const lock=motion(T.settle,'The lock rattles side to side without opening.',['Test','Resist','Hold'],[
  actor('lock-shackle',SHACKLE.origin,[
   pose(T.rest,shift()),pose(T.tug,shift(0,SHACKLE.lift),SHACKLE.reversalEase),
   ...rattle.map(([at,x])=>pose(at,shift(x,SHACKLE.lift),SHACKLE.reversalEase)),

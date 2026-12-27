@@ -26,7 +26,7 @@ const TIMING={
 export const GAUGE_GEOMETRY={x:12,y:14.5,radius:9.2,angle:300,needleLength:6.9,hubRadius:1.7};
 const p=(r:number,a:number)=>polar(GAUGE_GEOMETRY.x,GAUGE_GEOMETRY.y,r,a).join(' ');
 export const GAUGE_ART={
- rim:arcBand(12,14.5,9.2,1.65,165,375),rimLine:arcPath(12,14.5,9.2,165,375),
+ rim:arcBand(12,14.5,9.2,1.65,165,375),
  needle:`M${p(.7,210)}L${p(6.9,300)}L${p(.7,30)}Z`,
  hub:ringPath(12,14.5,1.7,1.05),
  ticks:[210,240,270,300,330].map(a=>`M${p(6.9,a)}L${p(7.8,a)}`),

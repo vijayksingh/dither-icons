@@ -26,7 +26,13 @@ After the first successful deployment, open the Pages project's **Custom domains
 
 The Cloudflare DNS zone needs a **proxied CNAME** from `@` (`dithered.dev`) to `dither-icons.pages.dev`. The Pages domain association alone is insufficient. Verify the domain, validation, and certificate are active.
 
-Pages serves existing HTML routes and provides a native SPA fallback. Do not add a catch-all rewrite to `/index.html`: each generated route contains its own sharing metadata.
+Every public page is a flat `<path>.html` with its own metadata and its words, written by `scripts/generate-share-pages.ts` from the same data the app draws from. `404.html` answers any other address with a 404, so a new public address needs an entry in `demo/content/social.ts`, and an old one a line in the `_redirects` that script writes. Do not add a catch-all rewrite to `/index.html`.
+
+The sitemap's dates come from `/site-dates.json`, which every build compares with the live copy: a page gets a new date only when its words changed.
+
+## Changing the website without a release
+
+Only for changes that leave the npm package alone. Branch from the released tag, build with `SITE_URL=https://dithered.dev`: `vite build`, then `tsx scripts/generate-share-pages.ts`. Take `release.json` and the released `.tgz` from the live site into `site-dist`, so the site keeps naming the release it documents. Upload `site-dist`, and merge the branch into main so the next release carries the change. First done on 2026-12-25 for the readable pages and Footfall.
 
 Run `npm run verify:deployment` from the visitor machine using its normal DNS. This checks HTTPS, representative routes, canonical URLs, sharing images, JS/CSS responses, robots.txt, sitemap.xml, and the downloadable package against the release artifact's SHA-512 integrity. A failed lookup must fail the release check; do not override DNS to turn it green. `SITE_URL` can select another deployment, but that result does not verify `dithered.dev`.
 

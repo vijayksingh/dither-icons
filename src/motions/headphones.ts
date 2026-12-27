@@ -42,7 +42,7 @@ const T = HEADPHONES_TIMING;
 const CUP = {rest: 'rotate(0deg)'};
 const DRIVER = {rest: 'scaleY(1)', sounding: `scaleY(${G.driverExpansion})`};
 const RESPONSE = {rest: 0, ink: .8};
-export const headphones = motion(T.settle, 'The earcups seat inward; their drivers answer inside the fixed headband.', ['Seat', 'Listen', 'Release'], [
+export const headphones = motion(T.settle, 'Both earcups press inward as sound lights up inside them.', ['Seat', 'Listen', 'Release'], [
   ...G.cups.flatMap((cup, i) => {
     const peak = i === 0 ? T.left : T.right;
     const suspension = [pose(T.rest, CUP.rest), pose(T.engage, CUP.rest, ease.settle), pose(T.seat, `rotate(${cup.direction * G.seatAngle}deg)`), pose(T.clear, `rotate(${cup.direction * G.seatAngle}deg)`), pose(T.home, CUP.rest), pose(T.settle, CUP.rest)];

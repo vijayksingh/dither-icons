@@ -2,14 +2,14 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import { definitions } from '../src';
-import { SETS } from '../demo/MotionStudies';
+import { iconSections } from '../demo/content/icon-sections';
 import { sharePages, socialMetadata, injectSocial, sharePage, siteOrigin } from '../demo/content/social';
 
 test('public motion categories cover every icon exactly once without internal batch labels',()=>{
-  const names=Object.values(SETS).flat();
+  const names=iconSections.flatMap(section=>section.groups).flatMap(group=>group.icons.map(icon=>icon.name));
   assert.equal(new Set(names).size,names.length);
   assert.deepEqual([...names].sort(),definitions.map(icon=>icon.name).sort());
-  for(const label of Object.keys(SETS)) assert.ok(!/Platform|Refinement|\d/.test(label));
+  for(const label of iconSections.flatMap(section=>[section.title,...section.groups.map(group=>group.title)])) assert.ok(!/Platform|Refinement|Cognimated|\d/.test(label));
 });
 test('every shareable route has a unique PNG and absolute metadata for its own URL',()=>{
   assert.equal(new Set(sharePages.map(page=>page.path)).size,sharePages.length);

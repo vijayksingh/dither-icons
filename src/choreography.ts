@@ -1,3 +1,7 @@
+import {drawnStudies} from './drawn';
+import {chartTypes} from './motions/chart-types';
+import {editing} from './motions/editing';
+import {pictures} from './motions/pictures';
 import {reader} from './motions/reader';
 import {selection} from './motions/selection';
 import {navigationTools} from './motions/navigation-tools';
@@ -27,15 +31,15 @@ import {atmosphere} from './motions/atmosphere';
  * Tracks share a time origin. The browser interpolates transform / opacity;
  * pointer leave never cuts a performance short. No recurring animation loop.
  */
-export type Frame = { at:number; transform?:string; opacity?:number; easing?:string };
+export type Frame = { at:number; transform?:string; opacity?:number; easing?:string; /** For a line that draws itself. */ strokeDasharray?:string; strokeDashoffset?:string };
 export type Track = { part:string; origin:string; frames:Frame[] };
-export type Study = { duration:number; caption:string; stages:string[]; tracks:Track[] };
+export type Study = { duration:number; caption:string; stages:string[]; tracks:Track[]; /** Work that goes on, such as loading: it plays again for as long as `active` is true, and always finishes the round it is in. */ loops?:boolean };
 const EASE={settle:'cubic-bezier(.22,1,.36,1)',accelerate:'cubic-bezier(.55,0,.85,.45)',smooth:'cubic-bezier(.4,0,.2,1)'};
 const track=(part:string,origin:string,frames:Frame[]):Track=>({part,origin,frames});
 export const studies:Record<string,Study>={
- ...reader,...selection,
+ ...reader,...selection,...drawnStudies,...chartTypes,...editing,...pictures,
  ...navigationTools,...learningWorkflow,...learningPractice,...dataFlow,...platformActions,...platformTools,...navigation,...files,...learning,...platformNavigation,...communication,...media,...development,...controls,...presence,...atmosphere,
- bell:{duration:940,caption:'The shell swings; the clapper follows.',stages:['Anticipate','Strike','Resonate'],tracks:[
+ bell:{duration:940,caption:'The bell rocks side to side with the clapper trailing behind.',stages:['Anticipate','Strike','Resonate'],tracks:[
   track('shell','12px 5px',[
    {at:0,transform:'rotate(0deg)',easing:EASE.smooth},{at:100,transform:'rotate(-7deg)',easing:EASE.accelerate},
    {at:230,transform:'rotate(18deg)',easing:EASE.smooth},{at:400,transform:'rotate(-12deg)',easing:EASE.smooth},
@@ -54,7 +58,7 @@ export const studies:Record<string,Study>={
    {at:290+i*18,opacity:.8,transform:`translate(${x*.8}px,${y*.8}px) scale(1)`},
    {at:560+i*18,opacity:0,transform:`translate(${x*2}px,${y*2}px) scale(.5)`},{at:820,opacity:0}]))
  ]},
- download:{duration:1120,caption:'The arrow leads. The tray catches.',stages:['Lift','Receive','Settle'],tracks:[
+ download:{duration:1120,caption:'The arrow falls downward into the waiting tray.',stages:['Lift','Receive','Settle'],tracks:[
   track('arrow','12px 12px',[
    {at:0,transform:'translateY(0px) scale(1)',easing:EASE.smooth},
    {at:170,transform:'translateY(-1.3px) scale(.98,1.025)',easing:EASE.accelerate},

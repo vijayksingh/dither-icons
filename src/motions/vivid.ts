@@ -23,7 +23,7 @@ export const VIVID_ART = {
   accent: 'M10.7 8c.8.1 1.4.6 1.8 1.7.3 1 1 1.4 2.1-.5',
 };
 const T = VIVID_TIMING, G = VIVID_GEOMETRY;
-export const vivid = motion(T.settle, 'A focus word gains weight and grows one attached ink swash.', ['Focus', 'Express', 'Release'], [
+export const vivid = motion(T.settle, 'One word thickens in weight, and a small ink swash extends out from its end.', ['Focus', 'Express', 'Release'], [
   actor('vivid-focus-word', `${G.focusX}px ${G.baselineY}px`, [
     pose(T.rest, 'translate(0px,0px) scale(1,1)'), pose(T.prepare, 'translate(0px,.12px) scale(1.01,.9)', ease.settle),
     pose(T.focus, 'translate(0px,-.3px) scale(1.06,1.5)', ease.settle), pose(T.hold, 'translate(0px,-.3px) scale(1.06,1.5)'),

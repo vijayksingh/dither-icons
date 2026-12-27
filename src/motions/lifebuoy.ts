@@ -27,9 +27,6 @@ export const LIFEBUOY_GEOMETRY={x:12,y:10.8,radius:7.7,innerRadius:4.65,contactY
 export const LIFEBUOY_ART={
  body:ringPath(12,10.8,7.7,3.05),
  bands:[45,135,225,315].map(a=>arcBand(12,10.8,6.175,3.05,a-12,a+12)),
- seams:[45,135,225,315].map(a=>{
-  const r=a*Math.PI/180;return `M${12+5.35*Math.cos(r)} ${10.8+5.35*Math.sin(r)}L${12+7*Math.cos(r)} ${10.8+7*Math.sin(r)}`;
- }).join(''),
  contact:arcPath(12,10.8,7.35,66,114),
  water:'M6.5 19.6h11',
  left:'M6.4 20.1Q4.8 20.55 3.2 20.1',right:'M17.6 20.1q1.6.45 3.2 0',

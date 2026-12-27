@@ -16,7 +16,7 @@ test('moving paper occlusion shares its surface clock, and repeated instances ke
   const hidden=study.tracks.find(t=>t.part===mask)!;
   assert.equal(visible.origin,hidden.origin);assert.deepEqual(visible.frames,hidden.frames);
  }
- for(const name of ['book','mail','message'])for(const texture of ['dither','solid','outline'] as const){
+ for(const name of ['book','mail','message'])for(const texture of ['dither','solid'] as const){
   const svg=renderToStaticMarkup(<><DitherIcon name={name} texture={texture}/><DitherIcon name={name} texture={texture}/></>);
   const ids=[...svg.matchAll(/<(?:mask|clipPath) id="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length,`${name}/${texture} independent instances`);

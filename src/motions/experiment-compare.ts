@@ -26,7 +26,6 @@ export const COMPARE_GEOMETRY={starts:[4.7,14.9],width:4.4,ys:[[15,6.5,18,9.5],[
 export const comparePoint=(side:number,t:number)=>{const u=1-t,y=COMPARE_GEOMETRY.ys[side];return [COMPARE_GEOMETRY.starts[side]+4.4*t,u*u*u*y[0]+3*u*u*t*y[1]+3*u*t*t*y[2]+t*t*t*y[3]];};
 export const COMPARE_ART={
  pane:(x:number)=>`M${x+.9} 4.2h6.3a.9.9 0 0 1 .9.9v13.8a.9.9 0 0 1-.9.9h-6.3a.9.9 0 0 1-.9-.9V5.1a.9.9 0 0 1 .9-.9Zm.15 1.1v13.4h6V5.3Z`,
- outline:(x:number)=>`M${x+.9} 4.75h6.3a.35.35 0 0 1 .35.35v13.8a.35.35 0 0 1-.35.35h-6.3a.35.35 0 0 1-.35-.35V5.1a.35.35 0 0 1 .35-.35Z`,
  plots:['M4.7 15C6.166666667 6.5 7.633333333 18 9.1 9.5','M14.9 15.5C16.366666667 17 17.833333333 6 19.3 9.2'],
  divider:'M12 6.3v11.4',receipt:'M10.5 21h3M12 20.2v1.6',
 };

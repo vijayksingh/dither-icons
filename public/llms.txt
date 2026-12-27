@@ -1,27 +1,44 @@
-# Dither Icons
+# Dither Kit
 
-> 89 original SVG icons with fine ordered dither and individually authored semantic motion. React 18+, MIT.
+> Dither Kit is a system of 298 animated icons, 13 charts and 3 scenes. Use one part by itself, or put them on a page together.
 
-## Start here
+## Dither Charts
 
+Forecast, bar, stacked bar, line, scatter, ranked bar, donut, radar, gauge and calendar charts as React components, with charts for comparing models. Each one comes in dither, pixel, gooey and solid. Install with `npm install https://dithered.dev/unlocalhosted-dither-charts-0.1.0.tgz`.
+
+- [Charts page](/charts): every chart, material and color, with code to copy.
+- [Props and styling](https://github.com/vijayksingh/dither-charts#readme)
+
+## Scenes
+
+- [Scene studio](/studio): edit Eclipse, Orb, Moon over water and copy the React code or export PNG and MP4.
+
+## Dither Icons
+
+298 original SVG icons with fine ordered dither and individually authored semantic motion. React 18+, MIT.
+
+### Start here
+
+- [All icons](/icons): every icon by section, with search.
 - [Complete integration guide](/llms-full.txt): API, examples, behavior and valid exports.
 - [Agent contract](/AI.md): concise instructions for integrating the library.
 - [Icon manifest](/icons.json): schema version 1; exact names, exports, keywords and motion metadata.
+- [Changelog](/changelog): what changed in each version of the icons and the charts.
 
-## Documentation
+### Documentation
 
 - [Using Dither Icons](/docs/introduction.md): Install an icon, choose a material, and configure playback.
-- [Install Dither Icons](/docs/installation.md): Use the React package or download individual SVGs from the catalog.
+- [Install the packages](/docs/installation.md): Add Dither Icons or Dither Charts to a React project, or download individual SVGs.
 - [React API](/docs/react.md): Component imports, SVG props, and playback controls.
 - [Animation controls](/docs/motion.md): Configure triggers, inspect frames, and handle reduced motion.
 - [Accessibility](/docs/accessibility.md): Label controls, support keyboard input, and respect reduced-motion preferences.
 - [Export SVGs](/docs/svg.md): Download icons with your selected material, color, size, and motion setting.
 
-## Visual references
+### Visual references
 
 - [Material comparison](/reference/textures.svg)
 - [All icons with export names](/reference/icons.svg)
 
-## Installation status
+### Installation status
 
-Version 0.2.6. Install with `npm install @unlocalhosted/dither-icons`.
+Version 0.3.0. Install with `npm install @unlocalhosted/dither-icons`.

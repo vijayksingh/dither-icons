@@ -17,7 +17,7 @@ const xy=(s:string)=>s.match(/translate\(([-\d.]+)px,([-\d.]+)px\)/)!.slice(1).m
 test('data-flow semantic exports render all materials with isolated masks and attached grain',()=>{
  for(const [name,label,Icon] of [['tokenize','Tokenize',TokenizeIcon],['embedding-lookup','Embedding Lookup',EmbeddingLookupIcon],['attention-focus','Attention Focus',AttentionFocusIcon],['batch-sampling','Batch Sampling',BatchSamplingIcon]] as const){
   assert.equal(definitions.find(d=>d.name===name)?.label,label);
-  for(const texture of ['dither','solid','outline'] as const){
+  for(const texture of ['dither','solid'] as const){
    const svg=renderToStaticMarkup(<><Icon title={label} texture={texture} animate={false}/><Icon texture={texture}/></>);
    assert.ok(svg.includes(`aria-label="${label}"`));
    const ids=[...svg.matchAll(/<(?:mask|clipPath) id="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size);
@@ -29,7 +29,7 @@ test('data-flow semantic exports render all materials with isolated masks and at
 });
 
 test('token boundaries precede separation and ordinal witnesses retain order with their own pieces',()=>{
- const svg=renderToStaticMarkup(<TokenizeIcon texture="outline"/>);
+ const svg=renderToStaticMarkup(<TokenizeIcon texture="solid"/>);
  TOKEN_PIECES.forEach((p,i)=>{
   const body=track(tokenize,`token-piece-${i}`),index=track(tokenize,`token-index-${i}`);
   const firstMove=body.frames.find(f=>f.transform!=='translateX(0px)');
@@ -84,8 +84,8 @@ test('attention compares all three keys on the actual carriers before emphasizin
 
 test('batch copies retain source data and meet the actual tray floor before their local and shared response',()=>{
  assert.equal(BATCH_SOURCE.length,6);assert.equal(BATCH_SELECTION.length,3);
- const filled=numbers(BATCH_ART.tray),outline=numbers(BATCH_ART.trayLine);
- near(BATCH_GEOMETRY.floor,filled[1]+filled[3]);near(BATCH_GEOMETRY.floor,outline[1]+outline[2]-.6);
+ const filled=numbers(BATCH_ART.tray);
+ near(BATCH_GEOMETRY.floor,filled[1]+filled[3]);
  BATCH_SELECTION.forEach((p,i)=>{
   const copy=track(batchSampling,`batch-copy-${i}`);assert.deepEqual(copy,{...track(batchSampling,`batch-occlusion-${i}`),part:`batch-copy-${i}`});
   const contact=copy.frames.find(f=>Math.abs(p.y+numbers(f.transform!)[0]+BATCH_GEOMETRY.radius-BATCH_GEOMETRY.floor)<1e-8)!;

@@ -1,5 +1,9 @@
 # Dither Icons
 
+## Names
+
+The site is **Dither Kit** (dithered.dev): a system of icons, charts and scenes. It covers two npm packages, Dither Icons and Dither Charts, and a registry of scenes. Use a package name only for that package; use the site name in the header, page titles and sharing images.
+
 ## Site copy
 
 Read `docs/COPY-GUIDE.md` before writing public copy, icon captions, or sharing metadata. Describe the product and visible animation; avoid claims about soul, character, humanity, or how the visitor should feel. Regenerate downloadable docs and sharing images from their sources.
@@ -17,6 +21,8 @@ Do not report a release as complete until the release workflow, public registry 
 Before adding or changing motion, read `docs/MOTION-PRINCIPLES.md` and the icon's entry in `docs/MOTION-CATALOG.md`. Cite applicable MOT rule IDs in the decision or review record.
 
 Work icon by icon. Preserve identity at every frame; author semantic parts and individual timelines. Reuse the engine, not generic performances. Keep React and SVG export behavior aligned and document the CSS hover lifecycle limitation.
+
+After changing or adding an icon, run `npm run gaps -- <name>`. It finds places where the page shows through between two parts, at rest and in motion. Fix them, or add the icon to the list in `scripts/find-gaps.tsx` with the reason the parts stand apart.
 
 Preserve unrelated changes. Commit coherent completed chunks. Verify substantive changes in the live catalog with keyboard replay, frame inspection, reduced motion, and relevant responsive sizes. Run targeted tests and one build after a meaningful batch, rather than the full suite after every small edit.
 

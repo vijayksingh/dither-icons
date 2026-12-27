@@ -39,7 +39,7 @@ const fold=actor('fold',`${FILE_HINGE.x}px ${FILE_HINGE.y}px`,[
   pose(TIMING.rest,folded(1),EASE.gather),pose(TIMING.gather,folded(FOLD.gather),EASE.peel),
   pose(TIMING.peel,folded(FOLD.peel),EASE.linger),pose(TIMING.read,folded(FOLD.read),EASE.return),
   pose(TIMING.layDown,folded(FOLD.layDown),EASE.settle),pose(TIMING.settle,folded(1))]);
-export const file=motion(TIMING.settle,'A held crease. Light follows the curl.',['Gather','Curl','Lay flat'],[
+export const file=motion(TIMING.settle,'The page corner folds back as a highlight sweeps across it.',['Gather','Curl','Lay flat'],[
   fold,{...fold,part:'fold-occlusion'},
   actor('fold-edge',EDGE.origin,[light(TIMING.rest,0),light(TIMING.edgeStart,0),light(TIMING.edgeCrest,EDGE.ink),
     light(TIMING.lightOut,0),light(TIMING.settle,0)]),

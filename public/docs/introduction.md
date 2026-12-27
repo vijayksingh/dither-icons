@@ -4,11 +4,11 @@ Install an icon, choose a material, and configure playback.
 
 ## The library
 
-Dither Icons includes 89 original SVG icons with individual animations. Each drawing comes in dither, solid, and outline. The dither texture sits inside the vector shape and moves with it.
+Dither Icons includes 298 original SVG icons with individual animations. Each comes in color, soft, dither, and solid. The dither texture sits inside the vector shape and moves with it. Soft is a simpler drawing for small sizes, in light lines over a pale tint.
 
-![The same Download icon in dither, solid and outline textures.](/reference/textures.svg)
+![The same Download icon in color, soft, dither and solid.](/reference/textures.svg)
 
-The Download icon in dither, solid, and outline.
+The Download icon in color, soft, dither, and solid.
 
 ## Add your first icon
 
@@ -26,11 +26,12 @@ Interactive example available on the public documentation page. Use the accompan
 
 ## Choose a material
 
+- Color: raised parts in the kit’s palettes. Best at 24px and above.
+- Soft: light lines over a pale tint in the same palettes. Best at 16 to 24px.
 - Dither: a fine dot pattern within the vector shape. Best at 48px and above.
 - Solid: filled shapes for compact controls, usually 16–24px.
-- Outline: stroked shapes for navigation and toolbars.
 
-All three materials use the same geometry. Icons inherit currentColor; check contrast against your background.
+Color, dither, and solid use the same geometry. Soft is a separate, simpler drawing of the same thing. Color and soft bring their own palettes; the other two inherit currentColor. Check contrast against your background.
 
 ## What the package includes
 

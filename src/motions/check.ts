@@ -13,7 +13,6 @@ import {actor,light,motion,pose} from './authoring';
 export const CHECK_TIMING={rest:0,gather:110,seat:310,trace:350,arrive:590,echo:650,clear:820,settle:1060};
 export const CHECK_ART={
  body:'M3.35147 13.04853L8.35147 18.04853a1.2 1.2 0 0 0 1.69706 0L20.64853 7.44853a1.2 1.2 0 0 0-1.69706-1.69706L9.2 15.50294L5.04853 11.35147a1.2 1.2 0 0 0-1.69706 1.69706Z',
- centerline:'M4.2 12.2 9.2 17.2 19.8 6.6',
  trace:'M9.8 16.6l1.1-1.1',
  rays:'M21.6 6.4l.65-.1M19.95 4.5l.1-.65',
 };

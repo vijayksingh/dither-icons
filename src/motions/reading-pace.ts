@@ -42,7 +42,7 @@ const frames = [
   pose(T.overshoot, `translateX(${G.step + G.overshoot}px)`, ease.settle),
   pose(T.seat, THUMB.seated), pose(T.return, THUMB.seated, ease.smooth), pose(T.settle, THUMB.rest),
 ];
-export const readingPace = motion(T.settle, 'The pace thumb clicks into a detent; two words answer in sequence.', ['Adjust', 'Register', 'Read'], [
+export const readingPace = motion(T.settle, 'The pace knob snaps into position, then two words light up one after another.', ['Adjust', 'Register', 'Read'], [
   actor('pace-thumb', THUMB.origin, frames), actor('pace-thumb-cut', THUMB.origin, frames),
   actor('pace-detent', `${G.targetX}px ${G.detentY}px`, [
     light(T.rest, 0, CUE.start), light(T.seat, 0, CUE.start), light(T.detent, CUE.ink, CUE.full),

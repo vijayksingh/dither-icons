@@ -6,9 +6,9 @@ Download icons with your selected material, color, size, and motion setting.
 
 Open any icon page. Choose a material, color and export size, then use Download SVG. The SVG tab shows the exact source you receive, including its internal definitions and motion styles.
 
-![Dither, solid and outline Download exports compared at equal size.](/reference/textures.svg)
+![Color, soft, dither and solid Download exports compared at equal size.](/reference/textures.svg)
 
-All three materials retain the same vector contour.
+The four materials at equal size.
 
 ## Embed the SVG
 

@@ -21,7 +21,7 @@ test('Eye closes its aperture over an untransformed iris, holds shut and reopens
  assert.ok(EYE_TIMING.open-EYE_TIMING.hold>EYE_TIMING.close-EYE_TIMING.widen,'reopening takes longer than closure');
  hiddenThrough(eye,'eye-light',EYE_TIMING.open);
  assert.ok(eye.tracks.every(t=>!t.part.includes('iris')),'no transform flattens the iris');
- for(const texture of ['dither','solid','outline'] as const){
+ for(const texture of ['dither','solid'] as const){
   const svg=renderToStaticMarkup(<DitherIcon name="eye" texture={texture}/>);
   assert.match(svg,/<clipPath id="[^"]+"><path data-part="eye-aperture"/,'clipPath uses a valid direct shape child, never a group');
   assert.ok(svg.includes(`d="${EYE_ART.aperture}"`));
@@ -49,7 +49,7 @@ test('Sparkles fills all four surrounding directions with staggered glints while
 });
 
 test('Sun propagation reaches the drawn ray before it moves; all eight rays remain radial and in bounds',()=>{
- const [,rayStart,rayLength]=numbers(SUN_ART.rayLine);
+ const [,rayStart,rayLength]=numbers('M12 2.3v2.05');
  // The actual filled capsule specifies its half-width in the first arc.
  const halfWidth=Number(SUN_ART.ray.match(/a(\d*\.?\d+)/)![1]);
  const svg=renderToStaticMarkup(<DitherIcon name="sun" texture="solid"/>);
@@ -82,10 +82,10 @@ test('Moon arcs join exactly and its star arrives clear of the crescent before t
  assert.equal(tail.frames.find(f=>f.at===MOON_TIMING.arrive)!.opacity,0,'tail disappears as the star stops');
  hiddenThrough(moon,'moon-distant',MOON_TIMING.arrive);
  // Convert the arriving star to the raised crescent's local frame, then allow
- // its full circumscribed radius plus the outline half-width inside the cut.
+ // its full circumscribed radius plus a margin inside the cut.
  const angle=9*Math.PI/180,dx=G.star[0]-G.outer[0],dy=G.star[1]+.65-G.outer[1];
  const local=[G.outer[0]+dx*Math.cos(angle)-dy*Math.sin(angle),G.outer[1]+dx*Math.sin(angle)+dy*Math.cos(angle)];
- assert.ok(Math.hypot(local[0]-G.cut[0],local[1]-G.cut[1])+G.starRadius*1.12+.7<G.cutRadius,'twinkle clears the actual cut arc even in outline');
+ assert.ok(Math.hypot(local[0]-G.cut[0],local[1]-G.cut[1])+G.starRadius*1.12+.7<G.cutRadius,'twinkle clears the actual cut arc');
  const svg=renderToStaticMarkup(<DitherIcon name="moon" texture="solid"/>);
  assert.ok(svg.includes(`d="${MOON_ART.crescent}"`));
  assert.match(svg,/<g data-part="moon-flight"><g data-part="moon-tail"/,'tail shares the star flight');

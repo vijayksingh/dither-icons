@@ -98,7 +98,7 @@ const gripFrames = [
   pose(T.recover, dragTransform(P.recovered), ease.settle),
   pose(T.settle, dragTransform(P.rest)),
 ];
-export const dragHandle = motion(T.settle, 'The grip snaps back into its stops; both yield before the rebound.', ['Pull', 'Catch', 'Rebound'], [
+export const dragHandle = motion(T.settle, 'The grip pulls tight, flexes slightly, and rebounds into place.', ['Pull', 'Catch', 'Rebound'], [
   actor('drag-grip', GRIP.origin, gripFrames),
   actor('drag-grip-cut', GRIP.origin, gripFrames),
   actor('drag-grasp', GRASP.origin, [light(T.rest, GRASP.dim), light(T.grasp, GRASP.lit), light(T.carry, GRASP.lit), light(T.release, GRASP.dim), light(T.settle, GRASP.dim)]),

@@ -1,10 +1,10 @@
-# Install Dither Icons
+# Install the packages
 
-Use the React package or download individual SVGs from the catalog.
+Add Dither Icons or Dither Charts to a React project, or download individual SVGs.
 
-## 1. Install the package
+## 1. Install Dither Icons
 
-Install the package from npm using your package manager.
+Install the icon package from npm using your package manager.
 
 ```sh
 npm install @unlocalhosted/dither-icons
@@ -23,6 +23,28 @@ import { DownloadIcon } from '@unlocalhosted/dither-icons';
 ```
 
 Add di-trigger to the parent button to make its entire hit area respond. Keep your real onClick action on that button. Playing a preview does not perform a download or change application state.
+
+## Install Dither Charts
+
+Charts are a separate package. Import its stylesheet once, then pass your data to a chart. The Charts page has code for each chart, material and color.
+
+```sh
+npm install https://dithered.dev/unlocalhosted-dither-charts-0.1.0.tgz
+```
+
+```tsx
+import { ForecastChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
+
+<ForecastChart
+  data={days}
+  x="date"
+  y="gb"
+  unit="GB"
+  title="Storage used"
+  defaultLimit={500}
+/>
+```
 
 ## Framework support
 
@@ -64,4 +86,4 @@ import { DitherIcon } from '@/components/ui/dither-icon';
 </button>
 ```
 
-> The adapter preserves the library’s React playback, reduced-motion behavior, and three materials. Use icons.json for valid names. Keep the real action, state, loading feedback, and accessible label on the host control.
+> The adapter preserves the library’s React playback, reduced-motion behavior, and four materials. Use icons.json for valid names. Keep the real action, state, loading feedback, and accessible label on the host control.

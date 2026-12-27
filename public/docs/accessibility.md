@@ -36,4 +36,4 @@ prefers-reduced-motion: reduce is respected automatically by both the React runt
 - Use a real button or link with a visible focus treatment.
 - Keep disabled and loading states in the parent control.
 - Never communicate a result through motion alone.
-- At small sizes, prefer solid or outline and check contrast against the actual surface.
+- At small sizes, use soft or solid and check contrast against the actual surface.

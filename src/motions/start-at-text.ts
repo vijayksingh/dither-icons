@@ -37,7 +37,7 @@ export const START_AT_TEXT_ART = {
 const CARET = {origin: `${G.caretX}px ${G.lineY[0]}px`, rest: 'translateY(0px)', placed: `translateY(${G.step}px)`};
 const WORD = {origin: `${G.words[0].x}px ${G.responseY}px`, start: 'scaleX(.12)', full: 'scaleX(1)', ink: .95};
 const T = START_AT_TEXT_TIMING;
-export const startAtText = motion(T.settle, 'The caret selects a sentence; its first word is underlined.', ['Place', 'Identify', 'Hold'], [
+export const startAtText = motion(T.settle, 'The caret drops onto a sentence and underlines its opening word.', ['Place', 'Identify', 'Hold'], [
   actor('start-caret', CARET.origin, [pose(T.rest, CARET.rest), pose(T.prepare, CARET.rest, ease.settle), pose(T.place, CARET.placed), pose(T.return, CARET.placed), pose(T.settle, CARET.rest)]),
   actor('start-word-line', WORD.origin, [light(T.rest, 0, WORD.start), light(T.place, 0, WORD.start), light(T.identify, WORD.ink, WORD.full), light(T.hold, WORD.ink, WORD.full), light(T.clear, 0, WORD.full), light(T.settle, 0, WORD.start)]),
 ]);

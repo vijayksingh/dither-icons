@@ -1,3 +1,4 @@
+import {MaterialPath} from './MaterialShape';
 import {useId, type ReactNode} from 'react';
 import type {Draw} from './ExtendedArtwork';
 import {SIMPLIFY_ART} from './motions/simplify';
@@ -7,29 +8,18 @@ import {TRANSFORM_SCOPE_ART, TRANSFORM_SCOPE_CORNERS, TRANSFORM_SCOPE_OPACITY} f
 import {READER_STYLE as INK} from './motions/reader-style';
 import {READER_CONTROLS_STYLE as CONTROL} from './motions/reader-controls-style';
 
-const line = (d: string, width: number) => <path d={d} fill="none" stroke="currentColor" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round"/>;
+const line = (d: string, width: number) => <MaterialPath d={d} fill="none" stroke="currentColor" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round"/>;
 const accent = (part: string, children: ReactNode) => <g data-part={part} opacity="0">{children}</g>;
 
-export function SelectionArtwork({name, draw, texture}: {name: string; draw: Draw; texture: 'dither' | 'solid' | 'outline'}) {
+export function SelectionArtwork({name, draw, texture}: {name: string; draw: Draw; texture: 'dither' | 'solid'}) {
   const id = useId().replace(/:/g, '') + '-selection';
   let maskIndex = 0;
   const contourWidth = (width: number) => texture === 'solid' ? CONTROL.solidContour : width;
-  // Outline cores are knocked out from the same contour used by React and SVG exports.
   const ink = (d: string, width: number, role: 'contour' | 'text' = 'contour') => {
-    if (role === 'text') width = texture === 'outline' ? CONTROL.outlineText : CONTROL.text;
+    if (role === 'text') width = CONTROL.text;
     else width = contourWidth(width);
     if (texture === 'solid') return line(d, width);
     const maskId = `${id}-${maskIndex++}`;
-    if (texture === 'outline') {
-      const core = Math.max(.2, width - 2 * CONTROL.outlineEdge);
-      return <>
-        <defs><mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
-          <rect width="24" height="24" fill="white"/>
-          <path d={d} fill="none" stroke="black" strokeWidth={core} strokeLinecap="round" strokeLinejoin="round"/>
-        </mask></defs>
-        <g mask={`url(#${maskId})`}>{line(d, width)}</g>
-      </>;
-    }
     return <>
       <defs><mask id={maskId} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
         <path d={d} fill="none" stroke="white" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round"/>
@@ -37,7 +27,7 @@ export function SelectionArtwork({name, draw, texture}: {name: string; draw: Dra
       <g mask={`url(#${maskId})`}>{draw('M0 0h24v24H0Z')}</g>
     </>;
   };
-  const detail = (d: string) => line(d, texture === 'outline' ? CONTROL.outlineResponse : CONTROL.response);
+  const detail = (d: string) => line(d, CONTROL.response);
 
   if (name === 'simplify') {
     const A = SIMPLIFY_ART;

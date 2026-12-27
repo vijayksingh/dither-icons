@@ -1,14 +1,20 @@
 import { useMemo, useState } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { DitherIcon, studies } from '../../src';
-import { collection, labelFor, reactCode } from '../model';
+import { DitherIcon, studies, type IconPalette, softStudy } from '../../src';
+import { labelFor, palettes, reactCode, textures } from '../model';
+import { groupOf, iconsInOrder, sectionOf } from '../content/icon-sections';
+import { CardHeader } from '../CardHeader';
 import { Link } from '../routing';
+import { Select, SpeedChoice } from '../Select';
 import { useSite } from '../settings';
-import { CodeBlock, DirectoryLayout, MaterialControls, PageHeading } from '../PageParts';
-import { CopyButton, Glyph } from '../ui';
+import { CodeBlock, DirectoryLayout, MaterialControls } from '../PageParts';
+import { CopyButton, Glyph, ShuffleButton } from '../ui';
+
+const exportSizes = [{ choices: [24, 32, 48, 64, 96].map(value => ({ value, label: `${value}px` })) }];
+const leads: (IconPalette | null)[] = [null, 'iris', 'tide', 'moss', 'phosphor', 'ember', 'riso'];
 
 export default function IconPage({ name }: { name: string }) {
-  const { texture, color, motion } = useSite();
+  const { texture, setTexture, palette, setPalette, inkPalette, setInkPalette, look, dark, color, motion } = useSite();
   const [tab, setTab] = useState('Preview');
   const [size, setSize] = useState(48);
   const [actualSize, setActualSize] = useState(false);
@@ -16,22 +22,32 @@ export default function IconPage({ name }: { name: string }) {
   const [progress, setProgress] = useState<number | undefined>();
   const [replay, setReplay] = useState(0);
   const [notice, setNotice] = useState('');
-  const icon = collection.find(item => item.name === name)!;
-  const study = studies[name];
-  const index = collection.indexOf(icon);
-  const previous = collection[(index - 1 + collection.length) % collection.length];
-  const next = collection[(index + 1) % collection.length];
-  const code = reactCode(name, size, texture, color, motion);
-  const svg = useMemo(() => renderToStaticMarkup(<DitherIcon name={name} size={size} texture={texture} animate={motion} color={color} />), [name, size, texture, motion, color]);
+  const icon = iconsInOrder.find(item => item.name === name)!;
+  const study = texture === 'soft' ? softStudy : studies[name];
+  const index = iconsInOrder.indexOf(icon);
+  const previous = iconsInOrder[(index - 1 + iconsInOrder.length) % iconsInOrder.length];
+  const next = iconsInOrder[(index + 1) % iconsInOrder.length];
+  const section = sectionOf(name), group = groupOf(name);
+  /** The icon's own group first, then the rest of its section. */
+  const related = [...group.icons, ...section.icons.filter(item => !group.icons.includes(item))].filter(item => item !== icon).slice(0, 4);
+  const code = reactCode(name, size, texture, color, motion, inkPalette);
+  const svg = useMemo(() => renderToStaticMarkup(<DitherIcon name={name} size={size} {...look} appearance={dark ? 'dark' : 'light'} animate={motion} color={color} />), [name, size, texture, inkPalette, dark, motion, color]);
   function download() {
     const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
     const anchor = document.createElement('a'); anchor.href = url; anchor.download = `${name}-${texture}.svg`; anchor.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
+  /** The next material, in another color. In color, the next palette: that is already a different icon. */
+  function shuffle() {
+    if (texture === 'color' && inkPalette !== leads[leads.length - 1]) { setInkPalette(leads[leads.indexOf(inkPalette) + 1]); return; }
+    setInkPalette(null);
+    const others = palettes.filter(item => item.name !== palette);
+    setPalette(others[Math.floor(Math.random() * others.length)].name);
+    setTexture(textures[(textures.indexOf(texture) + 1) % textures.length]);
+  }
   return <DirectoryLayout icons>
-    <PageHeading eyebrow={<><Link href="/#collection">Icons</Link><span>/</span>{icon.category}</>} title={labelFor(name)} description={study.caption}>
-      <div className="page-pagination"><Link href={`/icons/${previous.name}`} className="icon-button previous-icon" aria-label={`Previous icon: ${labelFor(previous.name)}`}><Glyph name="arrow" /></Link><Link href={`/icons/${next.name}`} className="icon-button" aria-label={`Next icon: ${labelFor(next.name)}`}><Glyph name="arrow" /></Link></div>
-    </PageHeading>
+    <nav className="page-eyebrow" aria-label="Breadcrumb"><Link href="/icons">Icons</Link><span aria-hidden="true">/</span><Link href={`/icons#${section.id}`}>{section.title}</Link>{group.id !== section.id && <><span aria-hidden="true">/</span><Link href={`/icons#${group.id}`}>{group.title}</Link></>}</nav>
+    <div className="icon-top"><h1 data-page-heading tabIndex={-1}>{labelFor(name)}</h1><div className="page-pagination"><Link href={`/icons/${previous.name}`} className="icon-button" aria-label={`Previous icon: ${labelFor(previous.name)}`}><Glyph name="back" /></Link><Link href={`/icons/${next.name}`} className="icon-button" aria-label={`Next icon: ${labelFor(next.name)}`}><Glyph name="next" /></Link></div></div>
     <div className="workbench-heading"><div className="segmented workbench-tabs" role="tablist" aria-label="Icon view">{['Preview', 'React', 'SVG'].map(value => <button key={value} role="tab" id={`view-${value}`} aria-controls="icon-view" aria-selected={tab === value} tabIndex={tab === value ? 0 : -1} onClick={() => setTab(value)} onKeyDown={event => {
       const tabs = ['Preview', 'React', 'SVG']; let nextTab = -1;
       if (event.key === 'ArrowRight') nextTab = (tabs.indexOf(tab) + 1) % tabs.length;
@@ -39,26 +55,26 @@ export default function IconPage({ name }: { name: string }) {
       if (event.key === 'Home') nextTab = 0; if (event.key === 'End') nextTab = 2;
       if (nextTab >= 0) { event.preventDefault(); setTab(tabs[nextTab]); document.getElementById(`view-${tabs[nextTab]}`)?.focus(); }
     }}>{value}</button>)}</div><CopyButton value={`${location.origin}/icons/${name}`} label="Copy link" onError={() => setNotice(`Copy this link: ${location.origin}/icons/${name}`)} /></div>
-    <div id="icon-view" role="tabpanel" aria-labelledby={`view-${tab}`} className="icon-workbench">
-      {tab === 'Preview' ? <div className="workbench-preview">
-        <div className="preview-topline"><span><i />{texture} / {actualSize ? `${size}px` : 'enlarged preview'}</span><button aria-pressed={actualSize} onClick={() => setActualSize(value => !value)}>{actualSize ? 'Enlarge preview' : 'Actual size'}</button></div>
+    <div id="icon-view" role="tabpanel" aria-labelledby={`view-${tab}`} className="icon-view">
+      {tab === 'Preview' ? <div className="site-card"><div className="guide-card">
+        <CardHeader title="Preview" caption={study.caption} value={study.duration / 1000} unit="seconds" />
         <button className="workbench-art di-trigger" aria-label={`Replay ${labelFor(name)} animation`} disabled={!motion} onClick={() => { setProgress(undefined); setReplay(value => value + 1); }}>
-          <DitherIcon name={name} size={actualSize ? size : 164} texture={texture} animate={motion} speed={speed} progress={progress} replayKey={replay} />
-          <span className="animate-pill"><Glyph name="replay" size={13} />{motion ? 'Animate' : 'Motion off'}</span>
+          <DitherIcon name={name} size={actualSize ? size : 180} {...look} animate={motion} speed={speed} progress={progress} replayKey={replay} />
         </button>
-        <div className="preview-bottomline"><span>Hover, focus, or tap</span><span>Original geometry · 24 × 24</span></div>
-      </div> : <CodeBlock value={tab === 'React' ? code : svg} title={tab === 'React' ? `${labelFor(name).replaceAll(' ', '')}.tsx` : `${name}.svg`} language={tab === 'React' ? 'tsx' : 'svg'} className="workbench-code" />}
+        <div className="workbench-foot"><button className="workbench-size" onClick={() => setActualSize(value => !value)}>{actualSize ? 'Enlarge' : `Show at ${size}px`}</button><div className="card-actions"><ShuffleButton label="Shuffle the material and color" onShuffle={shuffle} /><CopyButton compact value={code} label={`Copy ${labelFor(name)} React`} onError={() => setTab('React')} /></div></div>
+      </div>      </div> : <CodeBlock value={tab === 'React' ? code : svg} title={tab === 'React' ? `${labelFor(name).replaceAll(' ', '')}.tsx` : `${name}.svg`} language={tab === 'React' ? 'tsx' : 'svg'} className="workbench-code" />}
     </div>
-    <div className="workbench-settings"><MaterialControls /><div className="export-settings"><label>Export size<select aria-label="Export size" value={size} onChange={event => setSize(Number(event.target.value))}>{[24, 32, 48, 64, 96].map(value => <option key={value} value={value}>{value}px</option>)}</select></label><button className="button primary" onClick={download}><Glyph name="down" size={16} />Download SVG</button></div></div>
+    <div className="workbench-settings"><MaterialControls /><div className="export-settings"><div className="export-size"><span aria-hidden="true">Export size</span><Select label="Export size" value={size} groups={exportSizes} onChange={setSize} /></div><button className="button primary" onClick={download}><Glyph name="down" size={16} />Download SVG</button></div></div>
     {notice && <p role="status" className="inline-notice">{notice}</p>}
-    <div className="icon-context-note"><Glyph name="code" size={17} /><span>{tab === 'SVG' ? 'Keep the complete SVG, including its styles and internal definitions.' : 'Use the named React component, or take a standalone SVG.'} <Link href="/docs/installation">Installation guide<Glyph name="arrow" size={12} /></Link></span></div>
-    <section className="gesture-section" aria-labelledby="gesture-title">
-      <div className="gesture-heading"><div><h2 id="gesture-title">Animation sequence</h2></div><span className="duration-tag">{(study.duration / 1000).toFixed(2)}s</span></div>
-      <div className="gesture-beats">{study.stages.map((stage, i) => <div key={stage}><span>{String(i + 1).padStart(2, '0')}</span><strong>{stage}</strong></div>)}</div>
-      <div className="gesture-controls"><button className="button subtle" aria-pressed={progress !== undefined} disabled={!motion} onClick={() => { setTab('Preview'); setProgress(value => value === undefined ? 0 : undefined); }}><Glyph name="search" size={14} />Inspect timing</button><label><span className="sr-only">Playback speed</span><select aria-label="Playback speed" value={speed} onChange={event => setSpeed(Number(event.target.value))}><option value={1}>Actual speed</option><option value={0.5}>Half speed</option></select></label><span>{progress === undefined ? 'Select Inspect timing to pause playback.' : 'Drag the slider to inspect a frame.'}</span></div>
-      {progress !== undefined && <div className="frame-scrubber"><span>Rest</span><input aria-label="Animation frame" type="range" min="0" max="100" value={Math.round(progress * 100)} disabled={!motion} onChange={event => setProgress(Number(event.target.value) / 100)} /><span>Settle</span><output>{Math.round(progress * 100)}%</output></div>}
-      <p className="quiet-note">Reduced motion is respected automatically. React lets a gesture finish after you leave; standalone CSS hover ends with hover.</p>
-    </section>
-    <section className="related-section"><div className="section-title-row"><h2>Related icons</h2><Link href="/#collection">All {collection.length} icons<Glyph name="arrow" size={14} /></Link></div><div className="related-icons">{collection.filter(item => item.category === icon.category && item.name !== name).slice(0, 3).map(item => <Link href={`/icons/${item.name}`} key={item.name} className="related-icon di-trigger"><DitherIcon name={item.name} size={42} texture={texture} animate={motion} /><span>{labelFor(item.name)}</span><Glyph name="arrow" size={14} /></Link>)}</div></section>
+    <section className="site-card" aria-labelledby="gesture-title"><div className="guide-card">
+      <CardHeader id="gesture-title" title="Animation sequence" caption={progress === undefined ? 'What moves, in order' : 'Drag to hold a frame'} value={study.stages.length} unit={study.stages.length === 1 ? 'step' : 'steps'} />
+      <ol className="gesture-beats">{study.stages.map((stage, i) => <li key={i}><small>{i + 1}</small>{stage}</li>)}</ol>
+      <div className="gesture-controls"><button className="button subtle" aria-pressed={progress !== undefined} disabled={!motion} onClick={() => { setTab('Preview'); setProgress(value => value === undefined ? 0 : undefined); }}>Inspect timing</button><SpeedChoice value={speed} onChange={setSpeed} />
+        {progress !== undefined && <label className="frame-scrubber"><input aria-label="Animation frame" type="range" min="0" max="100" value={Math.round(progress * 100)} disabled={!motion} onChange={event => setProgress(Number(event.target.value) / 100)} /><output>{Math.round(progress * 100)}%</output></label>}</div>
+    </div></section>
+    <section className="site-card" aria-labelledby="related-title"><div className="guide-card">
+      <CardHeader id="related-title" title="Related icons" caption={section.title} value={section.icons.length} unit="in this section" href={`/icons#${group.id}`} />
+      <div className="related-icons">{related.map(item => <Link href={`/icons/${item.name}`} key={item.name} className="related-icon di-trigger"><DitherIcon name={item.name} size={48} {...look} animate={motion} /><span>{labelFor(item.name)}</span></Link>)}</div>
+    </div></section>
   </DirectoryLayout>;
 }

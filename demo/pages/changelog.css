@@ -1,0 +1,73 @@
+/* The Changelog page. The version stays beside its changes while they are read, on the same columns as the Icons page. */
+.changelog-page { max-width: 1240px; margin: 47px auto 100px; padding-inline: 36px; }
+.changelog-top { margin-bottom: 44px; }
+.changelog-top h1 { font-size: 36px; font-weight: 500; letter-spacing: -1.1px; line-height: 1.2; }
+.changelog-top p { margin-top: 10px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+.changelog-list, .changelog-list ul { margin: 0; padding: 0; list-style: none; }
+.changelog-release { display: grid; grid-template-columns: 226px minmax(0, 1fr); gap: 56px; align-items: start; padding-top: 40px; border-top: 1px solid var(--line); }
+.changelog-release:focus { outline: none; }
+.changelog-list > li + li { margin-top: 48px; }
+.changelog-release > header { position: sticky; top: 28px; }
+.changelog-release h2 a { display: grid; gap: 9px; justify-items: start; }
+.changelog-release h2 span { color: var(--muted); font-size: 13px; font-weight: 500; }
+.changelog-release h2 b { font: 400 32px/.9 'Geist Pixel Square', ui-monospace, monospace; letter-spacing: -.02em; }
+.changelog-release h2 a:hover b { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+.changelog-release:target h2 span { color: var(--text); }
+.changelog-release time { display: block; margin-top: 13px; color: var(--quiet); font: 12px/1.4 'IBM Plex Mono', monospace; }
+.changelog-release > header p { display: flex; gap: 16px; margin: 6px 0 0; }
+.changelog-release > header p a { display: inline-flex; align-items: center; min-height: 32px; color: var(--muted); font-size: 12px; font-weight: 500; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; }
+.changelog-release > header p a:hover { color: var(--text); text-decoration-color: currentColor; }
+.changelog-release > div { max-width: 760px; min-width: 0; }
+.changelog-summary { font-size: 20px; font-weight: 500; letter-spacing: -.4px; line-height: 1.4; text-wrap: balance; }
+.changelog-release section { margin-top: 26px; }
+.changelog-release h3 { margin-bottom: 12px; font-size: 13px; font-weight: 600; }
+.changelog-lines { display: grid; gap: 10px; }
+.changelog-lines li { position: relative; max-width: 68ch; padding-left: 18px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+.changelog-lines li::before { position: absolute; top: .72em; left: 1px; width: 5px; height: 5px; background: var(--quiet); content: ''; }
+.changelog-lines code { color: var(--text); font: .92em 'IBM Plex Mono', monospace; overflow-wrap: anywhere; }
+.changelog-breaking h3 { display: flex; align-items: center; gap: 8px; }
+.changelog-breaking .changelog-lines li { color: var(--text); }
+.changelog-materials { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 560px; margin-top: 22px; margin-inline: -8px; }
+.changelog-materials button { display: grid; justify-items: center; gap: 12px; padding: 20px 8px 14px; border-radius: 14px; font-size: 13px; font-weight: 500; text-transform: capitalize; transition: background 160ms; }
+.changelog-materials button:hover { background: var(--surface-raised); }
+.changelog-chart { --dc-font-display: 'Geist Pixel Square', ui-monospace, monospace; min-height: 420px; margin-top: 26px; }
+.changelog-chart .dc { --dc-font-num: 'IBM Plex Mono', monospace; }
+.changelog-more { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 14px; font-size: 13px; font-weight: 550; }
+.changelog-more:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.changelog-icon { display: inline-grid; place-items: center; border-radius: 10px; outline-offset: -2px; transition: background 160ms; }
+.changelog-icon:is(:hover, :focus-visible) { background: var(--surface-raised); }
+.changelog-few { display: flex; flex-wrap: wrap; gap: 4px; margin-inline: -12px; }
+.changelog-few .changelog-icon { grid-auto-flow: column; gap: 9px; min-height: 44px; padding: 0 12px; font-size: 13px; font-weight: 500; }
+.changelog-many { display: grid; gap: 10px; }
+.changelog-many li { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 14px; align-items: start; }
+.changelog-many h4 { display: grid; gap: 1px; margin: 0; padding-top: 3px; font-size: 13px; font-weight: 500; line-height: 1.35; }
+.changelog-many small { color: var(--quiet); font: 11px/1.4 'IBM Plex Mono', monospace; }
+.changelog-many li > div { display: flex; flex-wrap: wrap; }
+.changelog-many .changelog-icon { position: relative; width: 40px; height: 40px; }
+/* The name comes up over the icon being pointed at. A finger has no way to point, and opens the icon's page. */
+.changelog-many .changelog-icon > span { position: absolute; bottom: calc(100% + 2px); left: 50%; z-index: 2; padding: 5px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-raised); color: var(--text); font-size: 11px; white-space: nowrap; opacity: 0; pointer-events: none; transform: translate(-50%, 4px); transition: opacity 140ms, transform 180ms var(--ease-out); }
+.changelog-many .changelog-icon:focus-visible > span { opacity: 1; transform: translate(-50%, 0); }
+@media (hover: hover) { .changelog-many .changelog-icon:hover > span { opacity: 1; transform: translate(-50%, 0); } }
+
+@media (max-width: 1100px) { .changelog-release { grid-template-columns: 204px minmax(0, 1fr); gap: 34px; } }
+@media (max-width: 900px) {
+  .changelog-page { margin-top: 30px; padding-inline: 26px; }
+  .changelog-top { margin-bottom: 30px; }
+  .changelog-release { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-top: 30px; }
+  .changelog-release > header { position: static; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0 16px; }
+  .changelog-release h2 { grid-row: 1 / 3; }
+  .changelog-release time { margin: 0; }
+  .changelog-release > header p { justify-content: flex-end; margin: 0; }
+}
+@media (max-width: 600px) {
+  .changelog-page { margin-bottom: 65px; padding-inline: 18px; }
+  .changelog-top h1 { font-size: 29px; letter-spacing: -.9px; }
+  .changelog-summary { font-size: 18px; }
+  .changelog-many { gap: 18px; }
+  .changelog-many li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .changelog-many h4 { display: flex; align-items: baseline; gap: 9px; padding: 0; }
+  .changelog-many li > div { margin-inline: -8px; }
+  .changelog-many .changelog-icon { width: 44px; height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) { .changelog-icon, .changelog-icon > span, .changelog-materials button { transition: none; } }

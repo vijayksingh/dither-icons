@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { SocialMark } from './SocialLinks';
+import { Glyph } from './ui';
 
 export const REPOSITORY = 'vijayksingh/dither-icons';
 const CACHE_KEY = `github-stars:${REPOSITORY}`;
@@ -44,6 +44,6 @@ export default function GitHubStars() {
   }, []);
   const label = count === null ? 'Star Dither Icons on GitHub' : `Dither Icons on GitHub — ${count.toLocaleString('en')} ${count === 1 ? 'star' : 'stars'}`;
   return <a className="github-stars social-link" href={`https://github.com/${REPOSITORY}`} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
-    <SocialMark name="github" /><span className="github-count">{count === null ? 'Star' : formatStars(count)}</span>
+    <Glyph name="github" size={17} /><span className="github-count">{count === null ? 'Star' : formatStars(count)}</span>
   </a>;
 }

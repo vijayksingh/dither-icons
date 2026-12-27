@@ -18,7 +18,6 @@ const G=CHART_GEOMETRY,T=CHART_TIMING;
 export const CHART_POINTS=G.bars.map(b=>[b.x+b.width/2,b.top-G.capOffset]);
 export const CHART_ART={
  axis:'M2.9 3.6a.7.7 0 0 1 1.4 0V20.2H21.2a.7.7 0 0 1 0 1.4H3.6a.7.7 0 0 1-.7-.7Z',
- axisLine:'M3.6 3.6v17.3h17.6',
  bars:G.bars.map(({x,width,top})=>`M${x+.6} ${top}h${width-1.2}a.6.6 0 0 1 .6.6V${G.baseline}h-${width}V${top+.6}a.6.6 0 0 1 .6-.6Z`),
  caps:G.bars.map(({x,width,top})=>`M${x-.45} ${top-.45}h${width+.9}`),
 };

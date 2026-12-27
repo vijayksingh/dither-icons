@@ -38,7 +38,6 @@ const TIMING={
 export const PATH_GEOMETRY={radius:4.5,width:1.6,nodes:[{part:'origin-node',x:5,y:19},{part:'middle-node',x:12,y:12},{part:'destination-node',x:19,y:5}]};
 export const PATH_ART={
  first:arcBand(9.5,16.5,4.5,1.6,180,270),second:arcBand(14.5,7.5,4.5,1.6,90,0),
- firstOutline:arcPath(9.5,16.5,4.5,180,270),secondOutline:arcPath(14.5,7.5,4.5,90,0),
  firstLight:arcPath(9.5,16.5,4.5,180,199),secondLight:arcPath(14.5,7.5,4.5,90,71),
  node:(x:number,y:number)=>ringPath(x,y,2.5,1.35),
  originLight:arcPath(5,19,1.825,160,310),halo:arcPath(19,5,3.45,-80,150),

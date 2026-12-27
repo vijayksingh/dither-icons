@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 
 // Use the machine's normal DNS and TLS validation. A Pages preview URL or an
 // overridden resolver cannot prove that the public domain works for visitors.
 const origin = new URL(process.env.SITE_URL || 'https://dithered.dev').origin;
-const routes = ['/', '/motion', '/ai', '/docs', '/docs/react', '/icons/download'];
+const { components } = JSON.parse(readFileSync(new URL('../demo/content/live.json', import.meta.url), 'utf8'));
+const routes = ['/', '/icons', '/charts', ...(components ? ['/components'] : []), '/motion', '/studio', '/ai', '/changelog', '/docs', '/docs/react', '/icons/download'];
 const assets = new Map();
 
 async function get(path) {

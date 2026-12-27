@@ -1,0 +1,77 @@
+/* The Icons page. The icons sit on the page itself, in sections, beside a menu of those sections that follows the reader. */
+.icons-page { max-width: 1240px; margin: 47px auto 100px; padding-inline: 36px; }
+.icons-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 34px; }
+.icons-top h1 { font-size: 36px; font-weight: 500; letter-spacing: -1.1px; line-height: 1.2; }
+.icons-layout { display: grid; grid-template-columns: 226px minmax(0, 1fr); gap: 56px; align-items: start; }
+
+.icons-menu { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 14px; max-height: calc(100dvh - 48px); }
+.icons-menu .search-field { flex: none; height: 44px; }
+.icons-menu ul, .icons-group ul { margin: 0; padding: 0; list-style: none; }
+.icons-menu nav { overflow: auto; margin-inline: -3px; padding: 3px 3px 24px; scrollbar-width: none; font-size: 13px; }
+.icons-menu nav::-webkit-scrollbar { display: none; }
+.icons-menu li > :is(a, span) { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 12px 0 9px; border-radius: 10px; color: var(--muted); outline-offset: -1px; transition: color 150ms, background 150ms; }
+.icons-menu li > a:hover { background: var(--surface-raised); color: var(--text); }
+.icons-menu li > a[aria-current] { background: var(--selected); color: var(--text); font-weight: 550; }
+.icons-menu small { margin-left: auto; color: var(--quiet); font: 11px 'IBM Plex Mono', monospace; }
+.icons-menu a[aria-current] > small { color: inherit; }
+.icons-menu [data-empty] > span { opacity: .45; }
+/* The groups of the section being read open under it, in 220ms. The rest stay shut and out of the keyboard's way. */
+.icons-groups { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 220ms var(--ease-out), visibility 220ms; }
+.icons-groups[data-open] { grid-template-rows: 1fr; visibility: visible; }
+.icons-groups > ul { min-height: 0; overflow: hidden; }
+.icons-groups li > a { min-height: 30px; padding-left: 39px; font-size: 12px; }
+.icons-groups li:first-child { padding-top: 4px; }
+.icons-groups li:last-child { padding-bottom: 8px; }
+.icons-groups li > a[data-here] { color: var(--text); font-weight: 550; }
+
+.icons-sections { min-width: 0; }
+.icons-sections > section + section { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); }
+.icons-sections header { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
+.icons-sections h2 { font-size: 24px; font-weight: 500; letter-spacing: -.7px; line-height: 1.2; scroll-margin-top: 28px; }
+.icons-sections :is(h2, h3):focus { outline: none; }
+.icons-sections header b { font: 400 32px/.9 'Geist Pixel Square', ui-monospace, monospace; letter-spacing: -.02em; }
+.icons-group + .icons-group { margin-top: 30px; }
+.icons-group h3 { margin-bottom: 6px; color: var(--quiet); font: 12px/1.4 'IBM Plex Mono', monospace; scroll-margin-top: 28px; }
+.icons-group ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 4px; margin-inline: -8px; }
+.icons-cell { position: relative; display: grid; }
+.icons-link { display: grid; align-content: start; justify-items: center; gap: 14px; padding: 22px 8px 18px; border-radius: 14px; outline-offset: -2px; font-size: 12px; font-weight: 500; line-height: 1.35; text-align: center; text-wrap: balance; transition: background 160ms; }
+.icons-art { display: block; width: 48px; height: 48px; }
+.icons-cell:is(:hover, :focus-within) .icons-link { background: var(--surface-raised); }
+.icons-cell .copy-button { position: absolute; top: 4px; right: 4px; width: 30px; height: 30px; opacity: 0; transition: opacity 160ms; }
+.icons-cell:is(:hover, :focus-within) .copy-button { opacity: 1; }
+.icons-sections header p { margin: 0; }
+/* A search leaves a few icons in each section, so the sections close up: small names, no numbers, no lines. */
+.icons-sections[data-searching] > section + section { margin-top: 26px; padding-top: 0; border: 0; }
+.icons-sections[data-searching] header { margin-bottom: 4px; }
+.icons-sections[data-searching] header h2 { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+.icons-sections[data-searching] header p { display: none; }
+.icons-none { display: grid; justify-items: center; gap: 12px; padding: 70px 20px 120px; text-align: center; }
+.icons-none h2 { margin-top: 8px; overflow-wrap: anywhere; }
+.icons-none p { max-width: 46ch; margin-bottom: 10px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+@media (hover: none) { .icons-cell .copy-button { display: none; } }
+
+@media (max-width: 1100px) { .icons-layout { grid-template-columns: 204px minmax(0, 1fr); gap: 34px; } }
+/* Narrower, the menu is a row that stays at the top of the window, and the groups are named only among the icons. */
+@media (max-width: 900px) {
+  .icons-page { margin-top: 30px; padding-inline: 26px; }
+  .icons-top { margin-bottom: 14px; }
+  .icons-layout { display: block; }
+  .icons-menu { top: 0; z-index: 5; gap: 8px; max-height: none; margin: 0 -26px 26px; padding: 10px 26px 0; background: var(--page); border-bottom: 1px solid var(--line); }
+  .icons-menu nav { margin-inline: -26px; padding: 3px 26px 9px; overscroll-behavior-x: contain; }
+  .icons-menu nav > ul { display: flex; gap: 2px; width: max-content; }
+  .icons-menu li > :is(a, span) { gap: 7px; padding: 0 11px 0 8px; white-space: nowrap; }
+  .icons-menu nav small { margin-left: 1px; }
+  .icons-groups { display: none; }
+  .icons-sections :is(h2, h3) { scroll-margin-top: 138px; }
+}
+@media (max-width: 600px) {
+  .icons-page { padding-inline: 18px; margin-bottom: 65px; }
+  .icons-top h1 { font-size: 29px; }
+  .icons-menu { margin-inline: -18px; padding-inline: 18px; }
+  .icons-menu nav { margin-inline: -18px; padding-inline: 18px; }
+  .icons-menu kbd { display: none; }
+  .icons-group ul { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 2px; }
+  .icons-link { padding: 16px 4px 14px; gap: 10px; }
+  .icons-sections > section + section { margin-top: 40px; padding-top: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { .icons-groups { transition: none; } }

@@ -2,26 +2,26 @@
 
 **Dithered, animated SVG icons for React.**
 
-81 original icons in dither, solid, and outline. Each has its own animation: a bell swings, a download arrow lands, a lock resists a shake. Use the React components or export individual SVGs. The latest four Cognimated reader-control icons are unreleased additions in this checkout.
+298 original icons in color, soft, dither, and solid. Each has its own animation: a bell swings, a download arrow lands, a lock resists a shake. Use the React components or export individual SVGs. This repository is also the source of [dithered.dev](https://dithered.dev), which shows the icons, [Dither Charts](https://github.com/vijayksingh/dither-charts) and an editor for dithered scenes.
 
-[Get started](#get-started) · [Documentation](public/docs/introduction.md) · [For AI agents](AI.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
+[Get started](#get-started) · [Documentation](public/docs/introduction.md) · [For AI agents](AI.md) · [Changelog](https://dithered.dev/changelog) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
 
-![The Download icon in dither, solid and outline. One drawing, three materials.](public/reference/textures.svg)
+![The Download icon in color, soft, dither and solid.](public/reference/textures.svg)
 
 ## Features
 
-- **Three materials.** Dither, solid and outline share the same original geometry in a 24 × 24 viewBox.
+- **Four materials.** Color, dither and solid share the same original geometry in a 24 × 24 viewBox. Soft is a simpler drawing of each icon for 16 to 24px, in light lines over a pale tint.
 - **Individual motion.** Every icon has an authored gesture. Semantic parts move together; the grain stays attached to its surface.
 - **Playback.** Hover, keyboard focus and tap play once. React playback finishes after you leave and ignores overlapping triggers.
 - **Accessible by default.** Reduced motion is respected. Decorative icons stay out of the accessibility tree; meaningful images can have a title.
-- **Color.** Icons inherit `currentColor`. The gallery includes eight palettes with light and dark variants.
+- **Color.** Dither and solid icons inherit `currentColor`. The gallery includes eight palettes with light and dark variants.
 - **React or SVG.** Typed components, forwarded SVG refs and standalone SVG export. No separate stylesheet or animation dependency.
 - **Context for your agent.** An exact export manifest, integration guide and labeled visual references ship alongside the code.
 
 <details>
-<summary>See all 81 icons</summary>
+<summary>See all 298 icons</summary>
 
-![All 81 Dither Icons, labeled with their React component exports.](public/reference/icons.svg)
+![All 298 Dither Icons, labeled with their React component exports.](public/reference/icons.svg)
 
 Browse the [machine-readable collection](icons.json) or the [individual motion catalog](docs/MOTION-CATALOG.md).
 
@@ -42,13 +42,17 @@ Open **http://127.0.0.1:4192** to explore the gallery. Hover or tap a preview to
 
 | Local page | What you can do |
 | --- | --- |
-| `/` | Search and explore the collection |
+| `/` | See the icons, charts and scenes together |
+| `/icons` | Find any icon by section or search, in every material |
 | `/icons/download` | Preview, inspect timing, copy source and export one icon |
+| `/charts` | Try each chart in every material and copy its code |
 | `/motion` | Compare gestures, play at half speed and inspect individual frames |
+| `/studio` | Edit a scene and export PNG, MP4 or React |
 | `/docs` | Read installation, API, motion, accessibility and SVG guides |
 | `/ai` | Build integration instructions and download agent context |
+| `/changelog` | See what changed in each version |
 
-**Cmd/Ctrl-K** searches pages and icons. **/** focuses the collection filter. Browser Back restores your filter, scroll position and focused icon.
+**Cmd/Ctrl-K** searches pages and icons. **/** focuses the icon search, and the arrow keys move between icons. Browser Back restores your search, scroll position and focused icon.
 
 ## Use in your React app
 
@@ -89,14 +93,6 @@ export function DownloadButton({ onDownload }: { onDownload: () => void }) {
 
 `ArrowLeftIcon` (Back), `HistoryIcon`, `PanelLeftCloseIcon` (Collapse Panel), and `ZoomOutIcon` are available in **0.2.0 and later**. Their motions express navigation intent; the host owns routing, explorer state, history selection, and map magnification.
 
-### Cognimated reader controls — unreleased
-
-`DragHandleIcon`, `SkipBlockIcon`, `CollapseRailIcon`, and `HeadphonesIcon` are source additions for moving the control tray, skipping an article block, collapsing the rail and headphone audio output. Review the **Cognimated reader controls** set in the [local Motion studio](http://127.0.0.1:4192/motion#motion-studies-panel). Each has an individual animation and all three materials. See [control mapping](docs/PLATFORM-ICONS.md#cognimated-reader--02) and [checks/feedback status](docs/motion-evidence/cognimated-reader-02/README.md). User visual approval and Cognimated integration remain pending; these four are not available from the current published package.
-
-### Cognimated reader — unreleased
-
-`ReadingFocusIcon`, `StartAtTextIcon`, `ListenIcon`, and `ReadAloudIcon` are available in this source checkout and local builds. Inspect the **Cognimated reader** set in the motion studio. Reading Focus advances a window within a timer; Start at Text places a caret; Listen emits sound from a page; Read Aloud receives speech before text responds. The host retains timer state, seeking, audio playback, microphone permission, and recognition-backed progress. No Cognimated call sites are integrated by this batch. See [control mapping and review evidence](docs/PLATFORM-ICONS.md#cognimated-reader--01).
-
 ### Lock and Unlock
 
 `UnlockIcon` is available in **0.2.0 and later**. Both icons share a housing, but their resting states stay distinct with motion disabled. Select them from your application's real state:
@@ -106,7 +102,7 @@ import { LockIcon, UnlockIcon } from '@unlocalhosted/dither-icons';
 
 export function AccessState({ locked }: { locked: boolean }) {
   const Icon = locked ? LockIcon : UnlockIcon;
-  return <Icon size={24} texture="outline" title={locked ? 'Locked' : 'Unlocked'} />;
+  return <Icon size={24} texture="solid" title={locked ? 'Locked' : 'Unlocked'} />;
 }
 ```
 
@@ -114,11 +110,12 @@ export function AccessState({ locked }: { locked: boolean }) {
 
 | Material | Suggested use |
 | --- | --- |
+| `color` | Raised parts in the kit's palettes, 24px and above |
+| `soft` | Light lines over a pale tint in the same palettes, 16 to 24px |
 | `dither` | Expressive detail at 48px and above |
 | `solid` | Clear silhouettes in compact 16–24px controls |
-| `outline` | A lighter presence in toolbars and navigation |
 
-The texture sits inside a smooth vector silhouette. Color comes from the surrounding interface; check contrast at the size you actually use.
+The texture sits inside a smooth vector silhouette. `color` and `soft` bring their own palettes, and the other two take the color of your text; check contrast at the size you actually use.
 
 ### Component API
 
@@ -127,9 +124,11 @@ All components accept ordinary SVG props and forward an SVG ref.
 | Prop | Default | Behavior |
 | --- | --- | --- |
 | `size` | `24` | Width and height; number or CSS-compatible string |
-| `texture` | `dither` | `dither`, `solid` or `outline` |
+| `texture` | `dither` | `color`, `soft`, `dither` or `solid` |
+| `palette` | each icon's own | Lead palette in `color` and `soft`: `iris`, `tide`, `moss`, `phosphor`, `ember`, `riso` or `ash` |
+| `appearance` | `inherit` | Which page a `color` or `soft` icon is on: `light`, `dark`, or `inherit` to read the text color around it |
 | `animate` | `true` | Enable interaction-triggered motion |
-| `active` | `false` | Play when this becomes true; reset false before a later trigger |
+| `active` | `false` | Play when this becomes true; reset false before a later trigger. `loading` and `refresh` repeat while it is true and finish the turn they are in |
 | `replayKey` | `0` | Change the value to request another playback |
 | `speed` | `1` | Positive playback rate; `0.5` is half speed |
 | `progress` | — | Pause at a normalized frame from `0` to `1`; omit to resume interaction |
@@ -200,7 +199,7 @@ Created by [Vijay Singh](https://github.com/vijayksingh) / Unlocalhosted. Find m
 
 ## Social previews
 
-The production build generates 1200 × 630 PNG previews and crawler-readable HTML for the home page, guides, motion studio, AI page, and all 81 icons. Share an icon URL after its release to show that icon in the preview. Open Graph and Twitter card metadata are present in the initial HTML; crawlers do not need JavaScript.
+The production build generates 1200 × 630 PNG previews and crawler-readable HTML for every page, including one for each icon. Share an icon URL after its release to show that icon in the preview. Open Graph and Twitter card metadata are present in the initial HTML; crawlers do not need JavaScript.
 
 The canonical origin defaults to `https://dithered.dev`. To build for another origin:
 

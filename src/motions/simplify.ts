@@ -24,7 +24,7 @@ export const SIMPLIFY_ART = {
 };
 const T = SIMPLIFY_TIMING, G = SIMPLIFY_GEOMETRY;
 const BRANCH = {rest: 'translate(0px,0px) rotate(0deg)', upper: 'translate(.8px,.55px) rotate(24deg)', lower: 'translate(.8px,-.55px) rotate(-24deg)'};
-export const simplify = motion(T.settle, 'Subordinate text folds into a stable reading spine.', ['Fold', 'Clarify', 'Hold'], [
+export const simplify = motion(T.settle, 'Extra lines fold inward, leaving only the core lines behind.', ['Fold', 'Clarify', 'Hold'], [
   actor('simplify-branch-upper', `${G.spineX}px ${G.upperHingeY}px`, [
     pose(T.rest, BRANCH.rest), pose(T.prepare, 'translate(-.15px,0px) rotate(2deg)', ease.accelerate),
     pose(T.upperFold, BRANCH.upper, ease.settle), pose(T.hold, BRANCH.upper),

@@ -1,3 +1,16 @@
+import {drawn} from './drawn';
+import {UNDO_ART} from './motions/undo';
+import {REDO_ART} from './motions/redo';
+import {SHUFFLE_ART} from './motions/shuffle';
+import {CROP_ART} from './motions/crop';
+import {PALETTE_ART} from './motions/palette';
+import {IMAGE_ART} from './motions/image';
+import {FILTER_ART} from './motions/filter';
+import {PRESETS_ART} from './motions/presets';
+import {LINE_CHART_ART} from './motions/chart-line';
+import {DONUT_CHART_ART} from './motions/chart-donut';
+import {SCATTER_CHART_ART} from './motions/chart-scatter';
+import {RADAR_CHART_ART} from './motions/chart-radar';
 import {READING_FOCUS_ART} from './motions/reading-focus';
 import {START_AT_TEXT_ART} from './motions/start-at-text';
 import {LISTEN_ART} from './motions/listen';
@@ -165,6 +178,19 @@ export const definitions = [
  {...def('tighten','Interface','Make selected text shorter while preserving word order and baselines.',...[...TIGHTEN_ART.bounds,...TIGHTEN_ART.words].map(strokeVector)),label:'Tighten',keywords:['cognimated','selection popover','concise text','shorten','word spacing','selected text']},
  {...def('vivid','Interface','Make selected text more vivid through a focus-word ink flourish.',...[...VIVID_ART.context,VIVID_ART.focus,VIVID_ART.accent].map(strokeVector)),label:'Vivid',keywords:['cognimated','selection popover','vivid text','expressive language','focus word','selected text']},
  {...def('transform-scope','Interface','Expand a selected-passage frame to the whole article while retaining page content.',...[TRANSFORM_SCOPE_ART.page,TRANSFORM_SCOPE_ART.fold,...TRANSFORM_SCOPE_ART.content,...TRANSFORM_SCOPE_ART.selection].map(strokeVector)),label:'Transform Scope',keywords:['cognimated','selection popover','whole article','selected passage','expanding selection','transform scope']},
+ {...def('chart-line','Charts','Look back along a line to an earlier value.',strokeVector(LINE_CHART_ART.axis),strokeVector(LINE_CHART_ART.line),vector(LINE_CHART_ART.marker)),label:'Line Chart',keywords:['graph','trend','time series','crosshair','area','analytics']},
+ {...def('chart-donut','Charts','Pull one share out of the whole.',...DONUT_CHART_ART.shares.map(vector)),label:'Donut Chart',keywords:['graph','pie','share','percentage','breakdown','segment']},
+ {...def('chart-scatter','Charts','Find the trend in a set of points.',strokeVector(SCATTER_CHART_ART.axis),...SCATTER_CHART_ART.points.map(vector)),label:'Scatter Chart',keywords:['graph','plot','points','correlation','trend line','clusters']},
+ {...def('chart-radar','Charts','Compare several values of one thing on their own spokes.',strokeVector(RADAR_CHART_ART.web),vector(RADAR_CHART_ART.shape),...RADAR_CHART_ART.nodes.map(vector)),label:'Radar Chart',keywords:['graph','spider chart','profile','skills','compare','attributes']},
+ {...def('undo','Editing','Take back the last change.',strokeVector(UNDO_ART.stroke),vector(UNDO_ART.head)),label:'Undo',keywords:['take back','revert','previous step','edit','command z']},
+ {...def('redo','Editing','Put back a change that was undone.',strokeVector(REDO_ART.stroke),vector(REDO_ART.head)),label:'Redo',keywords:['repeat','restore','next step','edit']},
+ {...def('shuffle','Editing','Change the order and keep everything.',strokeVector(SHUFFLE_ART.lanes.disc),strokeVector(SHUFFLE_ART.lanes.block),vector(SHUFFLE_ART.disc),vector(SHUFFLE_ART.block)),label:'Shuffle',keywords:['random','mix','swap','reorder','variation']},
+ {...def('crop','Editing','Frame a smaller part of a picture.',strokeVector(CROP_ART.lower),strokeVector(CROP_ART.upper)),label:'Crop',keywords:['trim','frame','format','aspect ratio','resize','artboard']},
+ {...def('palette','Editing','Pick from a set of colors.',...PALETTE_ART.cards.map(vector),vector(PALETTE_ART.rivet)),label:'Palette',keywords:['color','colors','swatches','theme','swatch book']},
+ {...def('image','Media','A picture in a frame.',strokeVector(IMAGE_ART.frame),vector(IMAGE_ART.sun),vector(IMAGE_ART.far),vector(IMAGE_ART.near)),label:'Image',keywords:['picture','photo','upload picture','gallery','landscape']},
+ {...def('filter','Interface','Let through only what matches.',vector(FILTER_ART.funnel),...FILTER_ART.turned.map(vector),vector(FILTER_ART.through)),label:'Filter',keywords:['funnel','narrow down','category','refine','sort']},
+ {...def('presets','Interface','Choose one of several ready-made settings.',vector(PRESETS_ART.pressed),...PRESETS_ART.keys.slice(1).map(vector)),label:'Presets',keywords:['templates','grid','options','ready-made','choose one']},
+ ...Object.entries(drawn).map(([name,icon])=>({...def(name,icon.category,icon.description,...icon.shapes.filter(s=>'d' in s&&!('mark' in s)).map(s=>'stroke' in s&&s.stroke?strokeVector(s.d):vector(s.d))),label:icon.label,keywords:icon.keywords})),
 ] as const;
 export type IconName = typeof definitions[number]['name'];
 

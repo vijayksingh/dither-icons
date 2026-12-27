@@ -79,7 +79,7 @@ test('Bolt releases faster than it gathers and branches at the actual extended p
 });
 
 test('Repeated Chart and Bolt instances keep masks and body clips isolated in every material',()=>{
- for(const texture of ['dither','solid','outline'] as const){
+ for(const texture of ['dither','solid'] as const){
   const svg=renderToStaticMarkup(<><DitherIcon name="chart" texture={texture}/><DitherIcon name="chart" texture={texture}/><DitherIcon name="bolt" texture={texture}/><DitherIcon name="bolt" texture={texture}/></>);
   const ids=[...svg.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
   for(const [,id] of svg.matchAll(/url\(#([^)]+)\)/g))assert.ok(ids.includes(id));

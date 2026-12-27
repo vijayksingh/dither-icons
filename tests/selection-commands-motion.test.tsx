@@ -5,7 +5,6 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {Resvg} from '@resvg/resvg-js';
 import * as library from '../src';
 import {keyframesFor, styleForStudy, type Study} from '../src/choreography';
-import {SETS} from '../demo/MotionStudies';
 import {componentName, filterIcons} from '../demo/model';
 import {SIMPLIFY_ART as SA, SIMPLIFY_TIMING as ST, simplify} from '../src/motions/simplify';
 import {TIGHTEN_ART as TA, TIGHTEN_TIMING as TT, TIGHTEN_WORD_POSES as TP, tighten} from '../src/motions/tighten';
@@ -13,12 +12,11 @@ import {VIVID_ART as VA, VIVID_GEOMETRY as VG, VIVID_TIMING as VT, vivid} from '
 import {TRANSFORM_SCOPE_ART as XA, TRANSFORM_SCOPE_CORNERS as XC, TRANSFORM_SCOPE_OPACITY as XO, TRANSFORM_SCOPE_TIMING as XT, transformScope} from '../src/motions/transform-scope';
 
 const names = ['simplify', 'tighten', 'vivid', 'transform-scope'];
-const textures = ['dither', 'solid', 'outline'] as const;
+const textures = ['dither','solid'] as const;
 const track = (study: Study, part: string) => study.tracks.find(t => t.part === part)!;
 const svg = (name: string, texture: library.Texture = 'solid') => renderToStaticMarkup(<library.DitherIcon name={name} texture={texture} size={48} animate={false}/>);
 
-test('selection commands expose four stable exports, a dedicated studio family, and source meanings', () => {
-  assert.deepEqual(SETS['Cognimated selection commands'], names);
+test('selection commands expose four stable exports and source meanings', () => {
   const entries = [
     ['simplify', library.SimplifyIcon, 'simplify text'], ['tighten', library.TightenIcon, 'concise text'],
     ['vivid', library.VividIcon, 'vivid text'], ['transform-scope', library.TransformScopeIcon, 'whole article'],

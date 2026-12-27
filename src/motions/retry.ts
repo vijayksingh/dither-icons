@@ -29,7 +29,6 @@ const TIMING={
 export const RETRY_ART={
  arc:arcBand(12,12,7.65,1.7,-145,145),
  head:'M3.5 3.8h1.7v4h4v1.7H3.5Z',
- outline:arcPath(12,12,7.65,-145,145),headOutline:'M4.35 4.1v4.55H8.9',
  trace:arcPath(12,12,7.65,125,145),
  edge:'M4 7.2v1.8h1.8',click:'M1.75 9.6l-.65.8M4.5 11.25v1',
 };

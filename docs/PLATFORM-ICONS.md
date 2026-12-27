@@ -41,7 +41,7 @@ The export remains transparent and color-inheriting. React completes an initiate
 
 Source inspected 2026-09-09. Tensor is an inspection metaphor: extracting a solid 1 × 2 × 2 block does not delete values. Network expresses connected computation, not a full autograd or training model. Checkpoint denotes the retained version; Retry remains appropriate for the separate restore/reset action. Hint belongs beside the native disclosure label and must not reveal content automatically.
 
-Apply the same UI-2/4, COLOR-2/5, A11Y-2/4, and MOTION-1/4/6/7 integration rules above. The four are available as named exports and in the Learning filter, with their complete gestures in **Platform / 02**. Prefer still solid/outline in compact, frequently used controls. No platform call sites are modified by this library batch.
+Apply the same UI-2/4, COLOR-2/5, A11Y-2/4, and MOTION-1/4/6/7 integration rules above. The four are available as named exports and in the Learning filter, with their complete gestures in **Platform / 02**. Prefer still solid in compact, frequently used controls. No platform call sites are modified by this library batch.
 
 ## Platform / 03
 
@@ -67,7 +67,7 @@ Catalog categories reflect general meaning: Workspace is Development, Gauge and 
 
 Source inspected 2026-09-09. Sigma denotes reduction, not an invented numerical answer. Bug locates the fault without asserting a repair. Sliders previews one independent adjustment without changing a real parameter. Graduation Cap invites curriculum exploration without certifying completion. The category split is Learning / Development / Interface / Learning.
 
-Apply UI-2/4, COLOR-2/5, A11Y-2/4, and MOTION-1/4/6/7. Preserve the native control's label, state and keyboard behavior; use semantic currentColor. Prefer still 24px solid/outline for frequent actions and 48px+ dither for larger entry points. **Platform / 04** groups the four performances. This batch adds library exports and does not modify platform call sites.
+Apply UI-2/4, COLOR-2/5, A11Y-2/4, and MOTION-1/4/6/7. Preserve the native control's label, state and keyboard behavior; use semantic currentColor. Prefer still 24px solid for frequent actions and 48px+ dither for larger entry points. **Platform / 04** groups the four performances. This batch adds library exports and does not modify platform call sites.
 
 ## Platform / 05
 
@@ -78,7 +78,7 @@ Apply UI-2/4, COLOR-2/5, A11Y-2/4, and MOTION-1/4/6/7. Preserve the native contr
 | Milestone / `MilestoneIcon` | Capability marker in a Path | `app/src/routes/paths.universe.tsx:1661`; proposed affordance beside the existing Milestone label |
 | Concept Review / `ConceptReviewIcon` | Revisit a concept in a Review View | `app/src/content/reviews/nn-review/index.ts:4–13`; proposed entry-point affordance for the real Review View |
 
-Source inspected 2026-09-09. Preserve Run versus Submission and advisory visible tests versus authoritative server grading (ADR-0005). A Milestone flag does not claim completion. Concept Review retains context and does not reveal an answer. Apply UI-2/4, COLOR-2/5, A11Y-2/4 and MOTION-1/4/6/7. Use native labels/state and semantic currentColor; prefer still compact solid/outline for repeated actions. **Platform / 05** groups the four exports. No platform call sites changed.
+Source inspected 2026-09-09. Preserve Run versus Submission and advisory visible tests versus authoritative server grading (ADR-0005). A Milestone flag does not claim completion. Concept Review retains context and does not reveal an answer. Apply UI-2/4, COLOR-2/5, A11Y-2/4 and MOTION-1/4/6/7. Use native labels/state and semantic currentColor; prefer still compact solid for repeated actions. **Platform / 05** groups the four exports. No platform call sites changed.
 
 ## Platform / 06
 
@@ -91,7 +91,7 @@ Source inspected 2026-09-09. Preserve Run versus Submission and advisory visible
 
 Source inspected 2026-09-09. These are proposed semantic affordances for real controls, not replacements already made. Learning Rhythm does not start a timer or change the Daily goal. Gradient Check does not claim the audit passed. Comparison retains different evidence and no invented winner. Training Step illustrates one update, not guaranteed loss reduction or convergence. The actual lesson remains authoritative for state and numeric results.
 
-Apply UI-2/4, COLOR-2/5, A11Y-2/4 and MOTION-1/4/6/7. Preserve native labels, focus, disabled states and actual control semantics. The less familiar mathematical icons especially need their labels; use solid/outline for compact controls and 48px+ dither for entry points. **Platform / 06** contains the four named exports. No platform call sites changed.
+Apply UI-2/4, COLOR-2/5, A11Y-2/4 and MOTION-1/4/6/7. Preserve native labels, focus, disabled states and actual control semantics. The less familiar mathematical icons especially need their labels; use solid for compact controls and 48px+ dither for entry points. **Platform / 06** contains the four named exports. No platform call sites changed.
 
 ## Selection policy — user correction, 2026-09-09
 
@@ -108,7 +108,7 @@ These four were already created when the user corrected the direction and explic
 | Attention Focus / `AttentionFocusIcon` | `app/src/lessons/primitives/viz/AttentionHeatmap.tsx:288–300`; query/key relations. `nn/DictionaryLookupViz.tsx:7–16` distinguishes attention from hard lookup |
 | Batch Sampling / `BatchSamplingIcon` | `app/src/lessons/primitives/math/GradientBatchEstimatorViz.tsx:13–16,51–66`; full, single and mini-batch sample selection |
 
-No call sites changed. These gestures do not perform tokenization, return numerical embeddings, compute attention or alter batch selection. Apply UI-2/4, COLOR-2/5, A11Y-2/4 and MOTION-1/4/6/7 to any later integration. Preserve native labels and real state; prefer still solid/outline for compact controls. Dither is intended for larger labeled entry points.
+No call sites changed. These gestures do not perform tokenization, return numerical embeddings, compute attention or alter batch selection. Apply UI-2/4, COLOR-2/5, A11Y-2/4 and MOTION-1/4/6/7 to any later integration. Preserve native labels and real state; prefer still solid for compact controls. Dither is intended for larger labeled entry points.
 
 ## Platform / 08 — existing interface controls
 
@@ -121,7 +121,7 @@ No call sites changed. These gestures do not perform tokenization, return numeri
 
 Source inspected 2026-09-09 before selection. Every candidate maps to an existing functional control, not a lesson topic. The Bookmark affordance was excluded from this batch because its inspected button had no action handler.
 
-Apply UI-2/4, COLOR-2/5, A11Y-2/4 and MOTION-1/4/6/7. Retain native targets, accessible labels and state. SaveActionButton owns pending/success/error; this animation never certifies persistence. Use File Explorer for Show and preserve a truthful Hide treatment. Keep Expand's desktop eligibility and disabled explanation. Sign Out belongs only to the authenticated action; keep Sign in distinct. Prefer still solid/outline at compact, frequently used controls; full gestures suit larger infrequent entry points. No platform call sites changed in this library batch.
+Apply UI-2/4, COLOR-2/5, A11Y-2/4 and MOTION-1/4/6/7. Retain native targets, accessible labels and state. SaveActionButton owns pending/success/error; this animation never certifies persistence. Use File Explorer for Show and preserve a truthful Hide treatment. Keep Expand's desktop eligibility and disabled explanation. Sign Out belongs only to the authenticated action; keep Sign in distinct. Prefer still solid at compact, frequently used controls; full gestures suit larger infrequent entry points. No platform call sites changed in this library batch.
 
 ## Platform / 09 — navigation and workspace
 
@@ -134,7 +134,7 @@ Source inspected 2026-09-10 before selection. These are additions to the separat
 | Collapse Panel / `PanelLeftCloseIcon` | Hide file explorer | `app/src/routes/lab.$slug.tsx:1669–1678`; existing conditional PanelLeftClose |
 | Zoom Out / `ZoomOutIcon` | Reduce curriculum-map magnification | `app/src/routes/paths.universe.tsx:448`; `ca-map-zoom`, detail 0.86 |
 
-Collapse Panel complements the existing File Explorer opening gesture. History does not restore a Checkpoint; Back does not mutate routing; Zoom Out does not dispatch map events. Native controls retain those effects and their actual accessible labels/state. Apply UI-2/4, COLOR-2/5, A11Y-2/4 and MOTION-1/4/6/7. Use semantic currentColor, labeled targets and still compact solid/outline for frequently repeated actions. The detailed gestures are available at larger entry points. All four exports are introduced in 0.2.0.
+Collapse Panel complements the existing File Explorer opening gesture. History does not restore a Checkpoint; Back does not mutate routing; Zoom Out does not dispatch map events. Native controls retain those effects and their actual accessible labels/state. Apply UI-2/4, COLOR-2/5, A11Y-2/4 and MOTION-1/4/6/7. Use semantic currentColor, labeled targets and still compact solid for frequently repeated actions. The detailed gestures are available at larger entry points. All four exports are introduced in 0.2.0.
 
 ## Cognimated selection / 01
 
@@ -149,7 +149,7 @@ Source inspected 2026-09-18 in the adjacent `web-absorb` checkout. These four ex
 
 The corrective drawings keep text and scope geometry as actors. Simplify folds subordinate branches into one readable spine; Tighten compresses eight ordered word units and their whitespace between fixed bounds; Vivid grows one expressive ink accent from a focus word's baseline; Transform Scope expands a selection lens over retained page content until it reaches the page boundary, then returns. Existing Sparkles, Close, History, ArrowRight and Send remain unchanged.
 
-Keep the host's native labels, target sizes, selection ownership, disabled/loading state and `aria-pressed` behavior. The library does not apply rewrites, change scope, mutate article content or certify a successful result. Prefer still Solid/Outline at 16–24px; Dither is intended for larger references. Reduced motion keeps all command/scope silhouettes, and React/SVG share the same finite transform/opacity tracks. [Individual reviews and checks](motion-evidence/cognimated-selection-01/README.md).
+Keep the host's native labels, target sizes, selection ownership, disabled/loading state and `aria-pressed` behavior. The library does not apply rewrites, change scope, mutate article content or certify a successful result. Prefer still Solid at 16–24px; Dither is intended for larger references. Reduced motion keeps all command/scope silhouettes, and React/SVG share the same finite transform/opacity tracks. [Individual reviews and checks](motion-evidence/cognimated-selection-01/README.md).
 
 ## Cognimated reader / 01
 
@@ -164,7 +164,7 @@ Source inspected 2026-09-17 in the adjacent `web-absorb` checkout. These four ex
 
 Reading Focus advances a margin marker inside a soft-square reading timer, distinct from Learning Rhythm's weighted metronome and Gauge's calibrated needle. Start at Text places a caret beside a sentence and identifies its first word. Listen sends sound out of a rounded page, distinct from Volume's loudspeaker. Read Aloud centers microphone intake above a responding transcript; it never shares Listen's outward wave story. These bespoke drawings share only their contour/text/response stroke hierarchy (1.5/1.25/1 units), not another icon's artwork or performance.
 
-Keep native labels, pressed/disabled state, tap targets, and keyboard behavior. Still solid/outline is appropriate at 16–24px; dither is intended for 48px and above. The host remains authoritative for elapsed reading time, selected start, synthesized speech, microphone permission, STT availability and recognized reading progress. These finite gestures cannot certify a recognized word or grant progress; no success ticks or completed-state morphs appear. Reduced motion and `animate={false}` retain all identifying parts at rest. React finishes an initiated gesture after departure and ignores overlapping triggers. Standalone SVG exports carry identical tracks, but CSS hover playback ends on pointer departure; use a focusable parent `.di-trigger` for keyboard activation.
+Keep native labels, pressed/disabled state, tap targets, and keyboard behavior. Still solid is appropriate at 16–24px; dither is intended for 48px and above. The host remains authoritative for elapsed reading time, selected start, synthesized speech, microphone permission, STT availability and recognized reading progress. These finite gestures cannot certify a recognized word or grant progress; no success ticks or completed-state morphs appear. Reduced motion and `animate={false}` retain all identifying parts at rest. React finishes an initiated gesture after departure and ignores overlapping triggers. Standalone SVG exports carry identical tracks, but CSS hover playback ends on pointer departure; use a focusable parent `.di-trigger` for keyboard activation.
 
 Outline now opens a transparent core in the primary 1.5-unit contours, leaving 0.5-unit boundary rails; prose stays single-line at 0.9 and responses use 0.75. Solid and dither are unchanged. Raster tests distinguish all four at 16/24/48px, but human recognition and contrast at compact sizes remain unapproved; fine Outline detail needs user review before toolbar integration.
 
@@ -185,7 +185,7 @@ Drag Handle is a ribbed movable grip rather than menu dots. Skip Block retains b
 
 The **Cognimated reader controls** studio set opens for feedback. User screenshot corrections center the first two compositions, join the skip-arrow contour, mask overlapping Outline joints and lighten Solid strokes. All four have independent [review records and checks](motion-evidence/cognimated-reader-02/README.md); corrected visual acceptance is pending.
 
-Retain native labels, focus, disabled state, `aria-expanded`, target sizes and truthful host actions. The library does not implement dragging, block selection, rail state or audio/download success. Prefer still compact Solid/Outline for repeated actions; dither suits larger previews. Reduced motion retains all static meaning. React completes triggered playback after departure; standalone CSS hover cannot. Integration remains a separate task.
+Retain native labels, focus, disabled state, `aria-expanded`, target sizes and truthful host actions. The library does not implement dragging, block selection, rail state or audio/download success. Prefer still compact Solid for repeated actions; dither suits larger previews. Reduced motion retains all static meaning. React completes triggered playback after departure; standalone CSS hover cannot. Integration remains a separate task.
 
 ## Cognimated reader / 03
 
@@ -206,4 +206,18 @@ The requested one-word Listen/Read semantics do **not** match current behavior: 
 
 The speed range is hidden/disabled in Read-aloud mode (`reading-focus-timer.js:2101–2103`); its parent button also opens mode/options. Keep the actual parent label truthful. Reader Path is an option glyph, not the checked-state indicator: retain the native `role="switch"`, `aria-checked`, on/off labels and visible host state. The preview never removes article content or grants recognized reading progress.
 
-Keep disabled boundaries, focus, native targets and real seek state. Prefer still Solid/Outline for repeated 16–24px actions; Dither suits larger previews. Reduced motion preserves complete static meaning. The shared React engine completes a gesture and ignores overlapping triggers; CSS-only SVG hover ends on departure and uses a focusable `.di-trigger` parent for keyboard activation. [Reviews and verification](motion-evidence/cognimated-reader-03/README.md). User visual approval remains pending.
+Keep disabled boundaries, focus, native targets and real seek state. Prefer still Solid for repeated 16–24px actions; Dither suits larger previews. Reduced motion preserves complete static meaning. The shared React engine completes a gesture and ignores overlapping triggers; CSS-only SVG hover ends on departure and uses a focusable `.di-trigger` parent for keyboard activation. [Reviews and verification](motion-evidence/cognimated-reader-03/README.md). User visual approval remains pending.
+
+## Kit sets — dithered.dev, 2026-12-27
+
+Source inspected in this repository. The scene editor and the site drew these by hand or had no icon. No call sites changed.
+
+| Library export | Existing control | Source |
+| --- | --- | --- |
+| `ChartLineIcon`, `ChartDonutIcon`, `ChartScatterIcon`, `ChartRadarIcon` | Chart types on the Charts page | `demo/content/charts.ts` |
+| `UndoIcon`, `RedoIcon` | Undo and Redo in the scene editor | `demo/studio/Studio.tsx`, `studio-history` |
+| `ShuffleIcon` | Shuffle in the scene editor and on demos | `demo/studio/Studio.tsx`, `demo/ui.tsx` |
+| `CropIcon` | Format in the scene editor | `demo/studio/Studio.tsx`, `tool('format')` |
+| `PaletteIcon`, `PresetsIcon` | Palette and Presets in the scene editor | `demo/studio/Studio.tsx`, `demo/PaletteMenu.tsx` |
+| `ImageIcon` | Picture input on the Components page | `demo/pages/ComponentsPage.tsx` |
+| `FilterIcon` | Category filter over the icon gallery | `demo/CategoryFilter.tsx` |

@@ -23,6 +23,8 @@ These rules encode the accepted Bell, Heart, Download, and Layers studies. Apply
 | MOT-15 | Review meaning individually | Apply Interface Craft critique and storyboard to each icon. Record meaning, invariant, named parts, causal timing, and rendered evidence before calling that icon complete. |
 | MOT-16 | Make the climax legible | Give the strongest action a brief, localized response: tip rays after extension, an updraft behind a lift, a corner echo after reaching out, or a flare after release. Place it at the cause, let it peak just after the action, then decay independently. A technically smooth gesture with no perceptible payoff is unfinished. |
 
+One exception to a finite gesture: work that is still going on. Loading and Refresh repeat for as long as the host says they are active (`loops` on the study), and always finish the turn they are in.
+
 ## Per-icon process
 
 1. Write its verb, invariant, moving parts, and three stages in the catalog ledger.

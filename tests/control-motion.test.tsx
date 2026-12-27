@@ -8,7 +8,7 @@ import {pause,PAUSE_GEOMETRY,PAUSE_STOPS} from '../src/motions/pause';
 import {volume,VOLUME_GEOMETRY} from '../src/motions/volume';
 import {code,CODE_ART} from '../src/motions/code';
 
-test('play keeps its complete contour inside the icon even with outline stroke and forward stretch',()=>{
+test('play keeps its complete contour inside the icon even at full forward stretch',()=>{
  const track=play.tracks.find(t=>t.part==='triangle')!;
  const [ox,oy]=track.origin.split(' ').map(parseFloat);
  // Convex bounds include every path endpoint and Bezier control point.
@@ -17,7 +17,7 @@ test('play keeps its complete contour inside the icon even with outline stroke a
   assert.ok(m);const [tx,sx,sy]=m.slice(1).map(Number);
   for(const x of [6.25,21.55])for(const y of [3.05,20.95]){
    const px=ox+(x-ox)*sx+tx,py=oy+(y-oy)*sy;
-   assert.ok(px-.7>=0&&px+.7<=24&&py-.7>=0&&py+.7<=24,'contour plus outline remains in frame');
+   assert.ok(px-.7>=0&&px+.7<=24&&py-.7>=0&&py+.7<=24,'the contour remains in frame with room to spare');
   }
  }
 });
@@ -75,7 +75,7 @@ test('code delimiters stay mirrored through identical timing and easing, includi
   const x=(t:string)=>Number(t.match(/^translateX\(([-\d.]+)px\)$/)![1]);
   assert.ok(Math.abs(x(a.transform!)+x(b.transform!))<1e-9);
  });
- for(const texture of ['dither','solid','outline'] as const){
+ for(const texture of ['dither','solid'] as const){
   const svg=renderToStaticMarkup(<><DitherIcon name="code" texture={texture}/><DitherIcon name="code" texture={texture}/></>);
   const ids=[...svg.matchAll(/<clipPath id="([^"]+)"><path d="([^"]+)"/g)];
   assert.equal(ids.length,2);assert.notEqual(ids[0][1],ids[1][1]);

@@ -24,7 +24,6 @@ export const STEP_GEOMETRY={start:.2,end:.66,radius:1.3};
 export const stepPoint=(t:number)=>{const u=1-t;return [u*u*u*3+3*u*u*t*6+3*u*t*t*7.5+t*t*t*13.5,u*u*u*7+3*u*u*t*9+3*u*t*t*18+t*t*t*18];};
 export const stepTangent=(t:number)=>[3*(1-t)**2*3+6*(1-t)*t*1.5+3*t*t*6,3*(1-t)**2*2+6*(1-t)*t*9];
 export const STEP_ART={
- curve:'M3 7C6 9 7.5 18 13.5 18C17.5 18 19.5 12 21 7',
  band:'M3 6.35C6 8.35 7.5 17.35 13.5 17.35C17.5 17.35 19.5 11.35 21 6.35V7.65C19.5 12.65 17.5 18.65 13.5 18.65C7.5 18.65 6 9.65 3 7.65Z',
  axes:'M2.3 3.5v18h19.4',
 };

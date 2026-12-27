@@ -8,7 +8,7 @@ import {target} from '../src/motions/target';
 import {FLASK_ART} from '../src/motions/flask';
 
 test('platform icons expose named components in every material with static accessibility',()=>{
- for(const Icon of [PathIcon,FlaskIcon,TargetIcon,RetryIcon])for(const texture of ['dither','solid','outline'] as const){
+ for(const Icon of [PathIcon,FlaskIcon,TargetIcon,RetryIcon])for(const texture of ['dither','solid'] as const){
   const svg=renderToStaticMarkup(<Icon texture={texture} title="Explore" animate={false}/>);
   assert.match(svg,/role="img"/);assert.match(svg,/aria-label="Explore"/);
   assert.match(svg,/data-crafted="true"/);assert.match(svg,/data-animate="false"/);
@@ -42,7 +42,7 @@ test('target occlusion follows the full dart and the receiving ring waits for co
  for(const f of dart.frames){const m=f.transform!.match(/translate\(([-\d.]+)px,([-\d.]+)px\)/)!;assert.ok(Math.abs(Number(m[1])+Number(m[2]))<1e-9,'point stays on shaft axis');}
 });
 test('flask chamber, dart occlusion, and retry joint stay isolated between repeated instances',()=>{
- for(const Icon of [FlaskIcon,TargetIcon,RetryIcon])for(const texture of ['dither','solid','outline'] as const){
+ for(const Icon of [FlaskIcon,TargetIcon,RetryIcon])for(const texture of ['dither','solid'] as const){
   const svg=renderToStaticMarkup(<><Icon texture={texture}/><Icon texture={texture}/></>);
   const ids=[...svg.matchAll(/<(?:mask|clipPath) id="([^"]+)"/g)].map(m=>m[1]);
   assert.equal(new Set(ids).size,ids.length);

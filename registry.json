@@ -8,11 +8,113 @@
       "type": "registry:ui",
       "title": "Dither Icon",
       "description": "A client-safe adapter for the animated Dither Icons React library. Choose any valid icon name from icons.json and keep the host action and accessible label on the surrounding control.",
-      "dependencies": ["@unlocalhosted/dither-icons@^0.2.3"],
+      "dependencies": [
+        "@unlocalhosted/dither-icons@^0.3.0"
+      ],
       "files": [
         {
           "path": "registry/default/dither-icon.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dither-shader",
+      "type": "registry:ui",
+      "title": "Dither Shader",
+      "description": "The shared WebGL2 palette-dither pass. A source defines float tone(vec2 uv, float t); the pass maps the value onto a 2-8 colour palette and orders dots between neighbouring stops with the Dither Icons Bayer 8x8 matrix at a whole-pixel pitch. Pauses off-screen, holds a still frame when not animating, keeps data-dither-clear children clear, and falls back to a flat 2D field without WebGL2.",
+      "files": [
+        {
+          "path": "registry/default/dither-shader.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dither-palettes",
+      "type": "registry:lib",
+      "title": "Dither Palettes",
+      "description": "Curated five-stop palettes for Dither scenes and themes (Mission, Arcana, Midnight, Noir and more), ordered from deepest to brightest.",
+      "files": [
+        {
+          "path": "registry/default/dither-palettes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "dither-orb",
+      "type": "registry:ui",
+      "title": "Dither Orb",
+      "description": "A lit sphere in palette dither, declared as a scene: position, size, light direction and height, terminator softness, bounced rim and halo are parameters. Dragging moves the light; the still leaves open ground for a headline.",
+      "registryDependencies": [
+        "https://dithered.dev/r/dither-scene.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/dither-orb.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dither-scene",
+      "type": "registry:ui",
+      "title": "Dither Scene",
+      "description": "The scene model: a scene declares its parameters (ranges and points with defaults and groups), an iconic still, an optional loop length and a drag gesture. DitherScene renders any scene from values, so the Studio, gestures and props all write the same parameters.",
+      "registryDependencies": [
+        "https://dithered.dev/r/dither-shader.json",
+        "https://dithered.dev/r/dither-palettes.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/dither-scene.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dither-eclipse",
+      "type": "registry:ui",
+      "title": "Dither Eclipse",
+      "description": "A total solar eclipse in palette dither, declared as a scene: sun, moon size, pass length, phase, orbit tilt, glow and corona are all parameters. As a live wallpaper the moon passes in a seamless loop and reveals the corona at totality; dragging moves the moon along its orbit.",
+      "registryDependencies": [
+        "https://dithered.dev/r/dither-scene.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/dither-eclipse.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dither-moon-water",
+      "type": "registry:ui",
+      "title": "Dither Moon over Water",
+      "description": "A crescent over still water in palette dither, declared as a scene. As a live wallpaper, swell crests carry the reflection toward the viewer in a seamless loop; tapping the water sends a ripple that breaks the reflection.",
+      "registryDependencies": [
+        "https://dithered.dev/r/dither-scene.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/dither-moon-water.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "eclipse-window",
+      "type": "registry:block",
+      "title": "Eclipse Window",
+      "description": "A Mission-theme poster: a dithered total eclipse with a condensed title and contact times. A 4:5 still, or a live wallpaper with the live prop.",
+      "registryDependencies": [
+        "https://dithered.dev/r/dither-eclipse.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/eclipse-window.tsx",
+          "type": "registry:block"
         }
       ]
     }

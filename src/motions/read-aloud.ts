@@ -44,7 +44,7 @@ const T = READ_ALOUD_TIMING;
 const INPUT = {origin: '5px 6px', start: 'translateX(0px)', received: `translateX(${G.inputTravel}px)`, ink: .75};
 const DIAPHRAGM = {origin: `${G.micX}px ${G.diaphragmY}px`, rest: 'scaleX(1)', receive: `scaleX(${G.diaphragmPeak / G.diaphragmRest})`};
 const PHRASE = {start: 'scaleX(.12)', full: 'scaleX(1)', ink: .95};
-export const readAloud = motion(T.settle, 'The microphone receives speech; the transcript below responds word by word.', ['Receive', 'Relate', 'Retain'], [
+export const readAloud = motion(T.settle, 'The microphone captures speech as words light up underneath one at a time.', ['Receive', 'Relate', 'Retain'], [
   ...G.words.map((word, i) => actor(`aloud-phrase-${i}`, `${word.x}px ${G.responseY}px`, [
     light(T.rest, 0, PHRASE.start), light(i === 0 ? T.relax : T.first, 0, PHRASE.start),
     light(i === 0 ? T.first : T.second, PHRASE.ink, PHRASE.full), light(T.hold, PHRASE.ink, PHRASE.full), light(T.clear, 0, PHRASE.full), light(T.settle, 0, PHRASE.start),

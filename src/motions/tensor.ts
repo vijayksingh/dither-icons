@@ -44,7 +44,7 @@ const EDGE={origin:'7.8px 14.2px',ink:.92};
 const GAP={origin:'7.5px 19.7px',ink:.8};
 const EASE={gather:'cubic-bezier(.4,0,.65,1)',extract:'cubic-bezier(.2,.8,.3,1)',return:'cubic-bezier(.4,0,.25,1)'};
 const frames=[pose(TIMING.rest,TENSOR_SLICE.rest,EASE.gather),pose(TIMING.gather,TENSOR_SLICE.gather,EASE.extract),pose(TIMING.extract,TENSOR_SLICE.extract),pose(TIMING.hold,TENSOR_SLICE.extract,EASE.return),pose(TIMING.home,TENSOR_SLICE.rest),pose(TIMING.settle,TENSOR_SLICE.rest)];
-export const tensor=motion(TIMING.settle,'One slice. Its cell order stays intact.',['Select','Extract','Rejoin'],[
+export const tensor=motion(TIMING.settle,'A single slice pulls out cleanly while its cells keep their order.',['Select','Extract','Rejoin'],[
  actor('slice',TENSOR_SLICE.origin,frames),actor('slice-occlusion',TENSOR_SLICE.origin,frames),
  actor('slice-edge',EDGE.origin,[light(TIMING.rest,0,'scaleY(.35)'),light(TIMING.edgeStart,0,'scaleY(.35)'),light(TIMING.edgePeak,EDGE.ink,'scaleY(1)'),light(TIMING.lightOut,0,'scaleY(1)'),light(TIMING.settle,0,'scaleY(.35)')]),
  actor('slice-gap',GAP.origin,[light(TIMING.rest,0,'scale(.25)'),light(TIMING.extract,0,'scale(.25)'),light(TIMING.gapPeak,GAP.ink,'scale(1)'),light(TIMING.lightOut,0,'scale(1)'),light(TIMING.settle,0,'scale(.25)')]),

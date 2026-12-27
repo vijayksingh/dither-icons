@@ -1,6 +1,6 @@
 {
   "name": "@unlocalhosted/dither-icons",
-  "version": "0.2.6",
+  "version": "0.3.0",
   "description": "Original dithered, animated SVG icons for React",
   "type": "module",
   "license": "MIT",
@@ -27,8 +27,10 @@
     "typecheck": "tsc --noEmit",
     "verify:deployment": "node scripts/verify-deployment.mjs",
     "verify:consumer": "node scripts/verify-consumer.mjs",
+    "pretest": "npm run generate:social",
     "test": "tsx --test tests/*.test.tsx",
     "prepack": "npm run generate:docs && tsup src/index.tsx --format esm --dts --external react --clean",
+    "gaps": "tsx scripts/find-gaps.tsx",
     "generate:docs": "tsx scripts/generate-docs.tsx",
     "generate:social": "tsx scripts/generate-social.tsx",
     "generate:registry": "node scripts/build-registry.mjs"
@@ -45,6 +47,8 @@
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "@unlocalhosted/dither-charts": "file:public/unlocalhosted-dither-charts-0.1.0.tgz",
+    "mediabunny": "1.61.6",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "tsup": "^8.0.0",

@@ -50,4 +50,4 @@ const corner = ({key, x, y, dx, dy}: typeof TRANSFORM_SCOPE_CORNERS[number]) => 
     pose(T.settle, 'translate(0px,0px) scale(1)'),
   ]);
 };
-export const transformScope = motion(T.settle, 'The selected-passage lens corners travel to the page boundary and return.', ['Frame', 'Expand', 'Return'], TRANSFORM_SCOPE_CORNERS.map(corner));
+export const transformScope = motion(T.settle, 'The selection corners expand from the passage out to the full page and return.', ['Frame', 'Expand', 'Return'], TRANSFORM_SCOPE_CORNERS.map(corner));

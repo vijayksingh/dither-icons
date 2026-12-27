@@ -24,7 +24,6 @@ const TIMING={
 export const EXPAND_CORNERS=[{x:-1,y:-1,angle:0},{x:1,y:-1,angle:90},{x:1,y:1,angle:180},{x:-1,y:1,angle:270}] as const;
 export const EXPAND_ART={
  corner:'M9.3 5.3H6.4a1.1 1.1 0 0 0-1.1 1.1v2.9h1.4V6.7h2.6Z',
- cornerLine:'M9.3 6H6v3.3',
  echo:'M7.3 3.9H4.7a.8.8 0 0 0-.8.8v2.6',
  content:'M9.5 10.8h5M9.5 13.2h3.2',
 };

@@ -224,3 +224,26 @@ User review preferred a blink, a wider field of sparkles, and a stronger Moon pe
 | [Zoom Out](icon-reviews/zoom-out.md) | Reduce magnification and reveal surrounding context | Frame / Recede / Reveal | 1380ms |
 
 Chosen from real platform affordances, as recorded in [PLATFORM-ICONS.md](PLATFORM-ICONS.md#platform--09--navigation-and-workspace). The studio opens this set. Each has an individual Interface Craft critique, original semantic timeline and [native browser evidence](motion-evidence/platform-09/README.md). Earlier 69 performances remain unchanged. These four exports are included in 0.2.0 following the user's publication request.
+
+## Kit sets — charts, editing, colors and pictures
+
+Twelve icons chosen from controls on dithered.dev that had none: four chart types, four editing actions, and four for colors and pictures. They are the first drawn for the color material, and they work in all four.
+
+| Icon / individual review | Sequence | Duration |
+| --- | --- | --- |
+| [Line Chart](icon-reviews/chart-line.md) | Grip / Look back / Read | 1420ms |
+| [Donut Chart](icon-reviews/chart-donut.md) | Pick / Pull out / Measure | 1420ms |
+| [Scatter Chart](icon-reviews/chart-scatter.md) | Start / Fit / Compare | 1380ms |
+| [Radar Chart](icon-reviews/chart-radar.md) | Gather / Travel / Join | 1320ms |
+| [Undo](icon-reviews/undo.md) | Grip / Lift / Step back | 1300ms |
+| [Redo](icon-reviews/redo.md) | Clear / Lay down / Push on | 1140ms |
+| [Shuffle](icon-reviews/shuffle.md) | Lean / Cross / Trade | 1420ms |
+| [Crop](icon-reviews/crop.md) | Aim / Close in / Frame | 1380ms |
+| [Palette](icon-reviews/palette.md) | Fold / Fan / Settle | 1260ms |
+| [Image](icon-reviews/image.md) | Set / Rise / Shine | 1320ms |
+| [Filter](icon-reviews/filter.md) | Drop / Sort / Pass | 1300ms |
+| [Presets](icon-reviews/presets.md) | Press / Release / Hold | 1220ms |
+
+[Pictures](motion-evidence/kit-color/README.md). Forty more are kept as lists of parts in `src/drawn/`: [agent steps and tools](icon-reviews/agents.md), [model makers](icon-reviews/models.md) and [companies](icon-reviews/companies.md), with six [controls](icon-reviews/controls.md) added when the site’s own buttons moved to the kit. 36 more are for [working with an agent](icon-reviews/agent-tooling.md): approve, stop, diff, context, prompt, sandbox and the rest. Nine tools by name are on the companies page.
+
+A track may now drive several shapes: a raised part is a face, the steps of its wall and the gaps it cuts, all on one part name.

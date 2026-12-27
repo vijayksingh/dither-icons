@@ -1,3 +1,5 @@
+import {Under} from './color/Raised';
+import {Cut} from './MaterialShape';
 import {useId} from 'react';
 import type {Draw} from './ExtendedArtwork';
 import {BOOK_ART} from './motions/book';
@@ -5,15 +7,15 @@ import {MAIL_ART,MAIL_HINGE} from './motions/mail';
 import {MESSAGE_ART} from './motions/message';
 import {SEND_ART} from './motions/send';
 
-type Props={name:string;draw:Draw;texture:'dither'|'solid'|'outline'};
+type Props={name:string;draw:Draw};
 const line=(d:string,width=.55)=><path d={d} fill="none" stroke="currentColor" strokeWidth={width} strokeLinecap="round" strokeLinejoin="round"/>;
 const accent=(part:string,d:string,width=.55)=><g data-part={part} opacity="0">{line(d,width)}</g>;
-const cutout=(d:string,width:number)=><path d={d} fill="black" stroke="black" strokeWidth={width} strokeLinejoin="round"/>;
+const cutout=(d:string,width:number)=><Cut as="path" d={d} fill="black" stroke="black" strokeWidth={width} strokeLinejoin="round"/>;
 
 /** Surfaces and their occluders use the same tracks, including opacity.
  * Mail's two fixed half-planes establish which side of its hinge is in front.
  * No opacity toggle or z-order jump is needed when the flap crosses edge-on. */
-export function CorrespondenceArtwork({name,draw,texture}:Props){
+export function CorrespondenceArtwork({name,draw}:Props){
  const id=useId().replace(/:/g,'')+'-correspondence';
  if(name==='book')return <>
   <defs><mask id={`${id}-page`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
@@ -22,8 +24,7 @@ export function CorrespondenceArtwork({name,draw,texture}:Props){
   </mask></defs>
   <g mask={`url(#${id}-page)`}>
    <g data-part="left-bed"><g opacity=".72">{draw(BOOK_ART.left)}</g></g>
-   {draw(BOOK_ART.right+(texture!=='outline'?BOOK_ART.rightCuts:''))}
-   {texture==='outline'&&<g opacity=".5">{line(BOOK_ART.rightLines,.5)}</g>}
+   {draw(BOOK_ART.right+BOOK_ART.rightCuts)}
   </g>
   <g data-part="turning-page" opacity="0">
    {draw(BOOK_ART.right)}
@@ -57,13 +58,12 @@ export function CorrespondenceArtwork({name,draw,texture}:Props){
    <g mask={`url(#${id}-letter)`}><g mask={`url(#${id}-flap)`}><g opacity=".4">{draw(MAIL_ART.back)}</g></g></g>
    <g mask={`url(#${id}-letter-rear)`}><g data-part="flap"><g opacity=".72">{draw(MAIL_ART.flap)}</g></g></g>
    <g mask={`url(#${id}-flap)`}><g data-part="letter">
-    {draw(MAIL_ART.letter+(texture!=='outline'?MAIL_ART.cuts:''))}
-    {texture==='outline'&&<g opacity=".5">{line(MAIL_ART.lines,.5)}</g>}
+    {draw(MAIL_ART.letter+MAIL_ART.cuts)}
     {accent('letter-edge',MAIL_ART.edge,.5)}
    </g></g>
   </g>
-  {draw(MAIL_ART.pocket+(texture!=='outline'?MAIL_ART.seamCuts:''))}
-  {texture==='outline'&&<g opacity=".5">{line(MAIL_ART.seams,.5)}</g>}
+  <Under d="M3 7.6L11.05 13.65q.95.7 1.9 0L21 7.6" stroke={1.2} cap="butt" ink="tide" tone={.36}/>
+  {draw(MAIL_ART.pocket+MAIL_ART.seamCuts)}
   {accent('closure-light',MAIL_ART.closure,.55)}
   {accent('reveal-rays',MAIL_ART.rays,.6)}
  </>;
@@ -72,12 +72,10 @@ export function CorrespondenceArtwork({name,draw,texture}:Props){
    <circle cx={x} cy={MESSAGE_ART.dotY} r={MESSAGE_ART.radius} fill={ink}/>
   </g>);
   return <>
-   {texture!=='outline'?<>
     <defs><mask id={`${id}-dots`} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
      <rect width="24" height="24" fill="white"/>{dots('black')}
     </mask></defs>
     <g mask={`url(#${id}-dots)`}>{draw(MESSAGE_ART.bubble)}</g>
-   </>:<>{draw(MESSAGE_ART.bubble)}{dots('currentColor')}</>}
    {accent('reply-edge',MESSAGE_ART.edge,.55)}
    {accent('reply-echo',MESSAGE_ART.echo,.6)}
   </>;

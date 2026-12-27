@@ -32,7 +32,7 @@ const edgeFrames = (rest: string, seat: string) => [
   pose(T.rest, rest), pose(T.prepare, rest, ease.accelerate), pose(T.compress, seat, ease.settle),
   pose(T.hold, seat), pose(T.release, rest, ease.smooth), pose(T.settle, rest),
 ];
-export const tighten = motion(T.settle, 'Ordered word units compress into a shorter text block.', ['Compress', 'Seat', 'Release'], [
+export const tighten = motion(T.settle, 'The margins pull inward, packing the words into a tighter block.', ['Compress', 'Seat', 'Release'], [
   actor('tighten-bound-left', `${G.leftEdge}px 12px`, edgeFrames(EDGE.leftRest, EDGE.leftSeat)),
   actor('tighten-bound-right', `${G.rightEdge}px 12px`, edgeFrames(EDGE.rightRest, EDGE.rightSeat)),
   ...TIGHTEN_WORD_ORIGINS.map((origin, i) => actor(`tighten-word-${i}`, origin, [

@@ -1,6 +1,6 @@
 # Site copy
 
-Write for designers and developers choosing an icon or adding it to a project. The drawings demonstrate the style; the text explains what is available and how to use it.
+Write for designers and developers choosing an icon or a chart, or adding one to a project. The drawings demonstrate the style; the text explains what is available and how to use it.
 
 ## Voice
 
@@ -16,13 +16,20 @@ Write for designers and developers choosing an icon or adding it to a project. T
 
 | Term | Use |
 | --- | --- |
+| Dither Kit | The whole system at dithered.dev: icons, charts and scenes |
+| Dither Icons | The icon package, `@unlocalhosted/dither-icons` |
+| Dither Charts | The chart package, `@unlocalhosted/dither-charts` |
 | Icon | One drawing in the catalog |
-| Material | Dither, solid, or outline; the React prop remains `texture` |
+| Material | Color, soft, dither, or solid; the React prop remains `texture` |
 | Animation | The icon's complete playback sequence |
 | Frame | A paused position in an animation |
 | Motion studio | The page for comparing and inspecting animations |
+| Scene studio | The page for editing dithered scenes and copying their code |
+| Scene | One dithered artwork with editable parameters (Eclipse, Orb, Moon over water) |
+| Preset | Saved scene settings that open in the Scene studio |
 | View on npm | Opens the npm package listing |
 | Install package | Opens installation instructions |
+| Changelog | What changed in each version, at `/changelog`. Written in `demo/content/changelog.ts` |
 | Download React package | Downloads the versioned `.tgz` archive |
 | Download SVG | Downloads the selected icon with the current export settings |
 
@@ -30,7 +37,7 @@ Write for designers and developers choosing an icon or adding it to a project. T
 
 | Avoid | Use |
 | --- | --- |
-| A little grain. A lot of character. | Dithered icons. In motion. |
+| A little grain. A lot of character. | Animated dithered icons for React |
 | Small gestures. A little soul. | Compare animations |
 | Everything your agent needs. | Download the docs |
 | That page wandered off. | Page not found |

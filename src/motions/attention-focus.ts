@@ -33,7 +33,7 @@ export const attentionPoint=(key:number,t:number)=>{if(key===1)return [7.6+9*t,1
 const QUERY={origin:'4.8px 12px',rest:'scale(1)',gather:'scale(.78)',release:'scale(1.08)'};
 const TRACE={origin:'7.6px 12px',samples:36};
 const FRAME={origin:'18.4px 12px',closed:'scaleY(.8)',open:'scaleY(1)'};
-export const attentionFocus=motion(TIMING.settle,'Compare every key. Focus the relation.',['Query','Compare','Attend'],[
+export const attentionFocus=motion(TIMING.settle,'A single query scans across the keys, lighting up the strongest match.',['Query','Compare','Attend'],[
  actor('attention-pupil',QUERY.origin,[pose(TIMING.rest,QUERY.rest),pose(TIMING.gather,QUERY.gather),pose(TIMING.depart,QUERY.release),pose(TIMING.arrive,QUERY.rest),pose(TIMING.settle,QUERY.rest)]),
  ...ATTENTION_KEYS.flatMap((key,i)=>{
   const [x,y]=attentionPoint(i,1),end=`translate(${x-7.6}px,${y-12}px)`;

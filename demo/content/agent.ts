@@ -13,7 +13,7 @@ Start from this example and adapt its accessible label to the actual action:
 
 ${reactCode(name, size, texture, 'currentColor', true)}
 
-Verify keyboard interaction, disabled/loading states, contrast at the actual size, and reduced-motion stillness in the running application. Prefer solid or outline for compact 16–24px controls; dither is clearest at 48px and above.`;
+Verify keyboard interaction, disabled/loading states, contrast at the actual size, and reduced-motion stillness in the running application. At 16–24px use soft in color or solid in one ink; dither is clearest at 48px and above.`;
 }
 export const agentContract = `# Dither Icons — agent integration guide
 
@@ -25,17 +25,17 @@ Install @unlocalhosted/dither-icons from the npm registry. React 18+ is the only
 
 ## Selection
 
-Read icons.json. Each record has a stable name, component export, semantic label, category, keywords, description and motion metadata. Choose an icon from the actual interface action, not merely the page topic. Use solid or outline for compact 16–24px controls; use dither for expressive details at 48px and above. Check the reference texture sheet and contact sheet when comparing silhouettes.
+Read icons.json. Each record has a stable name, component export, semantic label, category, keywords, description and motion metadata. Choose an icon from the actual interface action, not merely the page topic. Use texture="color" for app icons, menus, empty states and other places that can carry several colors, from 24px. Use texture="soft" for the same places at 16–24px, such as rows, buttons and tool lists: it is a simpler drawing in the same palettes. Use solid for one-ink controls at 16–24px; use dither for one-ink details at 48px and above. Check the reference texture sheet and contact sheet when comparing silhouettes.
 
 ## Integration
 
-Use a named export when possible. Put the action on a native button or link, with di-trigger on the interactive parent. Icons inherit currentColor. Supply color through the host's semantic tokens and verify contrast. Icons without title are decorative and aria-hidden. Name an icon-only button with aria-label; for a standalone meaningful image use title on the SVG.
+Use a named export when possible. Put the action on a native button or link, with di-trigger on the interactive parent. In dither and solid, icons inherit currentColor. In color and soft, each icon brings its own palettes; palette changes the lead one, and appearance="light" or "dark" says which page it is on when the surrounding text color doesn't. Supply color through the host's semantic tokens and verify contrast. Icons without title are decorative and aria-hidden. Name an icon-only button with aria-label; for a standalone meaningful image use title on the SVG.
 
 Keep the real application's loading, disabled, success and error state. A gesture never proves a save, download, sign-out or test result. Use text and correct ARIA state for those outcomes.
 
 ## Motion
 
-Every icon has an individually authored one-shot gesture. Hover, keyboard focus and click/tap work on di-trigger controls. React playback completes after the pointer leaves and ignores retriggers while running. Reduced-motion changes, animate={false} and unmount cancel work. active plays on becoming true; reset it false before a later true. replayKey is an event-driven counter. progress is a normalized inspection frame; remove it to resume interaction. speed is a positive playback rate.
+Every icon has an individually authored one-shot gesture. In soft, one line draws itself again instead. Hover, keyboard focus and click/tap work on di-trigger controls. React playback completes after the pointer leaves and ignores retriggers while running. Reduced-motion changes, animate={false} and unmount cancel work. active plays on becoming true; reset it false before a later true. loading and refresh repeat while active is true and finish the turn they are in. replayKey is an event-driven counter. progress is a normalized inspection frame; remove it to resume interaction. speed is a positive playback rate.
 
 Do not animate the grain independently of its object. Do not loop, rotate or bounce the entire icon without a semantic reason. Do not alter accepted geometry or timelines merely to integrate a control.
 
