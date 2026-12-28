@@ -134,9 +134,9 @@ const PANE = roundRect(3.2, 3.6, 17.6, 15.6, 1.3), ENTRIES = [[18, T], [14.6, T]
 const CUT_OUT: readonly ('tint' | 'cut' | undefined)[] = ['tint', 'cut'], AS_IT_IS: typeof CUT_OUT = [undefined];
 const logs = drawing('Logs', 'Agents', 'Lines of a log, with an error among them.', ['console', 'output', 'errors', 'log file', 'debug', 'stdout', 'network requests'], [
   {d: roundRect(1.4, 1.8, 21.2, 19.2, 3), ink: M, tone: .5}, {d: PANE, ...dark, inlay: true},
-  ...[0, 1].flatMap(round => ENTRIES.flatMap(([to, ink], i): Shape[] => { const y = 5.4 + (i + round * ENTRIES.length) * PITCH, bad = ink === E, row = {part: 'logs-lines', clip: PANE, depth: 0, over: false} as const; return [
-    ...(bad ? [{...row, d: roundRect(3.2, y - 1.9, 17.6, 3.8, .2), ink: E, tone: .5}] : []),
-    ...(bad ? CUT_OUT : AS_IT_IS).flatMap((kind): Shape[] => { const drawnAs = kind ? {...row, over: undefined, [kind]: true} : row; return [{...drawnAs, d: disc(5.8, y, 1.15), ink: bad ? P : ink, tone: .84}, {...drawnAs, d: `M8.8 ${y}H${to}`, ...(bad ? {ink: P, tone: .97} : {ink: A, tone: .74}), stroke: 1.5}]; }),
+  ...[0, 1].flatMap(round => ENTRIES.flatMap(([to, ink], i): Shape[] => { const y = 5.4 + (i + round * ENTRIES.length) * PITCH, bad = ink === E, chip: Shape['ink'] = bad ? P : ink, row = {part: 'logs-lines', clip: PANE, depth: 0, over: false} as const, band: Shape = {...row, d: roundRect(3.2, y - 1.9, 17.6, 3.8, .2), ink: E, tone: .5}; return [
+    ...(bad ? [band] : []),
+    ...(bad ? CUT_OUT : AS_IT_IS).flatMap((kind): Shape[] => { const drawnAs = kind ? {...row, over: undefined, [kind]: true} : row; return [{...drawnAs, d: disc(5.8, y, 1.15), ink: chip, tone: .84}, {...drawnAs, d: `M8.8 ${y}H${to}`, ink: bad ? chip : A, tone: bad ? .97 : .74, stroke: 1.5}]; }),
   ]; })),
 ], 1300, 'The lines run past until an error stops them.', ['Run', 'Run', 'Stop'], [
   move(1300, 'logs-lines', 12, 11, [120, [0, .5], F], [430, [0, -9]], [760, [0, -16.7], S], [900, [0, -15.8]], [1020, [0, -16], STEP], [1021, [], STEP]),

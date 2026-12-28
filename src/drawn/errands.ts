@@ -99,7 +99,7 @@ const sendFile = drawing('Send File', 'Agents', 'An open hand with a page over i
 const cx = (column: number) => 3.6 + column * 3.36, cy = (row: number) => 3.9 + row * 3.56, W = 3.4, H = 3.6;
 const DONE = `M${cx(2)} ${cy(0)}H${cx(5)}V${cy(4)}H${cx(1)}V${cy(2)}H${cx(2)}Z`, HILLS = roundPolygon([[3, 20], [11.4, 9.8], [15, 14.2], [17, 12.2], [24, 20]], .8);
 const LOOSE = ([[0, 0, .26, T], [0, 1, .34, T], [0, 2, .42, T], [0, 3, .5, M], [1, 0, .5, T], [1, 1, .62, T]] as const).map(([x, y, size, ink]) => ({x: cx(x + .5), y: cy(y + .5), r: size * 1.6, ink, part: `generate-image-${x}-${y}`, from: 330 + x * 90 + y * 40}));
-const BACK = [2, 3].flatMap(x => [0, 1, 2, 3].map(y => ({x: cx(x), y: cy(y), ink: y > 1 ? M : T, part: `generate-image-${x}-${y}`, in: 90 + (3 - x) * 70 + (3 - y) * 22, out: 520 + (x - 2) * 210 + y * 50})));
+const BACK = [2, 3].flatMap(x => [0, 1, 2, 3].map(y => ({x: cx(x), y: cy(y), ink: (y > 1 ? M : T) as Shape['ink'], part: `generate-image-${x}-${y}`, in: 90 + (3 - x) * 70 + (3 - y) * 22, out: 520 + (x - 2) * 210 + y * 50})));
 const generateImage = drawing('Generate Image', 'Agents', 'A picture coming together out of dots.', ['image generation', 'create picture', 'diffusion', 'draw', 'render', 'art'], [
   {d: roundRect(1.4, 1.6, 21.2, 19.4, 3), ink: E}, {d: roundRect(3.2, 3.4, 17.6, 15.4, 1.4), ...dark, inlay: true},
   {d: DONE, ink: T, tone: .72, depth: 0, over: false, mono: .34}, {d: disc(17.2, 7.4, 2.3), ink: P, tone: .84, depth: 0}, {d: HILLS, ink: M, depth: 0, clip: DONE},
