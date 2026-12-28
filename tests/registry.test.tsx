@@ -12,7 +12,7 @@ test('shadcn registry declares a valid client adapter', () => {
   const item = source.items.find(entry => entry.name === 'dither-icon');
   assert.ok(item);
   assert.equal(item.type, 'registry:ui');
-  assert.deepEqual(item.dependencies, ['@unlocalhosted/dither-icons@^0.3.0']);
+  assert.deepEqual(item.dependencies, ['@unlocalhosted/dither-icons@^0.4.0']);
   assert.equal(item.files[0].path, 'registry/default/dither-icon.tsx');
   assert.match(read('registry/default/dither-icon.tsx'), /"use client"/);
 });

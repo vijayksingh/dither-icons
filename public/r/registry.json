@@ -9,7 +9,7 @@
       "title": "Dither Icon",
       "description": "A client-safe adapter for the animated Dither Icons React library. Choose any valid icon name from icons.json and keep the host action and accessible label on the surrounding control.",
       "dependencies": [
-        "@unlocalhosted/dither-icons@^0.3.0"
+        "@unlocalhosted/dither-icons@^0.4.0"
       ],
       "files": [
         {

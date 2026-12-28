@@ -62,4 +62,4 @@ Forecast, bar, stacked bar, line, scatter, ranked bar, donut, radar, gauge and c
 
 ### Installation status
 
-Version 0.3.1. Install with `npm install @unlocalhosted/dither-icons`.
+Version 0.4.0. Install with `npm install @unlocalhosted/dither-icons`.

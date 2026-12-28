@@ -19,6 +19,18 @@ export const changelogIntro = 'What changed in Dither Icons, Dither Charts and t
 
 export const releases: Release[] = [
   {
+    kit: 'Icons', version: '0.4.0', date: '2026-12-28',
+    summary: '20 new icons for the tool calls agents make, 318 in all.',
+    changes: [
+      'Icons for using a page or a computer, such as Click, Fill Form, Scroll, Preview and Logs.',
+      'Icons for getting and making things, such as Fetch Page, API Request, Generate Image and Translate.',
+      'Icons for working with other agents: Message Agent, Report Back and Parallel.',
+      'Each comes in color, soft, dither and solid, with its own motion. Icons you already use look the same.',
+    ],
+    site: ['The Agents section has two new groups: Browser and computer, and Getting and making things.'],
+    icons: ['click', 'fill-form', 'scroll', 'new-tab', 'resize-window', 'preview', 'computer-use', 'fetch-page', 'api-request', 'logs', 'list-files', 'find-tool', 'install', 'message-agent', 'report-back', 'parallel', 'send-file', 'generate-image', 'transcribe', 'translate'],
+  },
+  {
     kit: 'Icons', version: '0.3.1', date: '2026-12-28',
     summary: 'Docs for the charts on dithered.dev. The icons are the same as in 0.3.0.',
     changes: [],

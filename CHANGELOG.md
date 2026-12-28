@@ -2,6 +2,21 @@
 
 What changed in Dither Icons, Dither Charts and this site, newest first. The same list, with the new icons drawn, is at [dithered.dev/changelog](https://dithered.dev/changelog). It is written in `demo/content/changelog.ts`.
 
+## 0.4.0 (2026-12-28)
+
+20 new icons for the tool calls agents make, 318 in all.
+
+- Icons for using a page or a computer, such as Click, Fill Form, Scroll, Preview and Logs.
+- Icons for getting and making things, such as Fetch Page, API Request, Generate Image and Translate.
+- Icons for working with other agents: Message Agent, Report Back and Parallel.
+- Each comes in color, soft, dither and solid, with its own motion. Icons you already use look the same.
+
+### On dithered.dev
+
+- The Agents section has two new groups: Browser and computer, and Getting and making things.
+
+20 new icons: Click, Fill Form, Scroll, New Tab, Resize Window, Preview, Computer Use, Fetch Page, API Request, Logs, List Files, Find Tool, Install, Message Agent, Report Back, Parallel, Send File, Generate Image, Transcribe, Translate.
+
 ## 0.3.1 (2026-12-28)
 
 Docs for the charts on dithered.dev. The icons are the same as in 0.3.0.
