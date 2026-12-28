@@ -10,10 +10,12 @@ const marks: Record<string, string> = { Agents: 'agent', Models: 'claude', Compa
 /** The long sections, split by what someone is looking for. A short one is a single group and needs no names. */
 const split: Record<string, [title: string, icons: string][]> = {
   Agents: [
-    ['Work in progress', 'agent thinking waiting plan subagents hand-off schedule queue watch trace'],
+    ['Work in progress', 'agent thinking waiting plan subagents parallel hand-off message-agent report-back schedule queue watch trace'],
     ['Questions and approval', 'ask approve permission warning stop hook key thumbs-up thumbs-down'],
-    ['Files and code', 'read-file write-file edit-file find-in-files diff build branch merge ship receipt'],
-    ['Tools', 'tool connector skill slash-command browser web-search screenshot server database sandbox'],
+    ['Files and code', 'list-files read-file write-file edit-file find-in-files diff build branch merge ship receipt'],
+    ['Browser and computer', 'browser click fill-form scroll new-tab resize-window computer-use screenshot preview logs'],
+    ['Getting and making things', 'web-search fetch-page api-request database generate-image transcribe translate send-file'],
+    ['Tools', 'tool find-tool install connector skill slash-command server sandbox'],
     ['Prompt, context and cost', 'prompt attach microphone context compact memory cost eval dataset'],
   ],
   Companies: [

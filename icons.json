@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "package": "@unlocalhosted/dither-icons",
   "version": "0.3.1",
-  "count": 298,
+  "count": 318,
   "license": "MIT",
   "installation": {
     "publishedToNpm": true,
@@ -3370,6 +3370,511 @@
           "Move up",
           "Go in",
           "Join"
+        ]
+      }
+    },
+    {
+      "name": "click",
+      "component": "ClickIcon",
+      "label": "Click",
+      "category": "Agents",
+      "description": "A hand with one finger on a button.",
+      "keywords": [
+        "tap",
+        "press",
+        "button",
+        "select",
+        "browser action",
+        "pointer"
+      ],
+      "page": "/icons/click",
+      "motion": {
+        "caption": "The finger comes down on the button and lets it up again.",
+        "durationMs": 1120,
+        "stages": [
+          "Aim",
+          "Press",
+          "Let go"
+        ]
+      }
+    },
+    {
+      "name": "fill-form",
+      "component": "FillFormIcon",
+      "label": "Fill Form",
+      "category": "Agents",
+      "description": "A form with two fields and a ticked box.",
+      "keywords": [
+        "form",
+        "input",
+        "type",
+        "field",
+        "checkbox",
+        "enter text"
+      ],
+      "page": "/icons/fill-form",
+      "motion": {
+        "caption": "Both fields are filled in and the box is ticked.",
+        "durationMs": 1380,
+        "stages": [
+          "Type",
+          "Next field",
+          "Tick"
+        ]
+      }
+    },
+    {
+      "name": "scroll",
+      "component": "ScrollIcon",
+      "label": "Scroll",
+      "category": "Agents",
+      "description": "A window with a long page and a scroll bar.",
+      "keywords": [
+        "scroll down",
+        "page",
+        "move",
+        "scrollbar",
+        "read on",
+        "wheel"
+      ],
+      "page": "/icons/scroll",
+      "motion": {
+        "caption": "The bar goes down and the page goes up, one screen further.",
+        "durationMs": 1320,
+        "stages": [
+          "Down",
+          "Read",
+          "Back up"
+        ]
+      }
+    },
+    {
+      "name": "new-tab",
+      "component": "NewTabIcon",
+      "label": "New Tab",
+      "category": "Agents",
+      "description": "A window with a second tab that has a plus on it.",
+      "keywords": [
+        "open tab",
+        "browser tab",
+        "tabs",
+        "add",
+        "open page"
+      ],
+      "page": "/icons/new-tab",
+      "motion": {
+        "caption": "A second tab springs up beside the first and gets its plus.",
+        "durationMs": 1180,
+        "stages": [
+          "Make room",
+          "Spring up",
+          "Settle"
+        ]
+      }
+    },
+    {
+      "name": "resize-window",
+      "component": "ResizeWindowIcon",
+      "label": "Resize Window",
+      "category": "Agents",
+      "description": "A window with an arrow across its right edge.",
+      "keywords": [
+        "viewport",
+        "responsive",
+        "width",
+        "mobile size",
+        "breakpoint",
+        "stretch"
+      ],
+      "page": "/icons/resize-window",
+      "motion": {
+        "caption": "The edge is pushed in, the page stacks up, and the edge goes out again.",
+        "durationMs": 1260,
+        "stages": [
+          "Narrow",
+          "Stack",
+          "Wide"
+        ]
+      }
+    },
+    {
+      "name": "preview",
+      "component": "PreviewIcon",
+      "label": "Preview",
+      "category": "Agents",
+      "description": "A window with curtains drawn back from a page.",
+      "keywords": [
+        "live preview",
+        "dev server",
+        "render",
+        "show",
+        "look",
+        "demo",
+        "stage"
+      ],
+      "page": "/icons/preview",
+      "motion": {
+        "caption": "The curtains draw together, then open on the page.",
+        "durationMs": 1360,
+        "stages": [
+          "Draw together",
+          "Open",
+          "Show"
+        ]
+      }
+    },
+    {
+      "name": "computer-use",
+      "component": "ComputerUseIcon",
+      "label": "Computer Use",
+      "category": "Agents",
+      "description": "A monitor with a pointer holding a window.",
+      "keywords": [
+        "desktop",
+        "screen",
+        "monitor",
+        "control",
+        "mouse",
+        "drag",
+        "automation"
+      ],
+      "page": "/icons/computer-use",
+      "motion": {
+        "caption": "The pointer takes hold of a window and drags it across the screen.",
+        "durationMs": 1340,
+        "stages": [
+          "Take hold",
+          "Drag",
+          "Put back"
+        ]
+      }
+    },
+    {
+      "name": "fetch-page",
+      "component": "FetchPageIcon",
+      "label": "Fetch Page",
+      "category": "Agents",
+      "description": "A page with a down arrow, in front of a globe.",
+      "keywords": [
+        "web fetch",
+        "scrape",
+        "crawl",
+        "read url",
+        "get page",
+        "curl"
+      ],
+      "page": "/icons/fetch-page",
+      "motion": {
+        "caption": "The world turns and a page comes down out of it.",
+        "durationMs": 1340,
+        "stages": [
+          "Ask",
+          "Turn",
+          "Come down"
+        ]
+      }
+    },
+    {
+      "name": "api-request",
+      "component": "ApiRequestIcon",
+      "label": "API Request",
+      "category": "Agents",
+      "description": "Two arrows between braces, one going out and one coming back.",
+      "keywords": [
+        "http",
+        "fetch",
+        "endpoint",
+        "json",
+        "post",
+        "response",
+        "network"
+      ],
+      "page": "/icons/api-request",
+      "motion": {
+        "caption": "One arrow goes out, and the answer comes back.",
+        "durationMs": 1260,
+        "stages": [
+          "Send",
+          "Wait",
+          "Answer"
+        ]
+      }
+    },
+    {
+      "name": "logs",
+      "component": "LogsIcon",
+      "label": "Logs",
+      "category": "Agents",
+      "description": "Lines of a log, with an error among them.",
+      "keywords": [
+        "console",
+        "output",
+        "errors",
+        "log file",
+        "debug",
+        "stdout",
+        "network requests"
+      ],
+      "page": "/icons/logs",
+      "motion": {
+        "caption": "The lines run past until an error stops them.",
+        "durationMs": 1300,
+        "stages": [
+          "Run",
+          "Run",
+          "Stop"
+        ]
+      }
+    },
+    {
+      "name": "list-files",
+      "component": "ListFilesIcon",
+      "label": "List Files",
+      "category": "Agents",
+      "description": "A folder with two files branching off it.",
+      "keywords": [
+        "ls",
+        "glob",
+        "tree",
+        "directory",
+        "folder contents",
+        "files"
+      ],
+      "page": "/icons/list-files",
+      "motion": {
+        "caption": "The folder opens up and its files come out branch by branch.",
+        "durationMs": 1240,
+        "stages": [
+          "Open",
+          "Branch",
+          "List"
+        ]
+      }
+    },
+    {
+      "name": "find-tool",
+      "component": "FindToolIcon",
+      "label": "Find Tool",
+      "category": "Agents",
+      "description": "A lens over an open toolbox.",
+      "keywords": [
+        "tool search",
+        "toolbox",
+        "look up a tool",
+        "capabilities",
+        "discover",
+        "load tool"
+      ],
+      "page": "/icons/find-tool",
+      "motion": {
+        "caption": "The lens passes along the tools until one stands up.",
+        "durationMs": 1400,
+        "stages": [
+          "Look",
+          "Pass",
+          "Found"
+        ]
+      }
+    },
+    {
+      "name": "install",
+      "component": "InstallIcon",
+      "label": "Install",
+      "category": "Agents",
+      "description": "A puzzle with its last piece about to go in.",
+      "keywords": [
+        "plugin",
+        "extension",
+        "add-on",
+        "puzzle",
+        "dependency",
+        "npm install",
+        "package"
+      ],
+      "page": "/icons/install",
+      "motion": {
+        "caption": "The piece lines up, clicks into its gap and comes up again.",
+        "durationMs": 1240,
+        "stages": [
+          "Line up",
+          "Click in",
+          "Lift out"
+        ]
+      }
+    },
+    {
+      "name": "message-agent",
+      "component": "MessageAgentIcon",
+      "label": "Message Agent",
+      "category": "Agents",
+      "description": "A small robot with a speech bubble over it.",
+      "keywords": [
+        "send message",
+        "tell",
+        "talk",
+        "subagent",
+        "chat",
+        "coordinate"
+      ],
+      "page": "/icons/message-agent",
+      "motion": {
+        "caption": "A message lands and the robot looks up at it.",
+        "durationMs": 1300,
+        "stages": [
+          "Land",
+          "Look up",
+          "Read"
+        ]
+      }
+    },
+    {
+      "name": "report-back",
+      "component": "ReportBackIcon",
+      "label": "Report Back",
+      "category": "Agents",
+      "description": "A small robot holding up a sheet with a check on it.",
+      "keywords": [
+        "return",
+        "result",
+        "finished",
+        "hand back",
+        "subagent done",
+        "deliver"
+      ],
+      "page": "/icons/report-back",
+      "motion": {
+        "caption": "The robot ducks, lifts its sheet and the check goes on.",
+        "durationMs": 1260,
+        "stages": [
+          "Duck",
+          "Lift",
+          "Check"
+        ]
+      }
+    },
+    {
+      "name": "parallel",
+      "component": "ParallelIcon",
+      "label": "Parallel",
+      "category": "Agents",
+      "description": "Three arrows of one length, side by side from one line.",
+      "keywords": [
+        "at the same time",
+        "concurrent",
+        "batch",
+        "fan out",
+        "multiple tools",
+        "together"
+      ],
+      "page": "/icons/parallel",
+      "motion": {
+        "caption": "Three set off at the same moment and get equally far.",
+        "durationMs": 1120,
+        "stages": [
+          "Ready",
+          "Go",
+          "Arrive"
+        ]
+      }
+    },
+    {
+      "name": "send-file",
+      "component": "SendFileIcon",
+      "label": "Send File",
+      "category": "Agents",
+      "description": "An open hand with a page over it.",
+      "keywords": [
+        "deliver",
+        "share file",
+        "give",
+        "here you go",
+        "output",
+        "artifact",
+        "attachment"
+      ],
+      "page": "/icons/send-file",
+      "motion": {
+        "caption": "The hand dips, lifts the page and holds it out.",
+        "durationMs": 1240,
+        "stages": [
+          "Dip",
+          "Lift",
+          "Hold out"
+        ]
+      }
+    },
+    {
+      "name": "generate-image",
+      "component": "GenerateImageIcon",
+      "label": "Generate Image",
+      "category": "Agents",
+      "description": "A picture coming together out of dots.",
+      "keywords": [
+        "image generation",
+        "create picture",
+        "diffusion",
+        "draw",
+        "render",
+        "art"
+      ],
+      "page": "/icons/generate-image",
+      "motion": {
+        "caption": "The picture loosens into dots and comes together again.",
+        "durationMs": 1360,
+        "stages": [
+          "Loosen",
+          "Come together",
+          "Finish"
+        ]
+      }
+    },
+    {
+      "name": "transcribe",
+      "component": "TranscribeIcon",
+      "label": "Transcribe",
+      "category": "Agents",
+      "description": "Sound bars over a page of words.",
+      "keywords": [
+        "speech to text",
+        "audio",
+        "captions",
+        "subtitles",
+        "voice",
+        "dictation"
+      ],
+      "page": "/icons/transcribe",
+      "motion": {
+        "caption": "Each sound jumps and leaves a word on the page.",
+        "durationMs": 1360,
+        "stages": [
+          "Hush",
+          "Speak",
+          "Write"
+        ]
+      }
+    },
+    {
+      "name": "translate",
+      "component": "TranslateIcon",
+      "label": "Translate",
+      "category": "Agents",
+      "description": "A card with a Latin letter and a card with a Chinese one.",
+      "keywords": [
+        "language",
+        "translation",
+        "localize",
+        "i18n",
+        "convert",
+        "foreign"
+      ],
+      "page": "/icons/translate",
+      "motion": {
+        "caption": "One card turns over, and the other answers.",
+        "durationMs": 1220,
+        "stages": [
+          "Turn",
+          "Pass on",
+          "Answer"
         ]
       }
     },

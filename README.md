@@ -2,7 +2,7 @@
 
 **Dithered, animated SVG icons for React.**
 
-298 original icons in color, soft, dither, and solid. Each has its own animation: a bell swings, a download arrow lands, a lock resists a shake. Use the React components or export individual SVGs. This repository is also the source of [dithered.dev](https://dithered.dev), which shows the icons, [Dither Charts](https://github.com/vijayksingh/dither-charts) and an editor for dithered scenes.
+318 original icons in color, soft, dither, and solid. Each has its own animation: a bell swings, a download arrow lands, a lock resists a shake. Use the React components or export individual SVGs. This repository is also the source of [dithered.dev](https://dithered.dev), which shows the icons, [Dither Charts](https://github.com/vijayksingh/dither-charts) and an editor for dithered scenes.
 
 [Get started](#get-started) · [Documentation](public/docs/introduction.md) · [For AI agents](AI.md) · [Changelog](https://dithered.dev/changelog) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
 
@@ -19,9 +19,9 @@
 - **Context for your agent.** An exact export manifest, integration guide and labeled visual references ship alongside the code.
 
 <details>
-<summary>See all 298 icons</summary>
+<summary>See all 318 icons</summary>
 
-![All 298 Dither Icons, labeled with their React component exports.](public/reference/icons.svg)
+![All 318 Dither Icons, labeled with their React component exports.](public/reference/icons.svg)
 
 Browse the [machine-readable collection](icons.json) or the [individual motion catalog](docs/MOTION-CATALOG.md).
 

@@ -1,6 +1,6 @@
 # Dither Kit
 
-> Dither Kit is a system of 298 animated icons, 13 charts and 3 scenes. Use one part by itself, or put them on a page together.
+> Dither Kit is a system of 318 animated icons, 13 charts and 3 scenes. Use one part by itself, or put them on a page together.
 
 ## Dither Charts
 
@@ -36,7 +36,7 @@ Forecast, bar, stacked bar, line, scatter, ranked bar, donut, radar, gauge and c
 
 ## Dither Icons
 
-298 original SVG icons with fine ordered dither and individually authored semantic motion. React 18+, MIT.
+318 original SVG icons with fine ordered dither and individually authored semantic motion. React 18+, MIT.
 
 ### Start here
 

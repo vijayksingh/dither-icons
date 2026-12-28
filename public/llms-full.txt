@@ -38,7 +38,7 @@ Install an icon, choose a material, and configure playback.
 
 > These pages are about the icons. For charts, start at [Using Dither Charts](/docs/charts).
 
-Dither Icons includes 298 original SVG icons with individual animations. Each comes in color, soft, dither, and solid. The dither texture sits inside the vector shape and moves with it. Soft is a simpler drawing for small sizes, in light lines over a pale tint.
+Dither Icons includes 318 original SVG icons with individual animations. Each comes in color, soft, dither, and solid. The dither texture sits inside the vector shape and moves with it. Soft is a simpler drawing for small sizes, in light lines over a pale tint.
 
 ![The same Download icon in color, soft, dither and solid.](/reference/textures.svg)
 
@@ -498,6 +498,26 @@ CSS hover animation ends when hover ends. A standalone SVG does not expose React
 | key | KeyIcon | The key swings on its ring and the letters on its tag stay hidden. |
 | hook | HookIcon | A parcel comes past, the hook catches it and they swing together. |
 | queue | QueueIcon | The first parcel goes in, the others move up and another joins the end. |
+| click | ClickIcon | The finger comes down on the button and lets it up again. |
+| fill-form | FillFormIcon | Both fields are filled in and the box is ticked. |
+| scroll | ScrollIcon | The bar goes down and the page goes up, one screen further. |
+| new-tab | NewTabIcon | A second tab springs up beside the first and gets its plus. |
+| resize-window | ResizeWindowIcon | The edge is pushed in, the page stacks up, and the edge goes out again. |
+| preview | PreviewIcon | The curtains draw together, then open on the page. |
+| computer-use | ComputerUseIcon | The pointer takes hold of a window and drags it across the screen. |
+| fetch-page | FetchPageIcon | The world turns and a page comes down out of it. |
+| api-request | ApiRequestIcon | One arrow goes out, and the answer comes back. |
+| logs | LogsIcon | The lines run past until an error stops them. |
+| list-files | ListFilesIcon | The folder opens up and its files come out branch by branch. |
+| find-tool | FindToolIcon | The lens passes along the tools until one stands up. |
+| install | InstallIcon | The piece lines up, clicks into its gap and comes up again. |
+| message-agent | MessageAgentIcon | A message lands and the robot looks up at it. |
+| report-back | ReportBackIcon | The robot ducks, lifts its sheet and the check goes on. |
+| parallel | ParallelIcon | Three set off at the same moment and get equally far. |
+| send-file | SendFileIcon | The hand dips, lifts the page and holds it out. |
+| generate-image | GenerateImageIcon | The picture loosens into dots and comes together again. |
+| transcribe | TranscribeIcon | Each sound jumps and leaves a word on the page. |
+| translate | TranslateIcon | One card turns over, and the other answers. |
 | claude | ClaudeIcon | Each ray reaches out in turn, once round the burst. |
 | claude-code | ClaudeCodeIcon | The critter crouches, hops and blinks. |
 | openai | OpenaiIcon | The straps pull tight, one pair after another, and let go. |
@@ -652,4 +672,4 @@ CSS hover animation ends when hover ends. A standalone SVG does not expose React
 
 ![Three materials](/reference/textures.svg)
 
-![All 298 labeled icons](/reference/icons.svg)
+![All 318 labeled icons](/reference/icons.svg)
