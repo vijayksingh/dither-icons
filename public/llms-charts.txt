@@ -1,0 +1,1991 @@
+# Dither Charts 0.1.0
+
+> Forecast, bar, stacked bar, line, scatter, ranked bar, donut, radar, gauge and calendar charts as React components, with charts for comparing models. Each one comes in dither, pixel, gooey and solid.
+
+Every page of the chart docs. Install with `npm install @unlocalhosted/dither-charts`. Use the props and exports named here; do not invent others.
+
+# Using Dither Charts
+
+Install the package, draw your first chart, and choose the right one for your question.
+
+## Install
+
+```sh
+npm install @unlocalhosted/dither-charts
+```
+
+It needs React 18 or later and nothing else. TypeScript types are included.
+
+## Draw a chart
+
+Import the stylesheet once in your app. Then give a chart your rows, the key that names each one (`x`) and the key that holds its value (`y`).
+
+```tsx
+import { BarChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
+
+export default function CupsSold() {
+  return <BarChart data={week} x="day" y="cups" unit="cups" title="Cups sold" />;
+}
+
+const week = [
+  { day: 'Mon', cups: 64 },
+  { day: 'Tue', cups: 71 },
+  { day: 'Wed', cups: 58 },
+  { day: 'Thu', cups: 83 },
+  { day: 'Fri', cups: 96 },
+  { day: 'Sat', cups: 118 },
+  { day: 'Sun', cups: 89 },
+];
+```
+
+Move the pointer over the bars, or press Tab and use the arrow keys, to read a value. Click a bar or press Enter to select it. The chart takes the width of whatever it is in.
+
+## Choose a chart
+
+Start from the question the chart has to answer.
+
+| You want to see | Use |
+| --- | --- |
+| How separate amounts compare | [Bar](/docs/charts/bar) |
+| How one number changed over time | [Line](/docs/charts/line) |
+| How several numbers changed over time | [Several lines](/docs/charts/several-lines) |
+| Who is first, second and last | [Ranked bars](/docs/charts/ranked) |
+| What each total is made of | [Stacked bars](/docs/charts/stacked) |
+| What one total is made of | [Donut](/docs/charts/donut) |
+| Whether two numbers go together | [Scatter](/docs/charts/scatter) |
+| Which options are best on both price and quality | [Scatter, with a frontier](/docs/charts/scatter#frontier) |
+| The profile of one thing | [Radar](/docs/charts/radar) |
+| How close a number is to a goal | [Gauge](/docs/charts/gauge) |
+| What happened on each day | [Calendar](/docs/charts/calendar) |
+| Whether two scores really differ | [Intervals](/docs/charts/intervals) |
+| Several things on several measures | [Matrix](/docs/charts/matrix) |
+| Where a number is heading | [Forecast](/docs/charts/forecast) |
+
+## Next.js and server rendering
+
+The charts use hooks and browser events. In Next.js, use them in a file that starts with `'use client'`.
+
+```tsx
+'use client';
+
+import { BarChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
+```
+
+A server can’t see the page, so it draws a chart at a standard width, about 500 to 600 pixels, and in the colors for a dark page. It leaves out the dust of a forecast and the picture of the `window` look, which are drawn in the browser. The chart corrects both once it runs in the browser. If your page is always light or always dark, set `appearance="light"` or `appearance="dark"` and the colors are right from the start.
+
+## Where to go next
+
+- [Data and values](/docs/charts/data): keys, missing values, units and dates.
+- [Looks and materials](/docs/charts/looks): the ways a chart can draw a value.
+- [Color and CSS](/docs/charts/color): palettes, your own colors and dark mode.
+- [The gallery](/charts): every chart on one page, with controls to try them.
+
+# Data and values
+
+Rows and keys, missing values, units and formats, dates, and what to show before the data arrives.
+
+## Rows and keys
+
+`data` is a list of rows, one for each bar, point or day. `x` and `y` say which key to read. Either can be a function, for a value that has to be worked out. Where `y` is a list, it takes keys only.
+
+```tsx
+<BarChart
+  data={files}
+  x="name"
+  y={(file) => file.bytes / 1e9}
+  unit="GB"
+  title="Disk use"
+/>
+```
+
+TypeScript checks the keys: `y` only accepts one that holds numbers. Some charts read more than one value from a row:
+
+| Chart | Keys |
+| --- | --- |
+| Stacked bars, several lines, matrix | `y` is a list of keys, and `names` says what to call each one |
+| Scatter | `x` and `y` are both numbers, and `name` names the point |
+| Radar | `against` is an optional second value for each row |
+| Intervals | `low` and `high` are the ends of the range |
+| Gauge | No rows. It takes one `value` |
+
+## Names have to be unique
+
+A chart remembers a row by its name, which is the `x` value (`name` in a scatter chart). That is how a selection stays on the right bar when the data changes, and how ranked rows find their new places. Two rows with the same name can’t be told apart.
+
+When names are too long for the axis, keep them and pass a shorter label with `tickLabel`. It works on bar, line, stacked and several-lines charts, and a screen reader still reads the full name.
+
+```tsx
+<LineChart
+  data={days}
+  x="date"
+  y="cups"
+  tickLabel={(day) => day.date.slice(-2)}
+  title="Cups sold"
+/>
+```
+
+## Missing values
+
+`null`, `undefined` and `NaN` mean that there is no value. A chart doesn’t draw one as 0, except the forecast.
+
+| Chart | What a missing value looks like |
+| --- | --- |
+| Bar, stacked bars | Nothing is drawn in that place |
+| Line, several lines | A gap in the line |
+| Ranked bars | The row goes last, without a bar |
+| Donut | No segment. The list shows a dash |
+| Scatter, intervals | The point or the row is left out |
+| Radar | The shape goes to the center on that spoke, without a marker |
+| Calendar | An empty tile |
+| Matrix | A dashed line |
+| Gauge | The words in `empty` |
+| Forecast | Not allowed. TypeScript refuses it, and in plain JavaScript a `null` is drawn as 0 |
+
+## Units and formats
+
+`unit` is the word for what you are counting, such as “cups”. It goes in the total, in the notes and in what a screen reader hears. `format` writes the number itself, in every place it appears.
+
+```tsx
+<BarChart
+  data={week}
+  x="day"
+  y="spent"
+  format={(value) => `£${value.toFixed(2)}`}
+  title="Milk bill"
+/>
+```
+
+Without `format`, the axis and the labels are written for the `locale`, with two decimals at most. The default is `en-GB`, on the server and in the browser, so both write the same thing. Dates follow it too. The large number in the header is different. It rolls digit by digit, so it has no thousands separator and always a decimal point: 1299, where the axis says 1,299. With `format` it is written your way and doesn’t roll. A scatter chart has `xUnit` and `xFormat` for its horizontal axis. Stacked bars that show shares write those as percentages, whatever `format` says.
+
+> The axis uses `format` as well, so keep what it returns short.
+
+## Where an axis starts and ends
+
+Bar, line, several-lines, ranked, stacked, radar and forecast charts start at 0 and end on a round number above the largest value. They have no room below 0. A negative bar isn’t drawn, a negative point is drawn at 0, and a negative part of a stack counts as 0.
+
+`max` means “go at least this high”: use it to give two charts the same scale, or to make room for a [goal](/docs/charts/layout#goal). Larger values still fit. Scatter and forecast charts have no `max`. In a gauge, a calendar and a matrix, `max` is the top of the scale, and a larger value is drawn as full.
+
+Scatter charts and intervals start where the data does, so they can show negative values.
+
+## Days
+
+Calendar and forecast charts take a `Date`, a timestamp or a string. A string written exactly as `2026-12-28` means that day wherever the visitor is. One with a time in it is a moment, and west of its time zone that can be the day before. List the days oldest first.
+
+## Loading and empty
+
+`loading` shows a placeholder as tall as the drawing will be, so the page doesn’t jump. Charts that grow with their rows can’t know that height yet, so give those a `min-height` in CSS. `empty` is what to say when there is nothing to draw. Without it the chart says “No data”.
+
+```tsx
+import { BarChart } from '@unlocalhosted/dither-charts';
+
+export default function BeforeTheData() {
+  return (
+    <>
+      <BarChart data={nothing} x="day" y="cups" title="Today" height={90} loading />
+      <BarChart
+        data={nothing}
+        x="day"
+        y="cups"
+        title="Tomorrow"
+        height={90}
+        empty="The first sale will show here."
+      />
+    </>
+  );
+}
+
+const nothing: { day: string; cups: number | null }[] = [];
+```
+
+# Titles and layout
+
+The words around a chart, its size, a line at a goal, and how to put the parts in your own order.
+
+## Title, caption and number
+
+With no children, a chart is laid out as a header, the drawing and, when it needs one, a note. `title` and `caption` fill the left of the header. The large number on the right shows the value being read, or the one that is selected. When there is neither, it shows a summary:
+
+| Chart | The number at rest |
+| --- | --- |
+| Bar, line, ranked, donut, calendar | The total |
+| Stacked | The total, or the total of the series moved to the axis |
+| Several lines | The last value of the line that ends highest |
+| Scatter | How many points there are, or how many are on the frontier |
+| Radar | The average |
+| Gauge | The value |
+| Intervals | The score in the first row |
+| Matrix | How many columns the leading row is best in, or how many tries passed. Once ranked, the top row’s value in that column |
+| Forecast | The value on the day it forecasts from |
+
+## Your own layout
+
+Children replace the layout. Use the parts you want, in the order you want, with your own elements between them. Here the total is left out, because adding up waiting times means nothing.
+
+```tsx
+import { ChartNote, ChartPlot, ChartTitle, LineChart } from '@unlocalhosted/dither-charts';
+
+export default function Waiting() {
+  return (
+    <LineChart data={hours} x="hour" y="wait" unit="minutes" height={160}>
+      <ChartTitle asChild>
+        <h3>The queue is longest at 9:00</h3>
+      </ChartTitle>
+      <ChartPlot />
+      <ChartNote>Average minutes from door to order, last week.</ChartNote>
+    </LineChart>
+  );
+}
+
+const hours = [
+  { hour: '8:00', wait: 5.5 },
+  { hour: '9:00', wait: 7.2 },
+  { hour: '10:00', wait: 4.1 },
+  { hour: '11:00', wait: 3.6 },
+  { hour: '12:00', wait: 6.8 },
+  { hour: '13:00', wait: 6.1 },
+  { hour: '14:00', wait: 2.9 },
+];
+```
+
+| Part | What it is |
+| --- | --- |
+| `ChartHeader` | The title, caption and number in a row. Its children replace all three |
+| `ChartTitle` | The heading, an `<h2>`. With `asChild` it uses your element instead |
+| `ChartCaption` | The line under the title |
+| `ChartValue` | The large number and its label |
+| `ChartPlot` | The drawing. `grid={false}` hides the lines and `axes={false}` the labels |
+| `ChartReference` | A dashed line at a value. It goes inside `ChartPlot` |
+| `ChartNote` | What the drawing needs explained, such as “1 block = 5 cups”. Its children replace that text |
+
+Some charts have nothing for a part to change. `grid={false}` does nothing in a donut, calendar, gauge or matrix, and a matrix doesn’t draw the children of `ChartPlot`.
+
+> If you leave out both `title` and `ChartTitle`, give the chart an `aria-label`. Otherwise it has no name for a screen reader. A `caption` without a `title` leaves an empty heading above it, so set both.
+
+## Add a line at a goal
+
+Put a `ChartReference` inside `ChartPlot`. It works in every chart with a value axis: bar, line, several lines, ranked, stacked, scatter, intervals and forecast.
+
+```tsx
+import { BarChart, ChartHeader, ChartPlot, ChartReference } from '@unlocalhosted/dither-charts';
+
+export default function MilkBill() {
+  return (
+    <BarChart
+      data={week}
+      x="day"
+      y="spent"
+      format={(value) => `£${value}`}
+      title="Milk and pastries"
+      max={80}
+      palette="ember"
+    >
+      <ChartHeader />
+      <ChartPlot>
+        <ChartReference value={70}>Daily budget</ChartReference>
+      </ChartPlot>
+    </BarChart>
+  );
+}
+
+const week = [
+  { day: 'Mon', spent: 42 },
+  { day: 'Tue', spent: 38.5 },
+  { day: 'Wed', spent: 61 },
+  { day: 'Thu', spent: 47.25 },
+  { day: 'Fri', spent: 55 },
+];
+```
+
+The line is left out when its value is off the scale. Raise `max` to make room for it. Scatter and forecast charts have no `max`, so there it only shows within the range of the data. In a scatter chart the line is a value of `y`. In a stacked chart that shows shares, it is a percentage.
+
+## Width and height
+
+A chart fills the width it is given and redraws when that changes. `height` sets the height of the drawing in pixels, without the header:
+
+| Chart | Height |
+| --- | --- |
+| Bar, line, stacked | 200 unless you set `height` |
+| Several lines | 220 unless you set `height` |
+| Scatter | 240 unless you set `height` |
+| Forecast | 280 unless you set `height` |
+| Ranked, intervals, matrix | Grows with the number of rows |
+| Donut, radar, gauge, calendar | Fixed by the drawing |
+
+Ranked, donut, radar, gauge and interval charts stop growing at 560 pixels wide. When there are more bars or days than fit, the drawing scrolls sideways. A bar never gets less than 12 pixels of room, or 14 in a stacked chart. A week in a calendar takes 32.
+
+## The element around it
+
+A chart is a `<figure>`. It takes every prop a figure does, such as `className`, `style` and `id`, and its `ref` is the figure. Each part does the same for its own element.
+
+# Looks and materials
+
+Dither, pixel, gooey or solid, and the different ways each chart can draw a value.
+
+## Materials
+
+A material is what a chart is made of. Dither is the default. The other three are named exports, so your app only loads the ones you import. Here are all four in the `shaded` look, where they differ most.
+
+```tsx
+import {
+  BarChart,
+  ditherBars,
+  gooeyBars,
+  pixelBars,
+  solidBars,
+} from '@unlocalhosted/dither-charts';
+
+export default function FourMaterials() {
+  return (
+    <div className="two-columns">
+      {[ditherBars, pixelBars, gooeyBars, solidBars].map((material) => (
+        <BarChart
+          key={material.name}
+          data={week}
+          x="day"
+          y="cups"
+          title={material.name}
+          height={110}
+          variant="shaded"
+          material={material}
+        />
+      ))}
+    </div>
+  );
+}
+
+const week = [
+  { day: 'Mon', cups: 64 },
+  { day: 'Tue', cups: 71 },
+  { day: 'Wed', cups: 58 },
+  { day: 'Thu', cups: 83 },
+  { day: 'Fri', cups: 96 },
+];
+```
+
+| Material | What it looks like |
+| --- | --- |
+| Dither | Fine printed dots |
+| Pixel | Hard edges, in squares four pixels wide |
+| Gooey | A liquid. Dots that are close melt together |
+| Solid | Flat color, without dots |
+
+In some looks two materials are drawn alike. On bar, line, ranked and forecast charts, `halftone` is the same in solid as in dither, and `counted` only changes in gooey, which rounds the blocks of a bar.
+
+Six charts have a smaller material made for their shape:
+
+| Chart | Pixel | Gooey | Solid |
+| --- | --- | --- | --- |
+| Bar | `pixelBars` | `gooeyBars` | `solidBars` |
+| Line, forecast | `pixelLine` | `gooeyLine` | `solidLine` |
+| Ranked bars | `pixelRanked` | `gooeyRanked` | `solidRanked` |
+| Donut | `pixelDonut` | `gooeyDonut` | `solidDonut` |
+| Calendar | `pixelCalendar` | `gooeyCalendar` | `solidCalendar` |
+| All the others | `pixel` | `gooey` | `solid` |
+
+> Match the material to the chart. TypeScript doesn’t catch a mismatch. A bar chart with `pixelLine` compiles, then draws its `shaded` look in solid.
+
+## Looks
+
+`variant` changes how a value is drawn, whatever the material.
+
+| Chart | Looks, the default first |
+| --- | --- |
+| [Bar](/docs/charts/bar), [line](/docs/charts/line), [ranked](/docs/charts/ranked), [forecast](/docs/charts/forecast) | `halftone`, `counted`, `window`, `shaded` |
+| [Donut](/docs/charts/donut) | `raised`, `flat`, `stepped`, `textured` |
+| [Stacked](/docs/charts/stacked) | `stacked`, `grouped`, `share` |
+| [Scatter](/docs/charts/scatter) | `cloud`, `points`, `frontier` |
+| [Radar](/docs/charts/radar) | `halftone`, `counted` |
+| [Gauge](/docs/charts/gauge) | `halftone`, `ticks` |
+| [Intervals](/docs/charts/intervals) | `cloud`, `range` |
+| [Matrix](/docs/charts/matrix) | `halftone`, `counted` |
+| [Several lines](/docs/charts/several-lines), [calendar](/docs/charts/calendar) | One look |
+
+`counted` draws one block for each unit and makes every tenth one bright. When there isn’t room for that, a block stands for 2, 5, 10 or more, and a note under the chart says how many.
+
+## Your own picture
+
+In the `window` look, the marks are openings onto one picture, and a larger value uncovers more of it. The picture is a sunrise until you pass your own, which is a function that returns how bright each place is, from 0 to 1.
+
+```tsx
+import { BarChart, type Picture } from '@unlocalhosted/dither-charts';
+
+// Ripples from the middle. u runs left to right and v top to bottom, both from 0 to 1.
+const ripples: Picture = (u, v) => {
+  const away = Math.hypot((u - 0.5) * 2, v - 0.5);
+  return 0.5 + 0.45 * Math.cos(away * 28) * (1 - away * 0.6);
+};
+
+export default function CupsSold() {
+  return (
+    <BarChart
+      data={week}
+      x="day"
+      y="cups"
+      title="Cups sold"
+      variant="window"
+      picture={ripples}
+      palette="riso"
+    />
+  );
+}
+
+const week = [
+  { day: 'Mon', cups: 64 },
+  { day: 'Tue', cups: 71 },
+  { day: 'Wed', cups: 58 },
+  { day: 'Thu', cups: 83 },
+  { day: 'Fri', cups: 96 },
+  { day: 'Sat', cups: 118 },
+  { day: 'Sun', cups: 89 },
+];
+```
+
+> Define the function outside your component. A new function on every render means the picture is drawn again every time.
+
+## Change how gooey moves
+
+`createGooey` makes a gooey material with parts of its movement turned off. Make it once, outside your component. You see the difference in the `shaded` look, the donut and the calendar.
+
+```tsx
+import { BarChart, createGooey } from '@unlocalhosted/dither-charts';
+
+const calm = createGooey({ slosh: false, melt: false });
+
+<BarChart data={week} x="day" y="cups" title="Cups sold" variant="shaded" material={calm} />
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `slosh` | `boolean` | true | The surface sloshes while the level moves. |
+| `melt` | `boolean` | true | Selection runs between columns as a goo blob. |
+| `hover` | `boolean` | true | Hover lifts the liquid toward the light. |
+| `tune` | `{ [setting]: number }` |  | Fine settings for the liquid: `radius`, `meniscus`, `sloshMax`, `sloshCalm` and `glint`. |
+
+# Color and CSS
+
+Palettes, your own colors, light and dark pages, and the CSS hooks.
+
+## Palettes
+
+Name one of the 13 palettes. Each has one set of colors for light pages and another for dark ones, and the chart picks the right set.
+
+```tsx
+import {
+  BarChart,
+  ChartPlot,
+  ChartTitle,
+  palettes,
+  type PaletteName,
+} from '@unlocalhosted/dither-charts';
+
+export default function EveryPalette() {
+  return (
+    <div className="four-columns">
+      {(Object.keys(palettes) as PaletteName[]).map((name) => (
+        <BarChart key={name} data={steps} x="step" y="value" palette={name} height={64}>
+          <ChartTitle asChild>
+            <h3>{name}</h3>
+          </ChartTitle>
+          <ChartPlot axes={false} grid={false} />
+        </BarChart>
+      ))}
+    </div>
+  );
+}
+
+const steps = [3, 5, 4, 7, 9].map((value, i) => ({ step: i + 1, value }));
+```
+
+Charts start in `tide`, except stacked bars, several lines and radar charts, which start in `iris`. A selected mark changes to a contrasting palette. Set your own with `selectedPalette`.
+
+## Your own colors
+
+Pass five hex colors from darkest to lightest, written in full: `#1c8a74`. Pass `light` and `dark` to choose five for each kind of page.
+
+```tsx
+import { RankedChart, type Palette } from '@unlocalhosted/dither-charts';
+
+// Darkest to lightest, for each kind of page.
+const mint: Palette = {
+  light: ['#0b2b26', '#12594d', '#1c8a74', '#5cbfa6', '#d5f2e8'],
+  dark: ['#071a17', '#0f4a40', '#22967f', '#6fd6bb', '#e2fff6'],
+};
+
+export default function Drinks() {
+  return <RankedChart data={drinks} x="name" y="sold" title="Drinks" palette={mint} />;
+}
+
+const drinks = [
+  { name: 'Flat white', sold: 182 },
+  { name: 'Cappuccino', sold: 141 },
+  { name: 'Filter', sold: 96 },
+  { name: 'Tea', sold: 83 },
+];
+```
+
+With a single set of five, a chart draws in the darker ones on a light page and in the lighter ones on a dark page. Look at it on both before you ship it.
+
+## Charts with several colors
+
+Stacked bars, several lines, donuts and grouped scatter charts give each part a palette of its own. They start with the chart’s `palette` and go on in the order iris, tide, moss, phosphor, ember, riso, so parts next to each other differ. When they run out, they repeat. A scatter chart with three groups or fewer takes every second one, to set small points further apart. Pass `palettes` to choose them yourself.
+
+```tsx
+<StackedChart
+  data={week}
+  x="day"
+  y={['coffee', 'tea']}
+  palettes={['ember', 'moss']}
+  title="Orders"
+/>
+```
+
+## Light and dark pages
+
+A chart takes its text color from the page. It reads that color to decide whether the page is light or dark, and looks again when the `class`, `style` or `data-theme` of `<html>` or `<body>` changes, or when the system setting does.
+
+If your theme is set on some other element, the chart won’t notice it changing. Tell it with `appearance`:
+
+```tsx
+<BarChart data={week} x="day" y="cups" title="Cups sold" appearance={isDark ? 'dark' : 'light'} />
+```
+
+## CSS properties
+
+Set these on any element around the charts. Without them, the first two are the browser’s own page colors, which follow `color-scheme`. So set them on a dark site that has no `color-scheme: dark`, and on a dark card in a light page. Otherwise the legend is black on black, even with `appearance` set.
+
+| Property | What it sets |
+| --- | --- |
+| `--page-ground` | The background behind the chart. It draws the edge around markers and labels. Set it when a chart sits on a card |
+| `--page-ink` | The text color of legends, a matrix’s column names, the row you point at beside a donut, and the day tab in a forecast |
+| `--dc-font-display` | The typeface of the large number |
+
+```css
+.card {
+  background: #19191c;
+  color: #f1f0f4;
+  --page-ground: #19191c;
+  --page-ink: #f1f0f4;
+}
+
+/* The typeface of the axis and the labels is set on the chart itself. */
+.card .dc {
+  --dc-font-num: 'IBM Plex Mono', monospace;
+}
+```
+
+## Classes and attributes
+
+Class names start with `dc-`. State is in data attributes, so CSS can read it:
+
+| Attribute | Where | Value |
+| --- | --- | --- |
+| `data-chart` | The figure | `bar`, `line`, `multiline`, `ranked`, `stacked`, `donut`, `scatter`, `radar`, `gauge`, `calendar`, `interval`, `matrix` or `forecast` |
+| `data-variant` | The figure | The look |
+| `data-material` | The figure | `dither`, `pixel`, `gooey` or `solid` |
+| `data-loading`, `data-empty` | The figure | There while it is loading or has nothing to draw |
+| `data-active` | A mark | There while the pointer or the keyboard is on it |
+| `data-selected` | A mark | There while it is selected |
+
+## Many charts on one page
+
+Each chart brings its own patterns. On a page with many, wrap them in `ChartDefs` and they share one set. It is optional, and nothing looks different. If your charts set `selectedPalette`, list that palette too. A shadow root needs a `ChartDefs` of its own.
+
+```tsx
+import { ChartDefs, dither } from '@unlocalhosted/dither-charts';
+
+<ChartDefs materials={[dither]} palettes={['iris', 'tide']}>
+  {/* the page */}
+</ChartDefs>
+```
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `materials` (required) | `Material[]` |  | The materials your charts use. |
+| `palettes` (required) | `Palette[]` |  | The palettes your charts use. Their selection colors are included. |
+| `children` | `ReactNode` |  | The part of the page that holds the charts. |
+
+# Selection and events
+
+Know what someone picked or is pointing at, and link two charts together.
+
+## What you get without code
+
+Pointing at a mark reads it. Clicking it, or pressing Enter, selects it, and doing that again clears it. The selected mark changes color and its value stays in the header. In a donut the segment slides out, and a stacked bar gets a line under it. The chart remembers this by itself. To start with something selected, pass `defaultSelected`.
+
+## Know what was picked
+
+Pass `selected` and `onSelectedChange` to keep the selection in your own state. The second argument of the callback is the whole row.
+
+```tsx
+import { useState } from 'react';
+import { BarChart } from '@unlocalhosted/dither-charts';
+
+export default function PickADay() {
+  const [day, setDay] = useState<string | null>('Wed');
+  const picked = week.find((row) => row.day === day);
+  return (
+    <>
+      <BarChart
+        data={week}
+        x="day"
+        y="cups"
+        unit="cups"
+        title="Cups sold"
+        selected={day}
+        onSelectedChange={setDay}
+      />
+      <p>{picked ? `${picked.day}: mostly ${picked.best}.` : 'Pick a day.'}</p>
+    </>
+  );
+}
+
+const week = [
+  { day: 'Mon', cups: 64, best: 'Flat white' },
+  { day: 'Tue', cups: 71, best: 'Flat white' },
+  { day: 'Wed', cups: 58, best: 'Filter' },
+  { day: 'Thu', cups: 83, best: 'Cappuccino' },
+  { day: 'Fri', cups: 96, best: 'Flat white' },
+];
+```
+
+## What a selection is called
+
+A selection is the row’s name as a string, so sorting or filtering the data doesn’t change it. It is `null` when nothing is selected. A name that isn’t in the data selects nothing.
+
+| Chart | Key | Example |
+| --- | --- | --- |
+| Bar, line, ranked, stacked, donut, radar, intervals | The `x` value | `Thu` |
+| Scatter | The `name` value | `Visit 12` |
+| Calendar | The day | `2026-12-28` |
+| Several lines | `series/name` | `market/Oct` |
+| Matrix | `row/column` | `Harbour/seats` |
+
+In the last two, the series and the column are the keys you gave in `y`. The names on the chart can be different.
+
+> If your own names contain a slash, don’t split the key to get them back. Use the row that comes with it.
+
+## Link two charts
+
+Give two charts the same state and a selection in one shows in the other.
+
+```tsx
+import { useState } from 'react';
+import { BarChart, LineChart } from '@unlocalhosted/dither-charts';
+
+export default function CupsAndWait() {
+  const [day, setDay] = useState<string | null>('Fri');
+  const shared = {
+    data: week,
+    x: 'day',
+    selected: day,
+    onSelectedChange: setDay,
+    height: 120,
+  } as const;
+  return (
+    <>
+      <BarChart {...shared} y="cups" unit="cups" title="Cups sold" />
+      <LineChart {...shared} y="wait" unit="min" title="Longest wait" palette="iris" />
+    </>
+  );
+}
+
+const week = [
+  { day: 'Mon', cups: 64, wait: 3.1 },
+  { day: 'Tue', cups: 71, wait: 3.4 },
+  { day: 'Wed', cups: 58, wait: 2.8 },
+  { day: 'Thu', cups: 83, wait: 4.2 },
+  { day: 'Fri', cups: 96, wait: 5.6 },
+  { day: 'Sat', cups: 118, wait: 7.9 },
+];
+```
+
+## Know what is being read
+
+`onActiveChange` reports what the pointer or the keyboard is on, and `null` when it leaves. Use it to show details beside the chart.
+
+```tsx
+const [row, setRow] = useState<Row | null>(null);
+
+<BarChart
+  data={week}
+  x="day"
+  y="cups"
+  title="Cups sold"
+  onActiveChange={(day, row) => setRow(row)}
+/>
+```
+
+## Other things you can control
+
+These work the same way: pass the value and its callback to control it, or the `default` one to only set where it starts.
+
+| Chart | State | What it is |
+| --- | --- | --- |
+| Stacked bars | `series`, `defaultSeries`, `onSeriesChange` | The series moved down to the axis |
+| Matrix | `sort`, `defaultSort`, `onSortChange` | The column the rows are ranked by |
+| Forecast | `from`, `defaultFrom`, `onFromChange` | The day it forecasts from |
+| Forecast | `limit`, `defaultLimit`, `onLimitChange` | The limit line |
+
+A gauge has nothing to select. A forecast has no selection and no `onActiveChange`: it has a day and a limit instead.
+
+# Keyboard, screen readers and motion
+
+The keys for every chart, what a screen reader hears, and what happens with reduced motion.
+
+## Give the chart a name
+
+`title` is the heading and the name a screen reader says. If you don’t want a heading, pass `aria-label`. A chart with neither has no name.
+
+The heading is an `<h2>`. Use `asChild` when the page needs another level:
+
+```tsx
+<BarChart data={week} x="day" y="cups">
+  <ChartTitle asChild><h3>Cups sold</h3></ChartTitle>
+  <ChartPlot />
+</BarChart>
+```
+
+## Keyboard
+
+The drawing is one stop for the Tab key, however many marks it has. Home and End go to the first and last value, and Enter or Space selects.
+
+| Chart | Arrow keys |
+| --- | --- |
+| Bar, line, stacked | Left and right |
+| Ranked, intervals | Up and down. Left and right do the same |
+| Scatter | Right and down go to the next point to the right, left and up go back |
+| Donut, radar | Around the ring or the spokes, with any arrow |
+| Several lines | Left and right along a line, up and down to another line |
+| Matrix | To the next cell in any direction |
+| Calendar | Up and down by day, left and right by week |
+| Forecast | Left and right read a day. Enter or Space forecasts from it |
+| Gauge | None. There is nothing to move to |
+
+Buttons are stops of their own: the legend of a stacked or a grouped scatter chart, and the column names of a matrix. In a forecast, the limit and the day are sliders. Arrow keys move them one step, and with Shift seven.
+
+## What a screen reader hears
+
+Focusing the drawing reads its name and how to use it. Each move then reads the name, the value with its unit, and whether it is selected, such as “Thu: 83 cups, selected”. A stacked bar reads its total and then each part, without saying whether it is selected. A gauge is read as a meter, with its value, its ends and its target.
+
+> There is no table of all the values. When people need every number at once, put a table on the page too.
+
+## Without color
+
+- Stacked bars in dither or pixel have a pattern for each series as well as a color.
+- A donut with `variant="textured"` uses one palette and tells its segments apart by pattern.
+- Several lines are named at their ends.
+- Groups in a scatter chart differ by color alone. Pressing a group in the legend leaves it standing out from the rest.
+
+## Reduced motion
+
+When the data changes, marks move to their new values. If the visitor has asked for less motion, they change at once instead, and the dust of a forecast stays still. The chart follows that setting while the page is open. `motion="reduced"` or `motion="full"` overrides it.
+
+# Shared props
+
+The props every chart takes, the selection props, and the props of the parts.
+
+## Every chart
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `data` (required) | `row[]` |  | Your rows. See [data and values](/docs/charts/data). |
+| `title` | `string` |  | The chart's heading and its name for screen readers. Without it, pass `aria-label` or a `ChartTitle`. |
+| `caption` | `ReactNode` |  | A line under the title. |
+| `unit` | `string` |  | What the values count, such as “cups”. |
+| `format` | `(value: number) => string` |  | Writes a value: `(v) => '$' + v`. The default follows `locale`. |
+| `locale` | `string` | en-GB | For numbers and dates. |
+| `appearance` | `'inherit' \| 'light' \| 'dark'` | inherit | Which kind of page the chart is on. 'inherit' works it out from the text color. |
+| `palette` | `Palette` | tide | A palette’s name, five hex colors from darkest to lightest, or `{ light, dark }` with five each. See [color](/docs/charts/color). |
+| `selectedPalette` | `Palette` | a contrast | The palette of what is selected. The default contrasts with `palette`. |
+| `material` | `Material` | dither | What the chart is made of. See [materials](/docs/charts/looks#materials). |
+| `motion` | `'auto' \| 'full' \| 'reduced'` | auto | 'auto' follows the visitor's reduced-motion setting. |
+| `loading` | `boolean` | false | Shows a placeholder where the plot will be. |
+| `empty` | `ReactNode` | No data | Shown in place of the plot when there is nothing to draw. |
+| `children` | `ReactNode` |  | Replaces the layout. See [your own layout](/docs/charts/layout#parts). |
+
+Any other prop goes to the `<figure>`, such as `className`, `id` or `aria-label`. There are a few differences:
+
+- Stacked bars, several lines and radar charts start in the `iris` palette.
+- Donut, stacked and several-lines charts have no `selectedPalette`.
+- A gauge takes `value` in place of `data`. Its `selectedPalette` colors the target.
+
+## Selection
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `selected` | `string \| null` | null | The selected row’s key. Pass it with `onSelectedChange` to control the selection. |
+| `defaultSelected` | `string \| null` | null | What is selected at the start, when the chart keeps its own selection. |
+| `onSelectedChange` | `(key: string \| null, row) => void` |  | Called when something is selected or cleared, with its key and its row. |
+| `onActiveChange` | `(key: string \| null, row) => void` |  | Called with what the pointer or the keyboard is on, and with `null` when it leaves. |
+
+Every chart takes these except the gauge and the forecast. [Selection](/docs/charts/selection) has what the keys look like.
+
+## Parts
+
+`ChartHeader`, `ChartCaption`, `ChartValue` and `ChartNote` take the props of their own element and nothing more. `ChartValue` takes no children. The other three have some props of their own.
+
+`ChartTitle`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `asChild` | `boolean` | false | Use the child element instead of an `<h2>`, for another heading level: `<ChartTitle asChild><h3 /></ChartTitle>`. |
+
+`ChartPlot`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `grid` | `boolean` | true | Lines at each step of the value axis. |
+| `axes` | `boolean` | true | Labels along the axes. |
+
+`ChartReference`:
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` (required) | `number` |  | Where the line goes on the value axis. |
+| `children` | `ReactNode` |  | A short label at the line's end. |
+
+## Types
+
+Each chart exports the type of its props, such as `BarChartProps<Row>`, so you can wrap one:
+
+```tsx
+import { BarChart, type BarChartProps } from '@unlocalhosted/dither-charts';
+
+const pounds = (value: number) => `£${value.toFixed(2)}`;
+
+export function MoneyChart<Row>(props: BarChartProps<Row>) {
+  return <BarChart format={pounds} palette="moss" {...props} />;
+}
+```
+
+`ChartProps`, `SelectionProps`, `Accessor`, `Palette`, `PaletteName`, `PaletteColors`, `Material`, `Picture`, `MotionMode`, `GooeyOptions` and the props of the parts are exported too. So are the names of the looks: `ChartVariant` for bar, line, ranked and forecast charts, and one for each other chart that has them, such as `DonutVariant`. `palettes` has the colors of every named palette.
+
+# Bar chart
+
+One bar for each value, to compare amounts side by side.
+
+## Example
+
+```tsx
+import { BarChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
+
+export default function CupsSold() {
+  return (
+    <BarChart
+      data={week}
+      x="day"
+      y="cups"
+      unit="cups"
+      title="Cups sold"
+      caption="This week"
+    />
+  );
+}
+
+const week = [
+  { day: 'Mon', cups: 64 },
+  { day: 'Tue', cups: 71 },
+  { day: 'Wed', cups: 58 },
+  { day: 'Thu', cups: 83 },
+  { day: 'Fri', cups: 96 },
+  { day: 'Sat', cups: 118 },
+  { day: 'Sun', cups: 89 },
+];
+```
+
+## When to use it
+
+Use bars to compare amounts: cups on each day, orders in each shop. The bars stay in the order of your data, which suits days and months. When the order should come from the values, use [ranked bars](/docs/charts/ranked). They also have room for longer names. When each amount has parts, use [stacked bars](/docs/charts/stacked).
+
+## Looks
+
+| Look | What it draws | Good for |
+| --- | --- | --- |
+| `halftone` | Dots that swell toward the top of the bar | Most charts. It is the default |
+| `counted` | One block for each unit, with every tenth one bright | Whole numbers that people count |
+| `window` | Each bar opens onto one picture behind them all | A chart that is also the picture on the page |
+| `shaded` | A plain mark in the chosen material | When the drawing should stay quiet |
+
+## With a goal
+
+A [`ChartReference`](/docs/charts/layout#goal) draws a line across the bars. `max` makes sure that the axis reaches it.
+
+```tsx
+import { BarChart, ChartHeader, ChartPlot, ChartReference } from '@unlocalhosted/dither-charts';
+
+export default function MilkBill() {
+  return (
+    <BarChart
+      data={week}
+      x="day"
+      y="spent"
+      format={(value) => `£${value}`}
+      title="Milk and pastries"
+      max={80}
+      palette="ember"
+    >
+      <ChartHeader />
+      <ChartPlot>
+        <ChartReference value={70}>Daily budget</ChartReference>
+      </ChartPlot>
+    </BarChart>
+  );
+}
+
+const week = [
+  { day: 'Mon', spent: 42 },
+  { day: 'Tue', spent: 38.5 },
+  { day: 'Wed', spent: 61 },
+  { day: 'Thu', spent: 47.25 },
+  { day: 'Fri', spent: 55 },
+];
+```
+
+## Good to know
+
+- The axis always starts at 0. Negative values are read out but not drawn.
+- Bars get narrower as you add more. Below 12 pixels each, the chart scrolls sideways.
+- When the names don’t all fit, the axis skips some. The full name shows when you read the bar.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `x` (required) | `key \| (row, index) => string \| number` |  | Each bar's name. Names are the selection's keys, so they should be unique. |
+| `y` (required) | `key \| (row, index) => number \| null \| undefined` |  | Each bar's value. |
+| `tickLabel` | `(row, index) => string` |  | A short name for the axis. The full one is still read out. |
+| `variant` | `'halftone' \| 'counted' \| 'window' \| 'shaded'` | halftone | How values are drawn. `counted` suits whole numbers; `shaded` is the plain material. |
+| `picture` | `Picture` | a sunrise | What shows through a `window`. See [your own picture](/docs/charts/looks#picture). |
+| `height` | `number` | 200 | The plot's height in px. |
+| `max` | `number` | 0 | The axis goes at least this high. |
+
+It also takes the [shared props](/docs/charts/props) and the [selection props](/docs/charts/props#selection).
+
+# Line chart
+
+One series over time, with the area under it drawn. A missing value leaves a gap.
+
+## Example
+
+```tsx
+import { LineChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
+
+export default function Customers() {
+  return (
+    <LineChart
+      data={days}
+      x="date"
+      y="customers"
+      unit="customers"
+      title="Customers"
+      caption="Closed on the 7th"
+    />
+  );
+}
+
+const days = [
+  { date: '1 Dec', customers: 41 },
+  { date: '2 Dec', customers: 48 },
+  { date: '3 Dec', customers: 44 },
+  { date: '4 Dec', customers: 57 },
+  { date: '5 Dec', customers: 72 },
+  { date: '6 Dec', customers: 80 },
+  { date: '7 Dec', customers: null }, // closed
+  { date: '8 Dec', customers: 46 },
+  { date: '9 Dec', customers: 52 },
+  { date: '10 Dec', customers: 49 },
+  { date: '11 Dec', customers: 63 },
+  { date: '12 Dec', customers: 78 },
+  { date: '13 Dec', customers: 91 },
+  { date: '14 Dec', customers: 68 },
+];
+```
+
+## When to use it
+
+Use a line for one number over time, when the shape matters more than any single value. For more than one number, use [several lines](/docs/charts/several-lines). For a few separate amounts, [bars](/docs/charts/bar) are easier to compare. To show where the line is heading, use a [forecast](/docs/charts/forecast).
+
+## Gaps
+
+A `null` leaves a gap, as on the 7th above. Points are the same distance apart, one for each row, whatever their dates say. So a day you leave out of the data closes up without a trace. Keep its row and give it `null`.
+
+## Looks
+
+| Look | What it draws | Good for |
+| --- | --- | --- |
+| `halftone` | Dots under the line that shrink toward the axis | Most charts. It is the default |
+| `counted` | One layer for each unit, with every tenth one bright | Whole numbers that people count |
+| `window` | The area opens onto one picture | A chart that is also the picture on the page |
+| `shaded` | A plain mark in the chosen material | When the drawing should stay quiet |
+
+## Good to know
+
+- The number in the header is the total. For temperatures, prices or percentages a total means nothing, so [leave it out](/docs/charts/layout#parts).
+- The axis always starts at 0. A negative value is drawn at 0, and its real number is read out.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `x` (required) | `key \| (row, index) => string \| number` |  | Each point's name. Names are the selection's keys, so they should be unique. |
+| `y` (required) | `key \| (row, index) => number \| null \| undefined` |  | Each point's value. |
+| `tickLabel` | `(row, index) => string` |  | A short name for the axis. The full one is still read out. |
+| `variant` | `'halftone' \| 'counted' \| 'window' \| 'shaded'` | halftone | How the area is drawn. `counted` suits whole numbers; `shaded` is the plain material. |
+| `picture` | `Picture` | a sunrise | What shows through a `window`. See [your own picture](/docs/charts/looks#picture). |
+| `height` | `number` | 200 | The plot's height in px. |
+| `max` | `number` | 0 | The axis goes at least this high. |
+
+It also takes the [shared props](/docs/charts/props) and the [selection props](/docs/charts/props#selection).
+
+# Several lines
+
+One line for each series, named at its end.
+
+## Example
+
+```tsx
+import { MultiLineChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
+
+export default function Branches() {
+  return (
+    <MultiLineChart
+      data={months}
+      x="month"
+      y={['station', 'market', 'harbour']}
+      names={{ station: 'Station', market: 'Market', harbour: 'Harbour' }}
+      unit="customers a day"
+      title="Customers by shop"
+    />
+  );
+}
+
+const months = [
+  { month: 'Jul', station: 58, market: 41, harbour: 30 },
+  { month: 'Aug', station: 49, market: 46, harbour: 52 },
+  { month: 'Sep', station: 63, market: 48, harbour: 44 },
+  { month: 'Oct', station: 71, market: 55, harbour: 33 },
+  { month: 'Nov', station: 76, market: 59, harbour: 26 },
+  { month: 'Dec', station: 82, market: 73, harbour: 22 },
+];
+```
+
+## When to use it
+
+Use it to compare how a few numbers changed over the same time. Each line is named at its end, so there is no legend to look back at. The line being read has dots under it, and the others step back. Past five or six lines it gets hard to follow: show fewer, or give each its own [line chart](/docs/charts/line).
+
+## Data
+
+Each row is a point in time and holds every series. `y` lists the keys, and `names` says what to call them. A missing value leaves a gap in that line only.
+
+## Selection
+
+A selection is one point on one line, written as `series/name`: `market/Oct`. The series is the key from `y`.
+
+## Good to know
+
+- The chart has one look, so there is no `variant`.
+- The axis always starts at 0. A negative value is drawn at 0, and its real number is read out.
+- Long names at the ends are cut short, at about a quarter of the chart’s width.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `x` (required) | `key \| (row, index) => string \| number` |  | Each point's name on the horizontal axis. The selection's keys are `series/name`. |
+| `y` (required) | `key[]` |  | The keys that hold each series' value. A missing value leaves a gap. |
+| `names` | `{ [key]: string }` | the keys | What to call each series. The default is its key. |
+| `palettes` | `Palette[]` |  | One palette per series. Overrides `palette`. |
+| `tickLabel` | `(row, index) => string` |  | A short name for the axis. The full one is still read out. |
+| `height` | `number` | 220 | The plot's height in px. |
+| `max` | `number` | 0 | The axis goes at least this high. |
+
+It also takes the [shared props](/docs/charts/props) and the [selection props](/docs/charts/props#selection). `palette` is the first line’s and starts as `iris`. There is no `selectedPalette`.
+
+# Ranked bars
+
+Rows sorted by value, longest first. They move to new places when the order changes.
+
+## Example
+
+```tsx
+import { RankedChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
+
+export default function Drinks() {
+  return (
+    <RankedChart
+      data={drinks}
+      x="name"
+      y="sold"
+      unit="sold"
+      title="Drinks"
+      caption="This week"
+    />
+  );
+}
+
+const drinks = [
+  { name: 'Flat white', sold: 182 },
+  { name: 'Filter', sold: 96 },
+  { name: 'Cappuccino', sold: 141 },
+  { name: 'Espresso', sold: 74 },
+  { name: 'Hot chocolate', sold: 58 },
+  { name: 'Tea', sold: 83 },
+];
+```
+
+## When to use it
+
+Use it when the question is who comes first. The chart sorts the rows for you, longest first, and numbers them. For days, months or anything else with an order of its own, use [bars](/docs/charts/bar). When scores are close and uncertain, use [intervals](/docs/charts/intervals), which show whether the order means anything.
+
+## When the order changes
+
+Give it new values and each bar changes length first, then the rows move to their new places. A selected row stays selected wherever it goes.
+
+```tsx
+import { useState } from 'react';
+import { RankedChart } from '@unlocalhosted/dither-charts';
+
+export default function Seasons() {
+  const [isSummer, setIsSummer] = useState(false);
+  return (
+    <>
+      <RankedChart
+        data={isSummer ? summer : winter}
+        x="name"
+        y="sold"
+        unit="sold"
+        title="Drinks"
+        caption={isSummer ? 'July' : 'December'}
+        palette="riso"
+      />
+      <button type="button" onClick={() => setIsSummer(!isSummer)}>
+        Show {isSummer ? 'December' : 'July'}
+      </button>
+    </>
+  );
+}
+
+const winter = [
+  { name: 'Flat white', sold: 182 },
+  { name: 'Cappuccino', sold: 141 },
+  { name: 'Filter', sold: 96 },
+  { name: 'Hot chocolate', sold: 88 },
+  { name: 'Iced latte', sold: 12 },
+];
+const summer = [
+  { name: 'Flat white', sold: 120 },
+  { name: 'Cappuccino', sold: 63 },
+  { name: 'Filter', sold: 71 },
+  { name: 'Hot chocolate', sold: 9 },
+  { name: 'Iced latte', sold: 164 },
+];
+```
+
+## Looks
+
+| Look | What it draws | Good for |
+| --- | --- | --- |
+| `halftone` | Dots that swell toward the end of the bar | Most charts. It is the default |
+| `counted` | One block for each unit, with every tenth one bright | Whole numbers that people count |
+| `window` | Each bar uncovers part of one picture behind the rows | A chart that is also the picture on the page |
+| `shaded` | A plain mark in the chosen material | When the drawing should stay quiet |
+
+## Good to know
+
+- Names have to be unique. They are how the chart knows which row moved.
+- Rows without a value go last.
+- Long names are cut short in the chart and read out in full.
+- It grows by 32 pixels for each row, so there is no `height`. It stops growing at 560 pixels wide.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `x` (required) | `key \| (row, index) => string \| number` |  | Each row's name. Names identify rows from one order to the next, so they must be unique. |
+| `y` (required) | `key \| (row, index) => number \| null \| undefined` |  | Each row's value. Rows are sorted by it, largest first, and rows with no value go last. |
+| `variant` | `'halftone' \| 'counted' \| 'window' \| 'shaded'` | halftone | How bars are drawn. `counted` suits whole numbers; `shaded` is the plain material. |
+| `picture` | `Picture` | a sunrise | What shows through a `window`. See [your own picture](/docs/charts/looks#picture). |
+| `max` | `number` | 0 | The axis goes at least this high. |
+
+It also takes the [shared props](/docs/charts/props) and the [selection props](/docs/charts/props#selection).
+
+# Stacked bars
+
+Several values for each name: on top of each other, side by side, or as shares of 100%.
+
+## Example
+
+```tsx
+import { StackedChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
+
+export default function Orders() {
+  return (
+    <StackedChart
+      data={week}
+      x="day"
+      y={['coffee', 'tea', 'food']}
+      names={{ coffee: 'Coffee', tea: 'Tea', food: 'Food' }}
+      unit="orders"
+      title="Orders"
+    />
+  );
+}
+
+const week = [
+  { day: 'Mon', coffee: 64, tea: 18, food: 31 },
+  { day: 'Tue', coffee: 71, tea: 15, food: 28 },
+  { day: 'Wed', coffee: 58, tea: 21, food: 35 },
+  { day: 'Thu', coffee: 83, tea: 17, food: 33 },
+  { day: 'Fri', coffee: 96, tea: 22, food: 41 },
+  { day: 'Sat', coffee: 118, tea: 34, food: 76 },
+  { day: 'Sun', coffee: 89, tea: 38, food: 81 },
+];
+```
+
+## When to use it
+
+Use it when each bar’s total has parts, and both the total and the parts matter. For the parts of a single total, use a [donut](/docs/charts/donut). For the parts over time without the totals, [several lines](/docs/charts/several-lines) are easier to follow.
+
+## Looks
+
+| Look | What it draws | Good for |
+| --- | --- | --- |
+| `stacked` | The parts on top of each other. It is the default | The totals first, then the parts |
+| `grouped` | The parts side by side | Comparing the parts with each other |
+| `share` | Every bar at the same height, out of 100% | How the mix changes, whatever the total |
+
+## Compare one series
+
+Only the lowest part of a stack is easy to compare from bar to bar, because the others start at different heights. Press a series in the legend and it moves down to the axis. Press it again to put it back. `defaultSeries` starts with one there, and `series` with `onSeriesChange` controls it.
+
+## Good to know
+
+- Parts are stacked in the order of `y`, from the axis up.
+- A selection is a whole bar. A part can’t be selected.
+- Negative values count as 0.
+- Past six series, colors and patterns repeat. Put the small ones together as “Other”.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `x` (required) | `key \| (row, index) => string \| number` |  | Each bar's name. Names are the selection's keys, so they should be unique. |
+| `y` (required) | `key[]` |  | The keys that hold each series' value, from the axis up. |
+| `names` | `{ [key]: string }` | the keys | What to call each series. The default is its key. |
+| `palette` | `Palette` | iris | The first series' palette. The others follow in an order that keeps neighbours apart. |
+| `palettes` | `Palette[]` |  | One palette per series. Overrides `palette`. |
+| `variant` | `'stacked' \| 'grouped' \| 'share'` | stacked | How the parts are arranged. |
+| `series` | `string \| null` |  | The series moved down to the axis. Pass it with `onSeriesChange` to control it. |
+| `defaultSeries` | `string \| null` | null | The series that starts at the axis, when the chart keeps track itself. |
+| `onSeriesChange` | `(key: string \| null) => void` |  | Called when a series is pressed in the legend. |
+| `tickLabel` | `(row, index) => string` |  | A short name for the axis. The full one is still read out. |
+| `height` | `number` | 200 | The plot's height in px. |
+| `max` | `number` | 0 | The axis goes at least this high. Not used by `share`. |
+
+It also takes the [shared props](/docs/charts/props) and the [selection props](/docs/charts/props#selection). There is no `selectedPalette`.
+
+# Donut chart
+
+What one total is made of, with a list of the parts beside the ring.
+
+## Example
+
+```tsx
+import { DonutChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
+
+export default function Costs() {
+  return (
+    <DonutChart
+      data={costs}
+      x="on"
+      y="amount"
+      format={(value) => `£${value.toLocaleString('en-GB')}`}
+      title="Where the money goes"
+      caption="December"
+    />
+  );
+}
+
+const costs = [
+  { on: 'Wages', amount: 5200 },
+  { on: 'Rent', amount: 2400 },
+  { on: 'Beans', amount: 1650 },
+  { on: 'Milk', amount: 720 },
+  { on: 'Power', amount: 480 },
+];
+```
+
+## When to use it
+
+Use it for the parts of one total, when there are about six or fewer and one or two stand out. The list beside the ring has the exact values. To compare parts that are close in size, use [ranked bars](/docs/charts/ranked): lengths are easier to compare than angles.
+
+## Looks
+
+| Look | What it draws | Good for |
+| --- | --- | --- |
+| `raised` | Each segment in its own palette, on a thick edge. It is the default | Most donuts |
+| `flat` | The same without the edge | Small or quiet places |
+| `stepped` | Larger shares reach further out | Emphasis only: the area grows faster than the value |
+| `textured` | One palette, with a pattern for each segment | Print, and telling segments apart without color |
+
+## Good to know
+
+- Segments keep the order of your data, clockwise from the top. Sort it largest first.
+- The center shows the largest share until you read another.
+- A share under 1% is written as “<1%”, and shares are rounded, so they may not add up to exactly 100.
+- Negative values count as 0. When every value is 0, the chart shows `empty`.
+- `axes={false}` on `ChartPlot` hides the list.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `x` (required) | `key \| (row, index) => string \| number` |  | Each segment's name. Names are the selection's keys, so they should be unique. |
+| `y` (required) | `key \| (row, index) => number \| null \| undefined` |  | Each segment's value. Negative values count as 0. Sort the data largest first for the easiest reading. |
+| `variant` | `'flat' \| 'raised' \| 'stepped' \| 'textured'` | raised | How segments are told apart, and their shape. |
+| `palette` | `Palette` | tide | The first segment's palette, or the only one when textured. The others follow in an order that keeps neighbours apart. |
+| `palettes` | `Palette[]` |  | One palette per segment, in the order of the data. Overrides `palette`; not used when textured. |
+
+It also takes the [shared props](/docs/charts/props) and the [selection props](/docs/charts/props#selection). There is no `selectedPalette`: a selected segment slides out of the ring instead.
+
+# Scatter chart
+
+Two numbers for each point, where they crowd together, and which points nothing beats.
+
+## Example
+
+```tsx
+import { ScatterChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
+
+export default function Visits() {
+  return (
+    <ScatterChart
+      data={visits}
+      x="minutes"
+      y="spent"
+      name="visit"
+      group="kind"
+      xUnit="min"
+      format={(value) => `£${value}`}
+      title="Visits"
+      caption="Money spent by minutes stayed"
+    />
+  );
+}
+
+// One visit in each row: a name, how long it lasted, what was spent, and where.
+const visits = (
+  [
+    [6, 3.4], [8, 3.8], [5, 2.9], [9, 4.6], [7, 3.2], [11, 5.1], [4, 3.1], [10, 4.2], [12, 6.4],
+    [8, 3.0], [6, 4.4], [9, 3.6], [13, 5.8], [7, 4.9], [5, 3.7], [10, 5.5], [42, 9.5], [55, 12.4],
+    [38, 7.8], [61, 14.2], [47, 8.9], [72, 11.6], [35, 10.1], [50, 13.3], [66, 9.7], [44, 11.2],
+    [58, 8.4], [80, 15.1], [29, 6.9], [52, 10.6],
+  ] as const
+).map(([minutes, spent], i) => ({
+  visit: `Visit ${i + 1}`,
+  minutes,
+  spent,
+  kind: minutes < 20 ? 'Takeaway' : 'Sitting in',
+}));
+```
+
+## When to use it
+
+Use it to see whether two numbers go together, and which points don’t fit. In the `cloud` look, the dots behind the points swell where many points are close, so a crowd shows before you read any one of them.
+
+## Groups
+
+`group` gives each kind of point its own palette and adds a legend. Press a group and the others step back.
+
+## Which ones nothing beats
+
+When one direction is better on both axes, say so with `better`. The chart then joins the points that nothing beats: for any point off the line, there is one on it that is at least as good both ways.
+
+```tsx
+import { ScatterChart } from '@unlocalhosted/dither-charts';
+
+export default function Grinders() {
+  return (
+    <ScatterChart
+      data={grinders}
+      x="price"
+      y="score"
+      name="name"
+      better={{ x: 'lower', y: 'higher' }}
+      xScale="log"
+      xFormat={(value) => `£${value}`}
+      title="Grinders"
+      caption="Test score by price"
+      palette="iris"
+    />
+  );
+}
+
+const grinders = [
+  { name: 'Pebble', price: 45, score: 52 },
+  { name: 'Mill 2', price: 80, score: 61 },
+  { name: 'Hopper', price: 95, score: 55 },
+  { name: 'Burr One', price: 140, score: 74 },
+  { name: 'Granite', price: 210, score: 70 },
+  { name: 'Cone Pro', price: 320, score: 83 },
+  { name: 'Barista X', price: 480, score: 79 },
+  { name: 'Flat 64', price: 690, score: 91 },
+  { name: 'Grand', price: 1200, score: 88 },
+];
+```
+
+Here a grinder off the line costs more than one with a better score. `xScale="log"` spreads out prices that run from 45 to 1,200. A point with an `x` of 0 or less is left out then. `variant="frontier"` does nothing without `better`.
+
+## Good to know
+
+- `x`, `y` and `name` are all required. A point that is missing either number is left out.
+- `unit` and `format` are for `y`. The horizontal axis has `xUnit` and `xFormat`.
+- Both axes fit the data and need not start at 0.
+- Names on the frontier show where there is room. The others show when you read the point.
+- Which group is showing can’t be controlled from outside.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `x` (required) | `key \| (row, index) => number \| null \| undefined` |  | The number that places a point from left to right. |
+| `y` (required) | `key \| (row, index) => number \| null \| undefined` |  | The number that places a point from bottom to top. |
+| `name` (required) | `key \| (row, index) => string \| number` |  | Each point's name. Names are the selection's keys, so they should be unique. |
+| `group` | `key \| (row, index) => string \| number` |  | Which group a point belongs to. Each group has a palette of its own. |
+| `palettes` | `Palette[]` |  | One palette per group, in the order the groups first appear. |
+| `variant` | `'cloud' \| 'points' \| 'frontier'` | cloud | How the points are drawn. With `better`, the default is `frontier`. |
+| `better` | `{ x: 'higher' \| 'lower'; y: 'higher' \| 'lower' }` |  | Which way is better on each axis, such as `{x: 'lower', y: 'higher'}` for cost and score. |
+| `xScale` | `'linear' \| 'log'` | linear | 'log' for an `x` that spans several sizes, such as prices from 0.1 to 100. Every `x` must be above 0. |
+| `xUnit` | `string` |  | What `x` counts. `unit` is for `y`. |
+| `xFormat` | `(value: number) => string` |  | Writes an `x` value. The default follows `locale`. |
+| `height` | `number` | 240 | The plot's height in px. |
+
+It also takes the [shared props](/docs/charts/props) and the [selection props](/docs/charts/props#selection).
+
+# Radar chart
+
+Several values of one thing, each on its own spoke, with an outline to compare with.
+
+## Example
+
+```tsx
+import { RadarChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
+
+export default function Tasting() {
+  return (
+    <RadarChart
+      data={notes}
+      x="note"
+      y="kenya"
+      against="house"
+      againstName="House blend"
+      max={10}
+      title="Kenya AA"
+      caption="Out of 10"
+    />
+  );
+}
+
+const notes = [
+  { note: 'Body', kenya: 6, house: 8 },
+  { note: 'Sweetness', kenya: 8, house: 6 },
+  { note: 'Acidity', kenya: 9, house: 4 },
+  { note: 'Bitterness', kenya: 3, house: 6 },
+  { note: 'Fruit', kenya: 9, house: 3 },
+  { note: 'Aftertaste', kenya: 7, house: 6 },
+];
+```
+
+## When to use it
+
+Use it for the profile of one thing on measures that share a scale, such as tasting notes out of 10. The dashed outline compares it with one other: last month, a goal, the usual blend. To compare more than two things, use a [matrix](/docs/charts/matrix).
+
+## Looks
+
+| Look | What it draws | Good for |
+| --- | --- | --- |
+| `halftone` | Dots that swell from the center to the edge. It is the default | Most radars |
+| `counted` | One ring for each unit | Whole numbers on a short scale |
+
+## Good to know
+
+- It needs at least three spokes. With fewer, it shows `empty`.
+- Every spoke has the same scale, from 0. Set `max` to the highest score there can be. A full spoke then means a full score.
+- The area grows faster than the values do. Compare the edges, because the size of the shape exaggerates.
+- The order of the spokes changes the shape. Keep it the same between charts.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `x` (required) | `key \| (row, index) => string \| number` |  | Each spoke's name. Names are the selection's keys, so they should be unique. A radar needs three or more. |
+| `y` (required) | `key \| (row, index) => number \| null \| undefined` |  | Each spoke's value. |
+| `against` | `key \| (row, index) => number \| null \| undefined` |  | A second value for each spoke, drawn as an outline to compare with. |
+| `againstName` | `string` | Compared with | What the outline is, such as "Last month". |
+| `variant` | `'halftone' \| 'counted'` | halftone | How the shape is filled. `counted` suits whole numbers. |
+| `max` | `number` | 0 | The scale goes at least this high. |
+
+It also takes the [shared props](/docs/charts/props) and the [selection props](/docs/charts/props#selection). `palette` starts as `iris`.
+
+# Gauge
+
+One value between two ends, with a mark at the target.
+
+## Example
+
+```tsx
+import { GaugeChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
+
+export default function BeansSold() {
+  return (
+    <GaugeChart
+      value={342}
+      max={500}
+      target={400}
+      targetName="Goal"
+      unit="bags"
+      title="Bags of beans sold"
+      caption="December so far"
+    />
+  );
+}
+```
+
+## When to use it
+
+Use it for one number that has a known end: storage used, a monthly goal. When how it got there matters, use a [line](/docs/charts/line). To know when it will reach the end, use a [forecast](/docs/charts/forecast).
+
+## Looks
+
+| Look | What it draws | Good for |
+| --- | --- | --- |
+| `halftone` | Dots that swell toward the value. It is the default | Most gauges |
+| `ticks` | 60 ticks that get longer toward the value | A look closer to an instrument |
+
+## Target
+
+`target` puts a mark across the arc, and the center says how things stand: “Goal 400”, then “Goal met” once the value reaches it. That suits something to reach. For a limit to stay under, “met” would say the wrong thing, so leave the target out.
+
+## Good to know
+
+- It takes `value` and no `data`. There is nothing to select.
+- The large percentage is how far the value is from `min` to `max`.
+- A value past either end is drawn at that end, and the number still says what it is.
+- `null` means the value isn’t known, and shows `empty`. That is different from 0.
+- `axes={false}` on `ChartPlot` hides the numbers at the ends and at the target.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `value` (required) | `number \| null \| undefined` |  | Null when it isn't known, which is not the same as 0. |
+| `min` | `number` | 0 | The value where the arc starts. |
+| `max` | `number` | 100 | The value where it ends. |
+| `target` | `number` |  | A value to reach, marked on the arc. |
+| `targetName` | `string` | Target | What the target is called. |
+| `variant` | `'halftone' \| 'ticks'` | halftone | How the arc is drawn. |
+
+It also takes the [shared props](/docs/charts/props), without `data`. `selectedPalette` colors the target.
+
+# Calendar
+
+One tile for each day, with weeks as columns.
+
+## Example
+
+```tsx
+import { CalendarChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
+
+export default function OnlineOrders() {
+  return (
+    <CalendarChart
+      data={days}
+      x="date"
+      y="orders"
+      unit="orders"
+      title="Online orders"
+      caption="Closed for a week in September"
+    />
+  );
+}
+
+// Made-up orders from 3 August to 20 December: busier at weekends, closed for a week in September.
+const days = Array.from({ length: 140 }, (_, i) => {
+  const date = new Date(2026, 7, 3 + i);
+  const weekend = date.getDay() % 6 === 0;
+  const closed = i >= 42 && i < 49;
+  return { date, orders: closed ? null : (weekend ? 9 : 3) + ((i * 37) % 7) + Math.floor(i / 28) };
+});
+```
+
+## When to use it
+
+Use it to see habits: which weekdays are busy, where a streak broke, when a quiet spell was. It shows months at once and only gives a rough sense of each value. To compare amounts, use [bars](/docs/charts/bar) or a [line](/docs/charts/line).
+
+## Data
+
+Give it one row for each day, oldest first, with a row for the days on which nothing happened. Those are drawn as empty tiles, whether the value is 0 or `null`. A day without a row leaves a hole, and the arrow keys no longer move by whole weeks.
+
+## The scale
+
+The strongest tile is the largest value in the data. One unusual day can make all the others look pale. Set `max` to a busy but ordinary day, and anything above it is drawn as full.
+
+## Good to know
+
+- Weeks start on Monday.
+- Each week is 32 pixels wide, so half a year needs about 860. When it doesn’t fit, the chart scrolls sideways.
+- It has one look and a fixed height.
+- `empty` only shows when there are no rows. Rows without values are drawn as empty tiles.
+- The words “less” and “more” are in English. Months and weekdays follow `locale`.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `x` (required) | `key \| (row, index) => string \| number \| Date` |  | Each day: a Date, a timestamp or 'YYYY-MM-DD'. One row per day. The selection's keys are 'YYYY-MM-DD'. |
+| `y` (required) | `key \| (row, index) => number \| null \| undefined` |  | Each day's value. |
+| `max` | `number` | the largest value | The value that fills a tile. Larger ones are drawn the same. |
+
+It also takes the [shared props](/docs/charts/props) and the [selection props](/docs/charts/props#selection).
+
+# Intervals
+
+A score for each name inside its 95% range, so close scores aren’t read as a ranking.
+
+## Example
+
+```tsx
+import { IntervalChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
+
+export default function BlindTasting() {
+  return (
+    <IntervalChart
+      data={blends}
+      x="blend"
+      y="score"
+      low="low"
+      high="high"
+      title="Blind tasting"
+      caption="Average score out of 10"
+    />
+  );
+}
+
+// The average score each blend got in a blind tasting, with its 95% range.
+const blends = [
+  { blend: 'Harvest', score: 7.9, low: 7.3, high: 8.5 },
+  { blend: 'House', score: 7.6, low: 7.2, high: 8.0 },
+  { blend: 'Midnight', score: 7.1, low: 6.2, high: 8.0 },
+  { blend: 'Decaf', score: 6.2, low: 5.8, high: 6.6 },
+  { blend: 'Breakfast', score: 5.4, low: 4.9, high: 5.9 },
+];
+```
+
+## When to use it
+
+Use it for scores that come from a sample: a survey, a test or a benchmark. Each has a range that the true value is probably in. A bar chart of the same scores would suggest a clear first and second place. Here you can see when the ranges overlap and the order isn’t settled.
+
+## Reading it
+
+Point at a row and its range runs down the whole chart. Rows whose ranges touch it stay lit, and the others step back. Above, Harvest scored highest, but House and Midnight could still be ahead of it.
+
+> Overlapping ranges mean these numbers don’t settle the order. They don’t prove that two scores are the same.
+
+## Data
+
+`low` and `high` are the ends of a 95% range, which you work out beforehand. The dots are drawn as a bell curve that fits it. A row with no range gets a line and no cloud, and a row with no score is left out.
+
+## Looks
+
+| Look | What it draws | Good for |
+| --- | --- | --- |
+| `cloud` | Dots, large where the true value is likely. It is the default | Showing that a range isn’t equally likely all the way along |
+| `range` | A line from one end to the other | Many rows, or a plainer page |
+
+## Good to know
+
+- Rows are sorted by score, highest first. For times, costs and error rates, set `better="lower"`.
+- The axis fits the data and need not start at 0. Set `min` and `max` to widen it.
+- `yScale="log"` suits values that run from minutes to days. If any score, `low` or `min` is 0 or less, the axis goes back to a plain one.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `x` (required) | `key \| (row, index) => string \| number` |  | Each row's name. Names identify rows from one order to the next, so they must be unique. |
+| `y` (required) | `key \| (row, index) => number \| null \| undefined` |  | Each row's score. Rows are sorted by it. |
+| `low` (required) | `key \| (row, index) => number \| null \| undefined` |  | The low end of the score's 95% range. |
+| `high` (required) | `key \| (row, index) => number \| null \| undefined` |  | The high end. |
+| `better` | `'higher' \| 'lower'` | higher | 'lower' puts the smallest first, for times, costs and error rates. |
+| `variant` | `'cloud' \| 'range'` | cloud | How the range is drawn. |
+| `yScale` | `'linear' \| 'log'` | linear | 'log' for values that span several sizes, such as minutes to days. Every value must be above 0. |
+| `min` | `number` | fits the data | The axis starts here, or lower if the data does. |
+| `max` | `number` | fits the data | The axis goes at least this high. |
+
+It also takes the [shared props](/docs/charts/props) and the [selection props](/docs/charts/props#selection).
+
+# Matrix
+
+Several measures of several things. Press a column to rank by it.
+
+## Example
+
+```tsx
+import { MatrixChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
+
+export default function Reviews() {
+  return (
+    <MatrixChart
+      data={cafes}
+      x="cafe"
+      y={['coffee', 'food', 'seats', 'service']}
+      names={{ coffee: 'Coffee', food: 'Food', seats: 'Seats', service: 'Service' }}
+      min={40}
+      max={100}
+      title="Customer reviews"
+      caption="Out of 100. Press a column to rank by it"
+    />
+  );
+}
+
+const cafes = [
+  { cafe: 'Station', coffee: 82, food: 64, seats: 41, service: 77 },
+  { cafe: 'Market', coffee: 88, food: 71, seats: 58, service: 69 },
+  { cafe: 'Harbour', coffee: 74, food: 85, seats: 90, service: 72 },
+  { cafe: 'Library', coffee: 69, food: 52, seats: 95, service: 84 },
+];
+```
+
+## When to use it
+
+Use it to compare several things on several measures at once: cafés by review, or phones by feature. The best in each column is underlined. For one thing on its own, use a [radar](/docs/charts/radar). For one measure, use [ranked bars](/docs/charts/ranked).
+
+## Rank by a column
+
+Press a column’s name and the rows move into order by it. Press it again to go back to the order of your data. `defaultSort` starts with one, and `sort` with `onSortChange` controls it.
+
+## One scale for all columns
+
+Every column shares the same `min` and `max`, so the measures need the same unit, such as scores out of 100. If one column is a price and another a rating, turn them into scores first. Raising `min` makes close values easier to tell apart, as with 40 above.
+
+For a column where less is better, name it in `lower`. Its dots then grow as the value falls, and the lowest is the best.
+
+```tsx
+<MatrixChart
+  data={shops}
+  x="shop"
+  y={['rating', 'complaints']}
+  lower={['complaints']}
+  max={100}
+  title="Shops"
+/>
+```
+
+## Count tries
+
+With `variant="counted"`, a cell has one block for each try and fills the ones that passed. `of` says how many tries there were, and the header adds them all up. The values have to be whole numbers. Others are rounded.
+
+```tsx
+import { MatrixChart } from '@unlocalhosted/dither-charts';
+
+export default function Practice() {
+  return (
+    <MatrixChart
+      data={baristas}
+      x="name"
+      y={['art', 'shot', 'speed']}
+      names={{ art: 'Latte art', shot: 'Espresso', speed: 'Under 3 min' }}
+      variant="counted"
+      of={5}
+      title="Five tries at each"
+      palette="ember"
+    />
+  );
+}
+
+const baristas = [
+  { name: 'Asha', art: 5, shot: 5, speed: 3 },
+  { name: 'Tom', art: 2, shot: 4, speed: 5 },
+  { name: 'Mei', art: 4, shot: 5, speed: 4 },
+];
+```
+
+## Good to know
+
+- A selection is one cell, written as `row/column`: `Harbour/seats`. The column is the key from `y`.
+- `ChartPlot` has no grid here, and `axes={false}` hides the column names.
+- A column is at least 46 pixels wide. When they don’t fit, the chart scrolls sideways.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `x` (required) | `key \| (row, index) => string \| number` |  | Each row's name. Names identify rows from one order to the next, so they must be unique. |
+| `y` (required) | `key[]` |  | The keys that hold each column's value, from left to right. |
+| `names` | `{ [key]: string }` | the keys | What to call each column. The default is its key. |
+| `variant` | `'halftone' \| 'counted'` | halftone | How a value is drawn. |
+| `of` | `number` | 1 | How many tries each value is out of, for `counted`. |
+| `min` | `number` | 0 | The value of the emptiest patch. |
+| `max` | `number` | the largest value | The value of the fullest patch. Not used by `counted`, which goes by `of`. |
+| `lower` | `string[]` |  | Columns where less is better, such as cost. |
+| `sort` | `string \| null` |  | The column rows are ranked by. Pass it with `onSortChange` to control it. |
+| `defaultSort` | `string \| null` | null | The column the rows start ranked by. |
+| `onSortChange` | `(key: string \| null) => void` |  | Called when a column’s name is pressed. |
+| `selected` | `string \| null` | null | The selected cell, as `row/column`. |
+| `defaultSelected` | `string \| null` | null | The cell that starts selected. |
+
+It also takes the [shared props](/docs/charts/props), and `onSelectedChange` and `onActiveChange` from the [selection props](/docs/charts/props#selection).
+
+# Forecast chart
+
+Known days, then a cloud of dust that is dense where a value is likely.
+
+## Example
+
+```tsx
+import { ForecastChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
+
+export default function Members() {
+  return (
+    <ForecastChart
+      data={days}
+      x="date"
+      y="members"
+      unit="members"
+      title="Loyalty card"
+      defaultLimit={1000}
+      limitLabel="goal"
+    />
+  );
+}
+
+// Made-up members for 70 days, one row for each day: more join on weekdays.
+let members = 412;
+const days = Array.from({ length: 70 }, (_, i) => {
+  const date = new Date(2026, 9, 12 + i);
+  members += (date.getDay() % 6 === 0 ? 1 : 4) + ((i * 29) % 11) - 4;
+  return { date, members };
+});
+```
+
+## When to use it
+
+Use it for a number that grows day by day toward something: storage toward its limit, members toward a goal. The known days are filled in. After them comes dust, dense where a value is likely and thin where it isn’t. It has no edge, because a guess doesn’t have one.
+
+## Dragging and pointing
+
+- Drag the day back to see what the forecast said then. A thin line shows what really happened.
+- Drag the limit up or down to see the date move.
+- Point at a day to read it. A known day shows its value. A day ahead shows a range and the chance that it’s past the limit.
+
+## How the forecast is made
+
+It takes the average daily change over the last 28 known days, weekdays and weekends apart, and carries it on. How much the days jumped around sets how wide the dust spreads, and it gets wider the further ahead it looks. In statistics this is a random walk with drift.
+
+The headline names the day by which there is an even chance of having reached the limit. “Most likely between” runs from a 1 in 10 chance to 9 in 10. The range on a single day holds 8 in 10 of the outcomes the forecast expects.
+
+> It knows only the numbers you give it. It can’t see a season, a holiday or a launch coming.
+
+## Data
+
+- One row for each day, in order and with no gaps. Rows are counted from the first date, so a missing day moves all the later ones.
+- Each day needs a number. TypeScript refuses `null`, and in plain JavaScript it is drawn as 0.
+- Two days are enough to draw it, and two weeks to say much. The day can be dragged back as far as the 15th row, so with 15 rows or fewer it stays where it is.
+- With fewer than two days it says “A forecast needs at least two days.” unless you set `empty`.
+
+## Control the day and the limit
+
+`defaultLimit` sets where the limit starts and lets people drag it. `limit` alone fixes it in place. `limit` with `onLimitChange` puts it in your state. `from` works the same way. With no limit at all, the headline says where the number is likely to end up.
+
+```tsx
+import { useState } from 'react';
+import { ForecastChart } from '@unlocalhosted/dither-charts';
+
+export default function Storage() {
+  const [limit, setLimit] = useState(350);
+  const [from, setFrom] = useState('2026-11-20');
+  return (
+    <>
+      <ForecastChart
+        data={days}
+        x="date"
+        y="gb"
+        unit="GB"
+        title="Photo storage"
+        limit={limit}
+        onLimitChange={setLimit}
+        from={from}
+        onFromChange={setFrom}
+        horizon={45}
+        height={220}
+        palette="iris"
+      />
+      <p>
+        Forecast from {from}, with a limit of {limit} GB.
+      </p>
+    </>
+  );
+}
+
+let used = 118;
+const days = Array.from({ length: 60 }, (_, i) => {
+  const date = new Date(2026, 9, 12 + i);
+  used += ((i * 17) % 9) * 0.6;
+  return { date, gb: Number(used.toFixed(1)) };
+});
+```
+
+## Looks
+
+`variant` changes how the known days are drawn. The dust stays the same.
+
+| Look | What it draws | Good for |
+| --- | --- | --- |
+| `halftone` | Dots under the line that shrink toward the axis | Most charts. It is the default |
+| `counted` | One layer for each unit, with every tenth one bright | Whole numbers that people count |
+| `window` | The area opens onto one picture | A chart that is also the picture on the page |
+| `shaded` | A plain mark in the chosen material | When the drawing should stay quiet |
+
+## Good to know
+
+- The limit is something the value rises to. It doesn’t work for a number that falls to a limit.
+- The headline is in English. Pass `caption` to write your own.
+- Forecast values are rounded to three figures before `format` gets them.
+- It has no selection and no `onActiveChange`.
+- A server sends the known days without the dust, which is drawn in the browser.
+
+## Props
+
+| Prop | Type | Default | What it does |
+| --- | --- | --- | --- |
+| `data` (required) | `row[]` |  | One row per day, in order, with no gaps. At least two weeks of days. |
+| `x` (required) | `key \| (row, index) => string \| number \| Date` |  | Each day: a Date, a timestamp or 'YYYY-MM-DD'. |
+| `y` (required) | `key \| (row, index) => number` |  | Each day's value. |
+| `horizon` | `number` | 75 | Days to forecast past the last row. |
+| `limit` | `number` |  | A value the forecast may reach. Pass it with `onLimitChange` to control it, or alone to fix it. Leave both limits out for a forecast without one. |
+| `defaultLimit` | `number` |  | Where the limit starts, before anyone drags it. |
+| `onLimitChange` | `(limit: number) => void` |  | Called while the limit is dragged. |
+| `limitLabel` | `string` | limit | What the limit is, on its tag: "500 GB limit". |
+| `from` | `string` | the last day | The day to forecast from, as 'YYYY-MM-DD'. The default is the last. |
+| `defaultFrom` | `string` |  | The day it starts from, before anyone drags it. |
+| `onFromChange` | `(day: string, row) => void` |  | Called with the day as `YYYY-MM-DD` and its row, while it is dragged. |
+| `variant` | `'halftone' \| 'counted' \| 'window' \| 'shaded'` | halftone | How the known days are drawn. `shaded` is the plain material. |
+| `picture` | `Picture` | a sunrise | What shows through a `window`. See [your own picture](/docs/charts/looks#picture). |
+| `height` | `number` | 280 | The plot's height in px. |
+
+It also takes the [shared props](/docs/charts/props). It has no selection props.

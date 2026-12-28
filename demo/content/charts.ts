@@ -1,4 +1,3 @@
-import live from './live.json';
 
 /** The Charts page's words and code, read by the page, its share data and its copy for readers without JavaScript. */
 export type ChartEntry = { id: 'forecast' | 'bar' | 'line' | 'ranked' | 'donut' | 'calendar' | 'stacked' | 'scatter' | 'radar' | 'gauge' | 'interval' | 'frontier' | 'matrix' | 'multiline' | 'tries'; name: string; component: string; text: string; props: string; data?: string };
@@ -26,9 +25,7 @@ const whole = new Set<ChartEntry['id']>(['stacked', 'scatter', 'radar', 'gauge',
 export const chartMaterials = ['dither', 'pixel', 'gooey', 'solid'] as const;
 export type ChartMaterial = (typeof chartMaterials)[number];
 export const chartsIntro = 'Forecast, bar, stacked bar, line, scatter, ranked bar, donut, radar, gauge and calendar charts as React components, with charts for comparing models. Each one comes in dither, pixel, gooey and solid.';
-/** Until the package is on npm, the site serves the same file, and npm installs it from there under its own name. */
-export const chartFile = '/unlocalhosted-dither-charts-0.1.0.tgz';
-export const chartInstall = live.chartsOnNpm ? 'npm install @unlocalhosted/dither-charts' : `npm install https://dithered.dev${chartFile}`;
+export const chartInstall = 'npm install @unlocalhosted/dither-charts';
 /** The import a chart needs for a material, and the material's value. */
 export function chartCode(chart: ChartEntry, material: ChartMaterial, palette: string, variants: Partial<Record<ChartEntry['id'], string | undefined>> = {}) {
   const chosen = variants[chart.id] ?? '', variant = ['halftone', 'raised', 'stacked', 'cloud', 'frontier'].includes(chosen) ? '' : chosen;

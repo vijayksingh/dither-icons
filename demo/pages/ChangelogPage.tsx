@@ -50,6 +50,7 @@ function Entry({ release }: { release: Release }) {
     </header>
     <div>
       <p className="changelog-summary">{release.summary}</p>
+      {id === 'icons-0.3.1' && <Link className="changelog-more" href="/docs/charts">Read the chart docs<Glyph name="arrow" size={14} /></Link>}
       {id === 'icons-0.3.0' && <Materials motion={motion} />}
       {id === 'charts-0.1.0' && <><div className="changelog-chart"><Suspense fallback={null}><ChangelogChart /></Suspense></div><Link className="changelog-more" href="/charts">See the charts<Glyph name="arrow" size={14} /></Link></>}
       {release.breaking && <section className="changelog-breaking"><h3><DitherIcon name="warning" size={20} texture="soft" animate={false} />Before you update</h3><Lines items={release.breaking} /></section>}

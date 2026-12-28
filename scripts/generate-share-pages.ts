@@ -21,7 +21,8 @@ for (const page of sharePages) {
 // With a 404.html Pages answers 404 for an address without a page, and no longer the homepage. The app still starts there.
 const lost = injectSocial(template,{...sharePages[0],title:`Page not found | ${siteName}`,description:'No page exists at this address.'},origin).replace(/\s*<link rel="canonical"[^>]*>/,'').replace('</head>','<meta name="robots" content="noindex" /></head>');
 writeFileSync(new URL('404.html',root),lost);
-writeFileSync(new URL('_redirects',root),'/docs/ai /ai 301\n');
+// The last line: for a few hours the charts were installed from a file on this site, and a lockfile may still point at it.
+writeFileSync(new URL('_redirects',root),'/docs/ai /ai 301\n/unlocalhosted-dither-charts-0.1.0.tgz https://registry.npmjs.org/@unlocalhosted/dither-charts/-/dither-charts-0.1.0.tgz 302\n');
 console.log(`Generated ${sharePages.length} crawler-readable HTML entries for ${origin}.`);
 
 // The day a page's own words last changed. The live site publishes a fingerprint and a date for each page, and every

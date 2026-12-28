@@ -1,3 +1,4 @@
+import { chartDocs } from './chart-docs';
 import { chartCode, chartInstall, charts } from './charts';
 import { definitions } from '../../src';
 import { installCommand } from '../model';
@@ -7,8 +8,14 @@ export type Block =
   | { type: 'list'; items: string[] }
   | { type: 'table'; columns: string[]; rows: string[][] }
   | { type: 'image'; src: string; alt: string; caption: string }
-  | { type: 'demo'; kind: 'textures' | 'button' | 'replay' };
-export type Doc = { slug: string; title: string; description: string; eyebrow: string; sections: { id: string; title: string; blocks: Block[] }[] };
+  | { type: 'demo'; kind: 'textures' | 'button' | 'replay' }
+  /** A file in demo/chart-examples, run on the page with its own source under it. */
+  | { type: 'example'; file: string; controls?: ExampleControls }
+  /** A table from chart-props.json. The types have no defaults, so they are given here, with words for props the types say nothing about. */
+  | { type: 'props'; of: string; defaults: Record<string, string>; notes: Record<string, string> };
+/** What can be changed under an example: its looks, its color, and its material by the ending of the export's name ('Bars' for pixelBars, '' for pixel). */
+export type ExampleControls = { variants?: string[]; material: string; palette: string };
+export type Doc = { slug: string; title: string; description: string; eyebrow?: string; sections: { id: string; title: string; blocks: Block[] }[] };
 export const basicExample = `import { DownloadIcon } from '@unlocalhosted/dither-icons';
 
 <button className="di-trigger" aria-label="Download file">
@@ -29,6 +36,7 @@ export function ReplayExample() {
 export const docs: Doc[] = [
   { slug: '', title: 'Using Dither Icons', eyebrow: 'INTRODUCTION', description: 'Install an icon, choose a material, and configure playback.', sections: [
     { id: 'the-library', title: 'The library', blocks: [
+      { type: 'note', text: 'These pages are about the icons. For charts, start at [Using Dither Charts](/docs/charts).' },
       { type: 'text', text: `Dither Icons includes ${definitions.length} original SVG icons with individual animations. Each comes in color, soft, dither, and solid. The dither texture sits inside the vector shape and moves with it. Soft is a simpler drawing for small sizes, in light lines over a pale tint.` },
       { type: 'image', src: '/reference/textures.svg', alt: 'The same Download icon in color, soft, dither and solid.', caption: 'The Download icon in color, soft, dither, and solid.' },
     ] },
@@ -57,7 +65,7 @@ export const docs: Doc[] = [
       { type: 'text', text: 'Add di-trigger to the parent button to make its entire hit area respond. Keep your real onClick action on that button. Playing a preview does not perform a download or change application state.' },
     ] },
     { id: 'charts', title: 'Install Dither Charts', blocks: [
-      { type: 'text', text: 'Charts are a separate package. Import its stylesheet once, then pass your data to a chart. The Charts page has code for each chart, material and color.' },
+      { type: 'text', text: 'Charts are a separate package. Import its stylesheet once, then pass your data to a chart. [Using Dither Charts](/docs/charts) goes on from here, and the [Charts page](/charts) has code for each chart, material and color.' },
       { type: 'code', language: 'sh', title: 'Terminal', value: chartInstall },
       { type: 'code', language: 'tsx', title: 'Forecast.tsx', value: chartCode(charts[0], 'dither', 'tide') },
     ] },
@@ -142,4 +150,10 @@ export const docs: Doc[] = [
   ] },
 ];
 export const docPath = (slug: string) => slug ? `/docs/${slug}` : '/docs';
-export const docLabel = (doc: Doc) => ({ '': 'Introduction', installation: 'Installation', react: 'React API', motion: 'Motion', accessibility: 'Accessibility', svg: 'SVG export' }[doc.slug] ?? doc.title);
+const labels: Record<string, string> = { '': 'Introduction', installation: 'Installation', react: 'React API', motion: 'Motion', accessibility: 'Accessibility', svg: 'SVG export', ...Object.fromEntries(chartDocs.map(doc => [doc.slug, doc.label])) };
+/** What a page is called in the menu, beside the others in its group. */
+export const docLabel = (doc: { slug: string; title: string }) => labels[doc.slug] ?? doc.title;
+/** What a page is called by itself, in a search or a list of all pages: "Selection" alone could be about anything. */
+export const docName = (doc: { slug: string; title: string }) => doc.slug.startsWith('charts') ? doc.title : docLabel(doc);
+/** The menu of the docs. */
+export const docGroups: { title: string; docs: { slug: string; title: string; description: string }[] }[] = [{ title: 'Icons', docs }, ...(['Charts', 'Chart types'] as const).map(title => ({ title, docs: chartDocs.filter(doc => doc.group === title) }))];

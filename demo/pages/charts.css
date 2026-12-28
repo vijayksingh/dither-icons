@@ -42,6 +42,8 @@
 .chart-actions :is(.copy-button, .shuffle-button) { width: 36px; height: 36px; }
 [data-chart-card]:is(:hover, :focus-within) .chart-actions { opacity: 1; }
 @media (hover: none) { .chart-actions { opacity: 1; } }
+.chart-actions .chart-docs { position: relative; width: 36px; height: 36px; }
+.chart-docs:is(:hover, :focus-visible) .tooltip { opacity: 1; }
 .chart-weeks { display: flex; gap: 2px; }
 .chart-weeks .icon-button { width: 36px; height: 36px; }
 .chart-weeks .icon-button:disabled { opacity: .35; }

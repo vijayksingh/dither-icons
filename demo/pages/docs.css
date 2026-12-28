@@ -1,0 +1,50 @@
+/* The docs: words with code and links in them, running examples and lists of props. The frames are the ones the guides already use. */
+.guide-article :is(p, li, td, dd) code { padding: 1px 5px; border-radius: 5px; background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--text); font: .92em 'IBM Plex Mono', monospace; overflow-wrap: anywhere; }
+.guide-article :is(p, li, td) a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.guide-article :is(p, li, td) a:hover { text-decoration-color: currentColor; }
+.guide-table-wrap td:first-child { min-width: 128px; }
+.guide-table-wrap td:first-child code { white-space: nowrap; }
+
+/* An example: the chart, what can be changed about it, and the file it comes from. */
+.chart-example { --page-ground: var(--stage); --page-ink: var(--text); --dc-font-display: 'Geist Pixel Square', ui-monospace, monospace; margin: 21px 0; }
+.chart-example .dc { --dc-font-num: 'IBM Plex Mono', monospace; }
+.chart-example-card { padding: 7px; border: 1px solid color-mix(in srgb, var(--line) 75%, transparent); border-radius: 20px; background: var(--stage); }
+.chart-example-stage { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; padding: 26px 22px; border: 1px solid color-mix(in srgb, var(--text) 3%, transparent); border-radius: 13px; color: var(--text); }
+.chart-example-stage > button { justify-self: start; min-height: 36px; padding: 0 14px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface-raised); font-size: 12px; }
+.chart-example-stage > button:hover { background: var(--selected); }
+.guide-article .chart-example-stage > p { margin: 0; font-size: 13px; line-height: 1.6; }
+.chart-example-stage .two-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 34px; }
+.chart-example-stage .four-columns { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px 22px; }
+.chart-example-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 7px 0 0; }
+.chart-example-controls .chart-palette { margin-left: auto; }
+.chart-example .guide-code { margin: 8px 0 0; }
+.chart-example .guide-code pre { max-height: 430px; }
+.chart-example-loading { display: grid; place-items: center; min-height: 340px; margin: 21px 0; border-radius: 20px; background: var(--stage); color: var(--quiet); font-size: 12px; }
+
+/* A chart's own words keep the package's type: the guide's rules for headings and paragraphs would reach them. */
+.guide-article .dc-title { margin: 0 0 4px; font-size: 15px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
+.guide-article .dc-caption { margin: 0; color: var(--dc-label); font: 12px/1.2 var(--dc-font-num); }
+.guide-article .dc-note { margin: 6px 0 0; color: var(--dc-label); font: 11px/1.5 var(--dc-font-num); }
+.guide-article .dc-key { margin: 4px 0 0; color: inherit; font: 11px var(--dc-font-num); }
+.guide-article [data-chart=forecast] .dc-title { color: var(--dc-label); font-size: 13px; font-weight: 500; }
+.guide-article [data-chart=forecast] .dc-caption { color: inherit; font-family: inherit; }
+
+/* Props: the name on the left; its type, its default and what it does on the right. Nothing scrolls sideways. */
+.props-list { margin: 22px 0; border-top: 1px solid var(--line); }
+.props-list > div { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 6px 20px; padding: 14px 2px; border-bottom: 1px solid var(--line); }
+.props-list dt > code { color: var(--text); font: 550 12.5px/1.6 'IBM Plex Mono', monospace; }
+.props-list dt small { display: block; margin-top: 2px; color: var(--quiet); font-size: 11px; }
+.props-list dd { margin: 0; min-width: 0; font-size: 12px; line-height: 1.7; color: var(--muted); }
+.guide-article .props-list dd > code { padding: 0; background: none; color: var(--muted); font-size: 12px; }
+.prop-default { margin-left: 14px; color: var(--quiet); white-space: nowrap; }
+.guide-article .props-list p { margin: 3px 0 0; color: var(--text); font-size: 13px; line-height: 1.7; }
+
+@media (max-width: 600px) {
+  .chart-example-stage { padding: 20px 13px; }
+  .chart-example-stage .two-columns { grid-template-columns: minmax(0, 1fr); }
+  .chart-example-stage .four-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chart-example-controls .segmented { width: 100%; }
+  .chart-example-controls .segmented button { flex: 1; padding-inline: 4px; }
+  .props-list > div { grid-template-columns: minmax(0, 1fr); }
+  .props-list dt { display: flex; align-items: baseline; gap: 10px; }
+}

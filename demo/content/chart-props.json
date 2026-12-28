@@ -1,0 +1,855 @@
+{
+ "version": "0.1.0",
+ "tables": {
+  "ChartProps": [
+   {
+    "name": "data",
+    "type": "row[]",
+    "required": true,
+    "text": ""
+   },
+   {
+    "name": "title",
+    "type": "string",
+    "required": false,
+    "text": "The chart's heading and its name for screen readers. Without it, pass `aria-label` or a `ChartTitle`."
+   },
+   {
+    "name": "caption",
+    "type": "ReactNode",
+    "required": false,
+    "text": "A line under the title."
+   },
+   {
+    "name": "unit",
+    "type": "string",
+    "required": false,
+    "text": "What the values count, such as \"lessons\"."
+   },
+   {
+    "name": "format",
+    "type": "(value: number) => string",
+    "required": false,
+    "text": "Writes a value: `(v) => '$' + v`. The default follows `locale`."
+   },
+   {
+    "name": "locale",
+    "type": "string",
+    "required": false,
+    "text": "For numbers and dates."
+   },
+   {
+    "name": "appearance",
+    "type": "'inherit' | 'light' | 'dark'",
+    "required": false,
+    "text": "Which kind of page the chart is on. 'inherit' works it out from the text color."
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "required": false,
+    "text": "A palette's name, or five hex colors from darkest to lightest: one set, or `{light, dark}`."
+   },
+   {
+    "name": "selectedPalette",
+    "type": "Palette",
+    "required": false,
+    "text": "The palette of what is selected. The default contrasts with `palette`."
+   },
+   {
+    "name": "material",
+    "type": "Material",
+    "required": false,
+    "text": ""
+   },
+   {
+    "name": "motion",
+    "type": "'auto' | 'full' | 'reduced'",
+    "required": false,
+    "text": "'auto' follows the visitor's reduced-motion setting."
+   },
+   {
+    "name": "loading",
+    "type": "boolean",
+    "required": false,
+    "text": "Shows a placeholder where the plot will be."
+   },
+   {
+    "name": "empty",
+    "type": "ReactNode",
+    "required": false,
+    "text": "Shown in place of the plot when there is nothing to draw."
+   },
+   {
+    "name": "children",
+    "type": "ReactNode",
+    "required": false,
+    "text": "Replaces the layout: any of the Chart parts, and anything else between them."
+   }
+  ],
+  "SelectionProps": [
+   {
+    "name": "selected",
+    "type": "string | null",
+    "required": false,
+    "text": "The selected row’s key. Pass it with `onSelectedChange` to control the selection."
+   },
+   {
+    "name": "defaultSelected",
+    "type": "string | null",
+    "required": false,
+    "text": ""
+   },
+   {
+    "name": "onSelectedChange",
+    "type": "(key: string | null, row) => void",
+    "required": false,
+    "text": ""
+   },
+   {
+    "name": "onActiveChange",
+    "type": "(key: string | null, row) => void",
+    "required": false,
+    "text": "The row under the pointer or the keyboard."
+   }
+  ],
+  "BarChartProps": [
+   {
+    "name": "x",
+    "type": "key | (row, index) => string | number",
+    "required": true,
+    "text": "Each bar's name. Names are the selection's keys, so they should be unique."
+   },
+   {
+    "name": "y",
+    "type": "key | (row, index) => number | null | undefined",
+    "required": true,
+    "text": "Each bar's value."
+   },
+   {
+    "name": "tickLabel",
+    "type": "(row, index) => string",
+    "required": false,
+    "text": "A short name for the axis. The full one is still read out."
+   },
+   {
+    "name": "variant",
+    "type": "'halftone' | 'counted' | 'window' | 'shaded'",
+    "required": false,
+    "text": "How values are drawn. `counted` suits whole numbers; `shaded` is the plain material."
+   },
+   {
+    "name": "picture",
+    "type": "Picture",
+    "required": false,
+    "text": "The picture behind a `window`: brightness 0..1 at (u, v), both 0..1 from the top left. Define it outside your component."
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "text": "The plot's height in px."
+   },
+   {
+    "name": "max",
+    "type": "number",
+    "required": false,
+    "text": "The least the value axis reaches."
+   }
+  ],
+  "LineChartProps": [
+   {
+    "name": "x",
+    "type": "key | (row, index) => string | number",
+    "required": true,
+    "text": "Each point's name. Names are the selection's keys, so they should be unique."
+   },
+   {
+    "name": "y",
+    "type": "key | (row, index) => number | null | undefined",
+    "required": true,
+    "text": "Each point's value."
+   },
+   {
+    "name": "tickLabel",
+    "type": "(row, index) => string",
+    "required": false,
+    "text": "A short name for the axis. The full one is still read out."
+   },
+   {
+    "name": "variant",
+    "type": "'halftone' | 'counted' | 'window' | 'shaded'",
+    "required": false,
+    "text": "How the area is drawn. `counted` suits whole numbers; `shaded` is the plain material."
+   },
+   {
+    "name": "picture",
+    "type": "Picture",
+    "required": false,
+    "text": "The picture behind a `window`: brightness 0..1 at (u, v), both 0..1 from the top left. Define it outside your component."
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "text": "The plot's height in px."
+   },
+   {
+    "name": "max",
+    "type": "number",
+    "required": false,
+    "text": "The least the value axis reaches."
+   }
+  ],
+  "MultiLineChartProps": [
+   {
+    "name": "x",
+    "type": "key | (row, index) => string | number",
+    "required": true,
+    "text": "Each point's name on the horizontal axis. The selection's keys are `series/name`."
+   },
+   {
+    "name": "y",
+    "type": "key[]",
+    "required": true,
+    "text": "The keys that hold each series' value. A missing value leaves a gap."
+   },
+   {
+    "name": "names",
+    "type": "{ [key]: string }",
+    "required": false,
+    "text": "What to call each series. The default is its key."
+   },
+   {
+    "name": "palettes",
+    "type": "Palette[]",
+    "required": false,
+    "text": "One palette per series. Overrides `palette`."
+   },
+   {
+    "name": "tickLabel",
+    "type": "(row, index) => string",
+    "required": false,
+    "text": "A short name for the axis. The full one is still read out."
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "text": "The plot's height in px."
+   },
+   {
+    "name": "max",
+    "type": "number",
+    "required": false,
+    "text": "The least the value axis reaches."
+   }
+  ],
+  "RankedChartProps": [
+   {
+    "name": "x",
+    "type": "key | (row, index) => string | number",
+    "required": true,
+    "text": "Each row's name. Names identify rows from one order to the next, so they must be unique."
+   },
+   {
+    "name": "y",
+    "type": "key | (row, index) => number | null | undefined",
+    "required": true,
+    "text": "Each row's value. Rows are sorted by it, largest first, and rows with no value go last."
+   },
+   {
+    "name": "variant",
+    "type": "'halftone' | 'counted' | 'window' | 'shaded'",
+    "required": false,
+    "text": "How bars are drawn. `counted` suits whole numbers; `shaded` is the plain material."
+   },
+   {
+    "name": "picture",
+    "type": "Picture",
+    "required": false,
+    "text": "The picture behind the rows of a `window`: brightness 0..1 at (u, v), both 0..1 from the top left. Define it outside your component."
+   },
+   {
+    "name": "max",
+    "type": "number",
+    "required": false,
+    "text": "The least the value axis reaches."
+   }
+  ],
+  "StackedChartProps": [
+   {
+    "name": "x",
+    "type": "key | (row, index) => string | number",
+    "required": true,
+    "text": "Each bar's name. Names are the selection's keys, so they should be unique."
+   },
+   {
+    "name": "y",
+    "type": "key[]",
+    "required": true,
+    "text": "The keys that hold each series' value, from the axis up."
+   },
+   {
+    "name": "names",
+    "type": "{ [key]: string }",
+    "required": false,
+    "text": "What to call each series. The default is its key."
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "required": false,
+    "text": "The first series' palette. The others follow in an order that keeps neighbours apart."
+   },
+   {
+    "name": "palettes",
+    "type": "Palette[]",
+    "required": false,
+    "text": "One palette per series. Overrides `palette`."
+   },
+   {
+    "name": "variant",
+    "type": "'stacked' | 'grouped' | 'share'",
+    "required": false,
+    "text": ""
+   },
+   {
+    "name": "series",
+    "type": "string | null",
+    "required": false,
+    "text": "The series moved down to the axis. Pass it with `onSeriesChange` to control it."
+   },
+   {
+    "name": "defaultSeries",
+    "type": "string | null",
+    "required": false,
+    "text": ""
+   },
+   {
+    "name": "onSeriesChange",
+    "type": "(key: string | null) => void",
+    "required": false,
+    "text": ""
+   },
+   {
+    "name": "tickLabel",
+    "type": "(row, index) => string",
+    "required": false,
+    "text": "A short name for the axis. The full one is still read out."
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "text": "The plot's height in px."
+   },
+   {
+    "name": "max",
+    "type": "number",
+    "required": false,
+    "text": "The least the value axis reaches. Not used by `share`."
+   }
+  ],
+  "DonutChartProps": [
+   {
+    "name": "x",
+    "type": "key | (row, index) => string | number",
+    "required": true,
+    "text": "Each segment's name. Names are the selection's keys, so they should be unique."
+   },
+   {
+    "name": "y",
+    "type": "key | (row, index) => number | null | undefined",
+    "required": true,
+    "text": "Each segment's value. Negative values count as 0. Sort the data largest first for the easiest reading."
+   },
+   {
+    "name": "variant",
+    "type": "'flat' | 'raised' | 'stepped' | 'textured'",
+    "required": false,
+    "text": "How segments are told apart, and their shape."
+   },
+   {
+    "name": "palette",
+    "type": "Palette",
+    "required": false,
+    "text": "The first segment's palette, or the only one when textured. The others follow in an order that keeps neighbours apart."
+   },
+   {
+    "name": "palettes",
+    "type": "Palette[]",
+    "required": false,
+    "text": "One palette per segment, in the order of the data. Overrides `palette`; not used when textured."
+   }
+  ],
+  "ScatterChartProps": [
+   {
+    "name": "x",
+    "type": "key | (row, index) => number | null | undefined",
+    "required": true,
+    "text": "The number that places a point from left to right."
+   },
+   {
+    "name": "y",
+    "type": "key | (row, index) => number | null | undefined",
+    "required": true,
+    "text": "The number that places a point from bottom to top."
+   },
+   {
+    "name": "name",
+    "type": "key | (row, index) => string | number",
+    "required": true,
+    "text": "Each point's name. Names are the selection's keys, so they should be unique."
+   },
+   {
+    "name": "group",
+    "type": "key | (row, index) => string | number",
+    "required": false,
+    "text": "Which group a point belongs to. Each group has a palette of its own."
+   },
+   {
+    "name": "palettes",
+    "type": "Palette[]",
+    "required": false,
+    "text": "One palette per group, in the order the groups first appear."
+   },
+   {
+    "name": "variant",
+    "type": "'cloud' | 'points' | 'frontier'",
+    "required": false,
+    "text": "The default is `frontier` when there is a `better`, and `cloud` when there isn't."
+   },
+   {
+    "name": "better",
+    "type": "{ x: 'higher' | 'lower'; y: 'higher' | 'lower' }",
+    "required": false,
+    "text": "Which way is better on each axis, such as `{x: 'lower', y: 'higher'}` for cost and score."
+   },
+   {
+    "name": "xScale",
+    "type": "'linear' | 'log'",
+    "required": false,
+    "text": "'log' for an `x` that spans several sizes, such as prices from 0.1 to 100. Every `x` must be above 0."
+   },
+   {
+    "name": "xUnit",
+    "type": "string",
+    "required": false,
+    "text": "What `x` counts. `unit` is for `y`."
+   },
+   {
+    "name": "xFormat",
+    "type": "(value: number) => string",
+    "required": false,
+    "text": "Writes an `x` value. The default follows `locale`."
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "text": "The plot's height in px."
+   }
+  ],
+  "RadarChartProps": [
+   {
+    "name": "x",
+    "type": "key | (row, index) => string | number",
+    "required": true,
+    "text": "Each spoke's name. Names are the selection's keys, so they should be unique. A radar needs three or more."
+   },
+   {
+    "name": "y",
+    "type": "key | (row, index) => number | null | undefined",
+    "required": true,
+    "text": "Each spoke's value."
+   },
+   {
+    "name": "against",
+    "type": "key | (row, index) => number | null | undefined",
+    "required": false,
+    "text": "A second value for each spoke, drawn as an outline to compare with."
+   },
+   {
+    "name": "againstName",
+    "type": "string",
+    "required": false,
+    "text": "What the outline is, such as \"Last month\"."
+   },
+   {
+    "name": "variant",
+    "type": "'halftone' | 'counted'",
+    "required": false,
+    "text": "How the shape is filled. `counted` suits whole numbers."
+   },
+   {
+    "name": "max",
+    "type": "number",
+    "required": false,
+    "text": "The least the scale reaches."
+   }
+  ],
+  "GaugeChartProps": [
+   {
+    "name": "value",
+    "type": "number | null | undefined",
+    "required": true,
+    "text": "Null when it isn't known, which is not the same as 0."
+   },
+   {
+    "name": "min",
+    "type": "number",
+    "required": false,
+    "text": ""
+   },
+   {
+    "name": "max",
+    "type": "number",
+    "required": false,
+    "text": ""
+   },
+   {
+    "name": "target",
+    "type": "number",
+    "required": false,
+    "text": "A value to reach, marked on the arc."
+   },
+   {
+    "name": "targetName",
+    "type": "string",
+    "required": false,
+    "text": "What the target is."
+   },
+   {
+    "name": "variant",
+    "type": "'halftone' | 'ticks'",
+    "required": false,
+    "text": ""
+   }
+  ],
+  "CalendarChartProps": [
+   {
+    "name": "x",
+    "type": "key | (row, index) => string | number | Date",
+    "required": true,
+    "text": "Each day: a Date, a timestamp or 'YYYY-MM-DD'. One row per day. The selection's keys are 'YYYY-MM-DD'."
+   },
+   {
+    "name": "y",
+    "type": "key | (row, index) => number | null | undefined",
+    "required": true,
+    "text": "Each day's value."
+   },
+   {
+    "name": "max",
+    "type": "number",
+    "required": false,
+    "text": "The value the scale tops out at. The default is the data's largest."
+   }
+  ],
+  "IntervalChartProps": [
+   {
+    "name": "x",
+    "type": "key | (row, index) => string | number",
+    "required": true,
+    "text": "Each row's name. Names identify rows from one order to the next, so they must be unique."
+   },
+   {
+    "name": "y",
+    "type": "key | (row, index) => number | null | undefined",
+    "required": true,
+    "text": "Each row's score. Rows are sorted by it."
+   },
+   {
+    "name": "low",
+    "type": "key | (row, index) => number | null | undefined",
+    "required": true,
+    "text": "The low end of the score's 95% range."
+   },
+   {
+    "name": "high",
+    "type": "key | (row, index) => number | null | undefined",
+    "required": true,
+    "text": "The high end."
+   },
+   {
+    "name": "better",
+    "type": "'higher' | 'lower'",
+    "required": false,
+    "text": "'lower' puts the smallest first, for times, costs and error rates."
+   },
+   {
+    "name": "variant",
+    "type": "'cloud' | 'range'",
+    "required": false,
+    "text": ""
+   },
+   {
+    "name": "yScale",
+    "type": "'linear' | 'log'",
+    "required": false,
+    "text": "'log' for values that span several sizes, such as minutes to days. Every value must be above 0."
+   },
+   {
+    "name": "min",
+    "type": "number",
+    "required": false,
+    "text": "The most the value axis starts at. The default fits the data."
+   },
+   {
+    "name": "max",
+    "type": "number",
+    "required": false,
+    "text": "The least it reaches."
+   }
+  ],
+  "MatrixChartProps": [
+   {
+    "name": "x",
+    "type": "key | (row, index) => string | number",
+    "required": true,
+    "text": "Each row's name. Names identify rows from one order to the next, so they must be unique."
+   },
+   {
+    "name": "y",
+    "type": "key[]",
+    "required": true,
+    "text": "The keys that hold each column's value, from left to right."
+   },
+   {
+    "name": "names",
+    "type": "{ [key]: string }",
+    "required": false,
+    "text": "What to call each column. The default is its key."
+   },
+   {
+    "name": "variant",
+    "type": "'halftone' | 'counted'",
+    "required": false,
+    "text": ""
+   },
+   {
+    "name": "of",
+    "type": "number",
+    "required": false,
+    "text": "How many tries each value is out of, for `counted`."
+   },
+   {
+    "name": "min",
+    "type": "number",
+    "required": false,
+    "text": "The value of the emptiest patch."
+   },
+   {
+    "name": "max",
+    "type": "number",
+    "required": false,
+    "text": "The value of the fullest. The default is the data's largest, or `of`."
+   },
+   {
+    "name": "lower",
+    "type": "string[]",
+    "required": false,
+    "text": "Columns where less is better, such as cost."
+   },
+   {
+    "name": "sort",
+    "type": "string | null",
+    "required": false,
+    "text": "The column rows are ranked by. Pass it with `onSortChange` to control it."
+   },
+   {
+    "name": "defaultSort",
+    "type": "string | null",
+    "required": false,
+    "text": ""
+   },
+   {
+    "name": "onSortChange",
+    "type": "(key: string | null) => void",
+    "required": false,
+    "text": ""
+   },
+   {
+    "name": "selected",
+    "type": "string | null",
+    "required": false,
+    "text": "The selected cell, as `row/column`."
+   },
+   {
+    "name": "defaultSelected",
+    "type": "string | null",
+    "required": false,
+    "text": ""
+   }
+  ],
+  "ForecastChartProps": [
+   {
+    "name": "data",
+    "type": "row[]",
+    "required": true,
+    "text": "One row per day, in order, with no gaps. At least two weeks of days."
+   },
+   {
+    "name": "x",
+    "type": "key | (row, index) => string | number | Date",
+    "required": true,
+    "text": "Each day: a Date, a timestamp or 'YYYY-MM-DD'."
+   },
+   {
+    "name": "y",
+    "type": "key | (row, index) => number",
+    "required": true,
+    "text": "Each day's value."
+   },
+   {
+    "name": "horizon",
+    "type": "number",
+    "required": false,
+    "text": "Days to forecast past the last row."
+   },
+   {
+    "name": "limit",
+    "type": "number",
+    "required": false,
+    "text": "A value the forecast may reach. Pass it with `onLimitChange` to control it, or alone to fix it. Leave both limits out for a forecast without one."
+   },
+   {
+    "name": "defaultLimit",
+    "type": "number",
+    "required": false,
+    "text": ""
+   },
+   {
+    "name": "onLimitChange",
+    "type": "(limit: number) => void",
+    "required": false,
+    "text": ""
+   },
+   {
+    "name": "limitLabel",
+    "type": "string",
+    "required": false,
+    "text": "What the limit is, on its tag: \"500 GB limit\"."
+   },
+   {
+    "name": "from",
+    "type": "string",
+    "required": false,
+    "text": "The day to forecast from, as 'YYYY-MM-DD'. The default is the last."
+   },
+   {
+    "name": "defaultFrom",
+    "type": "string",
+    "required": false,
+    "text": ""
+   },
+   {
+    "name": "onFromChange",
+    "type": "(day: string, row) => void",
+    "required": false,
+    "text": ""
+   },
+   {
+    "name": "variant",
+    "type": "'halftone' | 'counted' | 'window' | 'shaded'",
+    "required": false,
+    "text": "How the known days are drawn. `shaded` is the plain material."
+   },
+   {
+    "name": "picture",
+    "type": "Picture",
+    "required": false,
+    "text": "The picture behind a `window`: brightness 0..1 at (u, v), both 0..1 from the top left. Define it outside your component."
+   },
+   {
+    "name": "height",
+    "type": "number",
+    "required": false,
+    "text": "The plot's height in px."
+   }
+  ],
+  "ChartTitleProps": [
+   {
+    "name": "asChild",
+    "type": "boolean",
+    "required": false,
+    "text": "Use the child element instead of an `<h2>`, for another heading level: `<ChartTitle asChild><h3 /></ChartTitle>`."
+   }
+  ],
+  "ChartPlotProps": [
+   {
+    "name": "grid",
+    "type": "boolean",
+    "required": false,
+    "text": "Lines at each step of the value axis."
+   },
+   {
+    "name": "axes",
+    "type": "boolean",
+    "required": false,
+    "text": "Labels along the axes."
+   }
+  ],
+  "ChartReferenceProps": [
+   {
+    "name": "value",
+    "type": "number",
+    "required": true,
+    "text": ""
+   },
+   {
+    "name": "children",
+    "type": "ReactNode",
+    "required": false,
+    "text": "A short label at the line's end."
+   }
+  ],
+  "ChartDefsProps": [
+   {
+    "name": "materials",
+    "type": "Material[]",
+    "required": true,
+    "text": ""
+   },
+   {
+    "name": "palettes",
+    "type": "Palette[]",
+    "required": true,
+    "text": "The palettes your charts use. Their selection colors are included."
+   },
+   {
+    "name": "children",
+    "type": "ReactNode",
+    "required": false,
+    "text": ""
+   }
+  ],
+  "GooeyOptions": [
+   {
+    "name": "slosh",
+    "type": "boolean",
+    "required": false,
+    "text": "The surface sloshes while the level moves."
+   },
+   {
+    "name": "melt",
+    "type": "boolean",
+    "required": false,
+    "text": "Selection runs between columns as a goo blob."
+   },
+   {
+    "name": "hover",
+    "type": "boolean",
+    "required": false,
+    "text": "Hover lifts the liquid toward the light."
+   },
+   {
+    "name": "tune",
+    "type": "{ [setting]: number }",
+    "required": false,
+    "text": "Override tuning values (DialKit)."
+   }
+  ]
+ }
+}

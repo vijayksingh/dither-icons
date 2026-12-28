@@ -4,8 +4,10 @@ import { BOOKS, COFFEE, COSTS, CUPS, HORIZONS, LENGTHS, MINUTES, PLAYS, RELIABIL
 import '@unlocalhosted/dither-charts/styles.css';
 import './charts.css';
 import { chartCode, chartInstall, chartMaterials, charts, type ChartEntry, type ChartMaterial } from '../content/charts';
+import { chartDocPath } from '../content/chart-docs';
 import { CodeBlock } from '../PageParts';
 import { PaletteMenu } from '../PaletteMenu';
+import { Link } from '../routing';
 import { useSite } from '../settings';
 import { CopyButton, Glyph, ShuffleButton } from '../ui';
 
@@ -83,13 +85,14 @@ export default function ChartsPage() {
         <div className="chart-stage">{example.chart({ ...(look.variant && { variant: look.variant }), material: materials[look.material], palette: look.palette, motion: motion ? 'auto' : 'reduced' })}</div>
         <div className="chart-actions">
           {example.onStep && <Steps at={example.at!} name={entry.name} onStep={example.onStep} />}
+          <Link className="icon-button chart-docs" href={chartDocPath(entry.component)} aria-label={`${entry.name} docs`}><Glyph name="page" size={16} /><span className="tooltip">Docs</span></Link>
           {!example.fixed && <ShuffleButton label={`Shuffle the ${entry.name.toLowerCase()} chart’s look`} onShuffle={() => setChanged(all => ({ ...all, [index]: shuffled(example.id, all[index] ?? look) }))} />}
           <CopyButton compact value={chartCode(entry, look.material, look.palette, { [entry.id]: look.variant })} label={`Copy ${entry.name.toLowerCase()} chart React`} onError={() => { setCodeFor(entry); setCopyFailed(true); document.getElementById('charts-code')?.scrollIntoView({ block: 'center' }); }} />
         </div>
       </article></Fragment>; })}</div>
       <p className="charts-sources">Published results, read 27 December 2026: <a href="https://metr.org/time-horizons/">METR</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>), <a href="https://artificialanalysis.ai/agents/coding-agents">Artificial Analysis</a> and <a href="https://hal.cs.princeton.edu/reliability/">Princeton HAL</a>.</p>
       <section className="charts-code" aria-labelledby="charts-code">
-        <div className="charts-code-intro"><h2 id="charts-code">Add a chart<br />{' '}to your project.</h2><a className="button subtle" href="https://github.com/vijayksingh/dither-charts#readme" target="_blank" rel="noopener noreferrer">Read the props<Glyph name="arrow" size={15} /></a></div>
+        <div className="charts-code-intro"><h2 id="charts-code">Add a chart<br />{' '}to your project.</h2><Link className="button subtle" href={chartDocPath(codeFor.component)}>{codeFor.name} docs<Glyph name="arrow" size={15} /></Link></div>
         <div className="charts-code-blocks">
           <CodeBlock value={chartInstall} title="Install" language="sh" />
           <div className="segmented" role="group" aria-label="Chart to show code for">{charts.map(chart => <button key={chart.id} aria-pressed={chart === codeFor} onClick={() => setCodeFor(chart)}>{chart.name}</button>)}</div>

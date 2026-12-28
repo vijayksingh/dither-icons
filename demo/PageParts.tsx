@@ -4,7 +4,7 @@ import { hasPalettes, labelFor, palettes, textures } from './model';
 import { findSections, iconSections } from './content/icon-sections';
 import { PaletteMenu } from './PaletteMenu';
 import './pages/charts.css';
-import { docs, docLabel, docPath } from './content/docs';
+import { docGroups, docLabel, docPath } from './content/docs';
 import { showComponents } from './content/kit';
 import { Link, useRouter } from './routing';
 import { Select } from './Select';
@@ -25,12 +25,15 @@ export function DirectoryLayout({ children, icons = false }: { children: ReactNo
   }, [route.path]);
   return <div className="directory-layout">
     <label className="mobile-page-picker"><span>Browse pages</span><select aria-label="Browse pages" value={route.path} onChange={event => navigate(event.target.value)}>
-      <optgroup label="Guides">{docs.map(doc => <option key={doc.slug} value={docPath(doc.slug)}>{docLabel(doc)}</option>)}<option value="/ai">For AI agents</option><option value="/icons">All icons</option><option value="/charts">Charts</option>{showComponents && <option value="/components">Components</option>}<option value="/motion">Motion studio</option><option value="/studio">Scene studio</option><option value="/changelog">Changelog</option></optgroup>
+      {docGroups.map(group => <optgroup key={group.title} label={group.title}>{group.docs.map(doc => <option key={doc.slug} value={docPath(doc.slug)}>{docLabel(doc)}</option>)}</optgroup>)}
+      <optgroup label="More"><option value="/ai">For AI agents</option><option value="/icons">All icons</option><option value="/charts">Charts</option>{showComponents && <option value="/components">Components</option>}<option value="/motion">Motion studio</option><option value="/studio">Scene studio</option><option value="/changelog">Changelog</option></optgroup>
       {icons && iconSections.map(section => <optgroup key={section.id} label={section.title}>{section.icons.map(icon => <option key={icon.name} value={`/icons/${icon.name}`}>{labelFor(icon.name)}</option>)}</optgroup>)}
     </select><Glyph name="chevron" size={16} /></label>
     <aside className="directory-sidebar" ref={sidebar} aria-label={icons ? 'Browse the library' : 'Documentation navigation'}>
-      {!icons ? <><span className="sidebar-heading">Getting started</span>
-      <nav>{docs.map(doc => <Link key={doc.slug} href={docPath(doc.slug)} aria-current={route.path === docPath(doc.slug) ? 'page' : undefined}>{docLabel(doc)}</Link>)}<Link href="/ai" aria-current={route.path === '/ai' ? 'page' : undefined}>For AI agents<small>↗</small></Link><Link href="/icons">Icons<small>↗</small></Link><Link href="/charts">Charts<small>↗</small></Link>{showComponents && <Link href="/components">Components<small>↗</small></Link>}<Link href="/changelog">Changelog<small>↗</small></Link></nav></> : <>
+      {!icons ? <>{docGroups.map(group => <Fragment key={group.title}><span className="sidebar-heading">{group.title}</span>
+      <nav aria-label={group.title}>{group.docs.map(doc => <Link key={doc.slug} href={docPath(doc.slug)} aria-current={route.path === docPath(doc.slug) ? 'page' : undefined}>{docLabel(doc)}</Link>)}</nav></Fragment>)}
+      <span className="sidebar-heading">More</span>
+      <nav aria-label="More"><Link href="/ai" aria-current={route.path === '/ai' ? 'page' : undefined}>For AI agents<small>↗</small></Link><Link href="/icons">Icons<small>↗</small></Link><Link href="/charts">Charts<small>↗</small></Link>{showComponents && <Link href="/components">Components<small>↗</small></Link>}<Link href="/changelog">Changelog<small>↗</small></Link></nav></> : <>
         <label className="sidebar-search"><Glyph name="search" size={13} /><input aria-label="Filter icon navigation" placeholder="Find an icon…" value={query} onChange={event => setQuery(event.target.value)} /></label>
         <nav className="icon-directory" aria-label="Icons">{found.map(section => <Fragment key={section.id}><Link className="sidebar-section" href={`/icons#${section.id}`}>{section.title}<small>{section.icons.length}</small></Link>{section.icons.map(icon => <Link href={`/icons/${icon.name}`} key={icon.name} aria-current={route.path === `/icons/${icon.name}` ? 'page' : undefined}><span>{labelFor(icon.name)}</span></Link>)}</Fragment>)}{!found.length && <p className="sidebar-empty">No matching icons.</p>}</nav>
       </>}

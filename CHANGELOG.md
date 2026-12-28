@@ -2,6 +2,17 @@
 
 What changed in Dither Icons, Dither Charts and this site, newest first. The same list, with the new icons drawn, is at [dithered.dev/changelog](https://dithered.dev/changelog). It is written in `demo/content/changelog.ts`.
 
+## 0.3.1 (2026-12-28)
+
+Docs for the charts on dithered.dev. The icons are the same as in 0.3.0.
+
+### On dithered.dev
+
+- Docs for Dither Charts: a guide in eight parts, and a page for each of the 13 charts.
+- The examples in the docs are live. Change a chart’s look, material or palette and the code beside it changes too.
+- Every chart’s page lists its props, its arrow keys and its limits.
+- The charts install from npm with `npm install @unlocalhosted/dither-charts`.
+
 ## 0.3.0 (2026-12-27)
 
 209 new icons, two materials in color, and a site that covers charts and scenes too.

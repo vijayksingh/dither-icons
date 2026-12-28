@@ -1,6 +1,3 @@
-import { chartFile } from './charts';
-import live from './live.json';
-
 /** What changed in every release. The Changelog page, its copy for readers without JavaScript and CHANGELOG.md all come from this. */
 export type Release = {
   kit: 'Icons' | 'Charts';
@@ -21,6 +18,17 @@ export type Release = {
 export const changelogIntro = 'What changed in Dither Icons, Dither Charts and this site, newest first.';
 
 export const releases: Release[] = [
+  {
+    kit: 'Icons', version: '0.3.1', date: '2026-12-28',
+    summary: 'Docs for the charts on dithered.dev. The icons are the same as in 0.3.0.',
+    changes: [],
+    site: [
+      'Docs for Dither Charts: a guide in eight parts, and a page for each of the 13 charts.',
+      'The examples in the docs are live. Change a chart’s look, material or palette and the code beside it changes too.',
+      'Every chart’s page lists its props, its arrow keys and its limits.',
+      'The charts install from npm with `npm install @unlocalhosted/dither-charts`.',
+    ],
+  },
   {
     kit: 'Icons', version: '0.3.0', date: '2026-12-27',
     summary: '209 new icons, two materials in color, and a site that covers charts and scenes too.',
@@ -131,11 +139,8 @@ export const releaseId = (release: Release) => `${release.kit.toLowerCase()}-${r
 export const releaseDate = (release: Release) => new Date(`${release.date}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const repos = { Icons: 'dither-icons', Charts: 'dither-charts' } as const;
 export const packageOf = (release: Release) => `@unlocalhosted/${repos[release.kit]}`;
-/** Where to get it and where its code is. The charts link to a file and to the repository until they are on npm. */
-export const releaseLinks = (release: Release) => release.kit === 'Charts' && !live.chartsOnNpm ? [
-  { label: 'Download', href: chartFile },
-  { label: 'GitHub', href: 'https://github.com/vijayksingh/dither-charts' },
-] : [
+/** Where to get it and where its code is. */
+export const releaseLinks = (release: Release) => [
   { label: 'npm', href: `https://www.npmjs.com/package/${packageOf(release)}/v/${release.version}` },
   { label: 'GitHub', href: `https://github.com/vijayksingh/${repos[release.kit]}/tree/v${release.version}` },
 ];

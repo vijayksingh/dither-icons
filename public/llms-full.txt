@@ -36,6 +36,8 @@ Install an icon, choose a material, and configure playback.
 
 ## The library
 
+> These pages are about the icons. For charts, start at [Using Dither Charts](/docs/charts).
+
 Dither Icons includes 298 original SVG icons with individual animations. Each comes in color, soft, dither, and solid. The dither texture sits inside the vector shape and moves with it. Soft is a simpler drawing for small sizes, in light lines over a pale tint.
 
 ![The same Download icon in color, soft, dither and solid.](/reference/textures.svg)
@@ -102,10 +104,10 @@ Add di-trigger to the parent button to make its entire hit area respond. Keep yo
 
 ## Install Dither Charts
 
-Charts are a separate package. Import its stylesheet once, then pass your data to a chart. The Charts page has code for each chart, material and color.
+Charts are a separate package. Import its stylesheet once, then pass your data to a chart. [Using Dither Charts](/docs/charts) goes on from here, and the [Charts page](/charts) has code for each chart, material and color.
 
 ```sh
-npm install https://dithered.dev/unlocalhosted-dither-charts-0.1.0.tgz
+npm install @unlocalhosted/dither-charts
 ```
 
 ```tsx

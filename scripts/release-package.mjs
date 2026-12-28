@@ -59,7 +59,7 @@ if (command === 'validate') {
   // The version endpoint can become available before the package metadata used
   // by npm install. Wait for both the version and latest in that public index.
   let manifest;
-  for (let attempt = 0; attempt < 36; attempt++) {
+  for (let attempt = 0; attempt < 84; attempt++) {
     manifest = await registry();
     published = manifest?.versions?.[pkg.version];
     if (published && manifest['dist-tags']?.latest === pkg.version) break;

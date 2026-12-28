@@ -4,10 +4,31 @@
 
 ## Dither Charts
 
-Forecast, bar, stacked bar, line, scatter, ranked bar, donut, radar, gauge and calendar charts as React components, with charts for comparing models. Each one comes in dither, pixel, gooey and solid. Install with `npm install https://dithered.dev/unlocalhosted-dither-charts-0.1.0.tgz`.
+Forecast, bar, stacked bar, line, scatter, ranked bar, donut, radar, gauge and calendar charts as React components, with charts for comparing models. Each one comes in dither, pixel, gooey and solid. Install with `npm install @unlocalhosted/dither-charts`.
 
+- [Every page of the chart docs in one file](/llms-charts.txt)
 - [Charts page](/charts): every chart, material and color, with code to copy.
-- [Props and styling](https://github.com/vijayksingh/dither-charts#readme)
+- [Using Dither Charts](/docs/charts.md): Install the package, draw your first chart, and choose the right one for your question.
+- [Data and values](/docs/charts/data.md): Rows and keys, missing values, units and formats, dates, and what to show before the data arrives.
+- [Titles and layout](/docs/charts/layout.md): The words around a chart, its size, a line at a goal, and how to put the parts in your own order.
+- [Looks and materials](/docs/charts/looks.md): Dither, pixel, gooey or solid, and the different ways each chart can draw a value.
+- [Color and CSS](/docs/charts/color.md): Palettes, your own colors, light and dark pages, and the CSS hooks.
+- [Selection and events](/docs/charts/selection.md): Know what someone picked or is pointing at, and link two charts together.
+- [Keyboard, screen readers and motion](/docs/charts/accessibility.md): The keys for every chart, what a screen reader hears, and what happens with reduced motion.
+- [Shared props](/docs/charts/props.md): The props every chart takes, the selection props, and the props of the parts.
+- [Bar chart](/docs/charts/bar.md): One bar for each value, to compare amounts side by side.
+- [Line chart](/docs/charts/line.md): One series over time, with the area under it drawn. A missing value leaves a gap.
+- [Several lines](/docs/charts/several-lines.md): One line for each series, named at its end.
+- [Ranked bars](/docs/charts/ranked.md): Rows sorted by value, longest first. They move to new places when the order changes.
+- [Stacked bars](/docs/charts/stacked.md): Several values for each name: on top of each other, side by side, or as shares of 100%.
+- [Donut chart](/docs/charts/donut.md): What one total is made of, with a list of the parts beside the ring.
+- [Scatter chart](/docs/charts/scatter.md): Two numbers for each point, where they crowd together, and which points nothing beats.
+- [Radar chart](/docs/charts/radar.md): Several values of one thing, each on its own spoke, with an outline to compare with.
+- [Gauge](/docs/charts/gauge.md): One value between two ends, with a mark at the target.
+- [Calendar](/docs/charts/calendar.md): One tile for each day, with weeks as columns.
+- [Intervals](/docs/charts/intervals.md): A score for each name inside its 95% range, so close scores aren’t read as a ranking.
+- [Matrix](/docs/charts/matrix.md): Several measures of several things. Press a column to rank by it.
+- [Forecast chart](/docs/charts/forecast.md): Known days, then a cloud of dust that is dense where a value is likely.
 
 ## Scenes
 
@@ -41,4 +62,4 @@ Forecast, bar, stacked bar, line, scatter, ranked bar, donut, radar, gauge and c
 
 ### Installation status
 
-Version 0.3.0. Install with `npm install @unlocalhosted/dither-icons`.
+Version 0.3.1. Install with `npm install @unlocalhosted/dither-icons`.

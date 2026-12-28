@@ -1,14 +1,15 @@
 import { useState } from 'react';
 import { DitherIcon } from '../src';
 import { filterIcons, labelFor } from './model';
-import { docs, docLabel, docPath } from './content/docs';
+import { chartDocs } from './content/chart-docs';
+import { docs, docName, docPath } from './content/docs';
 import { showComponents } from './content/kit';
 import { Link } from './routing';
 import { Glyph, Modal } from './ui';
 export default function SearchDialog({ onClose }: { onClose: () => void }) {
   const [query, setQuery] = useState('');
   const words = query.trim().toLowerCase().split(/\s+/);
-  const pages = [...docs.map(doc => ({ title: docLabel(doc), href: docPath(doc.slug), description: doc.description })), { title: 'All icons', href: '/icons', description: 'Every icon by section: agents, models, companies, interface and more' }, { title: 'For AI agents', href: '/ai', description: 'Agent guide, llms.txt, manifest, prompts and visual references' }, { title: 'Charts', href: '/charts', description: 'Bar, line, scatter, donut and model comparison charts in dither, pixel, gooey and solid' }, ...(showComponents ? [{ title: 'Components', href: '/components', description: 'Live agent runs, progress bar, spinner, loading placeholder and dithered images' }] : []), { title: 'Motion studio', href: '/motion', description: 'Replay, inspect, and compare individual icon gestures' }, { title: 'Scene studio', href: '/studio', description: 'Edit dithered scenes, drag them on the stage, and copy the React code' }, { title: 'Changelog', href: '/changelog', description: 'New versions, releases and what changed in the icons, the charts and this site' }].filter(page => words.every(word => `${page.title} ${page.description}`.toLowerCase().includes(word))).slice(0, 4);
+  const pages = [...docs.map(doc => ({ title: docName(doc), href: docPath(doc.slug), description: doc.description })), { title: 'All icons', href: '/icons', description: 'Every icon by section: agents, models, companies, interface and more' }, { title: 'For AI agents', href: '/ai', description: 'Agent guide, llms.txt, manifest, prompts and visual references' }, { title: 'Charts', href: '/charts', description: 'Bar, line, scatter, donut and model comparison charts in dither, pixel, gooey and solid' }, ...chartDocs.map(doc => ({ title: docName(doc), href: docPath(doc.slug), description: `${doc.description} ${doc.component ?? 'charts docs guide'}` })), ...(showComponents ? [{ title: 'Components', href: '/components', description: 'Live agent runs, progress bar, spinner, loading placeholder and dithered images' }] : []), { title: 'Motion studio', href: '/motion', description: 'Replay, inspect, and compare individual icon gestures' }, { title: 'Scene studio', href: '/studio', description: 'Edit dithered scenes, drag them on the stage, and copy the React code' }, { title: 'Changelog', href: '/changelog', description: 'New versions, releases and what changed in the icons, the charts and this site' }].filter(page => words.every(word => `${page.title} ${page.description}`.toLowerCase().includes(word))).slice(0, 6);
   const icons = filterIcons(query, 'All icons').slice(0, 7);
   return <Modal titleId="search-title" onClose={onClose} className="search-modal" autoFocusClose={false}>
     <h2 id="search-title" className="sr-only">Search the library</h2>

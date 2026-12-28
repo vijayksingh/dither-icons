@@ -3,7 +3,6 @@ dist/
 site-dist/
 *.tgz
 public/*.tgz
-!public/unlocalhosted-dither-charts-*.tgz
 release/
 gap-report/
 public/og/

@@ -26,10 +26,10 @@ Add di-trigger to the parent button to make its entire hit area respond. Keep yo
 
 ## Install Dither Charts
 
-Charts are a separate package. Import its stylesheet once, then pass your data to a chart. The Charts page has code for each chart, material and color.
+Charts are a separate package. Import its stylesheet once, then pass your data to a chart. [Using Dither Charts](/docs/charts) goes on from here, and the [Charts page](/charts) has code for each chart, material and color.
 
 ```sh
-npm install https://dithered.dev/unlocalhosted-dither-charts-0.1.0.tgz
+npm install @unlocalhosted/dither-charts
 ```
 
 ```tsx

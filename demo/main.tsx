@@ -7,7 +7,7 @@ import GitHubStars from './GitHubStars';
 import SocialLinks from './SocialLinks';
 import { Link, Router, useRouter } from './routing';
 import { SiteProvider, useSite } from './settings';
-import { docs, docPath } from './content/docs';
+import { docGroups, docPath } from './content/docs';
 import { sharePages } from './content/social';
 import { showComponents, siteName } from './content/kit';
 import { Glyph, TIMING } from './ui';
@@ -45,7 +45,7 @@ function App() {
   const mobileMenu = useRef<HTMLDetailsElement>(null);
   const iconName = route.path.startsWith('/icons/') ? route.path.slice('/icons/'.length) : undefined;
   const icon = definitions.find(item => item.name === iconName);
-  const doc = docs.find(item => docPath(item.slug) === route.path);
+  const doc = docGroups.flatMap(group => group.docs).find(item => docPath(item.slug) === route.path);
   // the title the page arrived with, so a search engine that runs the app reads the same one
   const pageTitle = sharePages.find(page => page.path === route.path)?.title ?? `Page not found | ${siteName}`;
   useEffect(() => {
@@ -63,7 +63,7 @@ function App() {
   }, []);
   const links = [{ href: '/icons', label: 'Icons', active: route.path === '/icons' || !!icon }, { href: '/charts', label: 'Charts', active: route.path === '/charts' }, ...(ComponentsPage ? [{ href: '/components', label: 'Components', active: route.path === '/components' }] : []), { href: '/motion', label: 'Motion', active: route.path === '/motion' }, { href: '/studio', label: 'Scenes', active: route.path === '/studio' }, { href: '/docs', label: 'Docs', active: !!doc }, { href: '/ai', label: 'For AI', active: route.path === '/ai' }];
   // Each half of the site leads to its own package.
-  const install = route.path === '/charts' ? '/charts#charts-code' : ComponentsPage && route.path === '/components' ? '/components#components-code' : '/docs/installation';
+  const install = route.path === '/charts' || doc?.slug.startsWith('charts') ? '/docs/charts#install' : ComponentsPage && route.path === '/components' ? '/components#components-code' : '/docs/installation';
   // The Scene studio is a full-screen editor: no site header or footer, and no
   // page-arrival transform, which would become its fixed-position container.
   if (route.path === '/studio') return <PageBoundary key={route.path}><Suspense fallback={<div className="page-loading" role="status"><span />Loading page…</div>}><StudioPage /></Suspense></PageBoundary>;

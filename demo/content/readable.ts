@@ -2,7 +2,11 @@
 // read a page but don't run it. Everything comes from the same data the app draws from. The app replaces it.
 import { definitions, studies } from '../../src';
 import { agentContract } from './agent';
-import { docs, docLabel, docPath, type Block } from './docs';
+import { readFileSync } from 'node:fs';
+import { allDocs } from './all-docs';
+import { propRows } from './chart-props';
+import { docName, docPath, type Block } from './docs';
+import { exampleCode } from './example-code';
 import { collection, componentName, installCommand, labelFor } from '../model';
 import { groupOf, iconSections, iconsInOrder, sectionOf } from './icon-sections';
 import type { SharePage } from './social';
@@ -17,16 +21,20 @@ const code = (value: string) => `<pre><code>${escape(value)}</code></pre>`;
 const list = (items: string[]) => `<ul>${items.map(item => `<li>${item}</li>`).join('')}</ul>`;
 /** Text with names of props between backticks. */
 const lines = (items: string[]) => list(items.map(item => escape(item).replace(/`([^`]+)`/g, '<code>$1</code>')));
+/** The same for the docs, which have [links](/docs) too. */
+const marked = (value: string) => escape(value).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
 const link = (href: string, text: string) => `<a href="${escape(href)}">${escape(text)}</a>`;
 
 function block(item: Block): string {
   switch (item.type) {
-    case 'text': case 'note': return p(item.text);
+    case 'text': case 'note': return `<p>${marked(item.text)}</p>`;
     case 'code': return code(item.value);
-    case 'list': return list(item.items.map(escape));
-    case 'table': return `<table><thead><tr>${item.columns.map(cell => `<th>${escape(cell)}</th>`).join('')}</tr></thead><tbody>${item.rows.map(row => `<tr>${row.map(cell => `<td>${escape(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    case 'list': return list(item.items.map(marked));
+    case 'table': return `<table><thead><tr>${item.columns.map(cell => `<th>${escape(cell)}</th>`).join('')}</tr></thead><tbody>${item.rows.map(row => `<tr>${row.map(cell => `<td>${marked(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     case 'image': return `<figure><img src="${escape(item.src)}" alt="${escape(item.alt)}" /><figcaption>${escape(item.caption)}</figcaption></figure>`;
     case 'demo': return '';
+    case 'example': return code(exampleCode(readFileSync(new URL(`../chart-examples/${item.file}.tsx`, import.meta.url), 'utf8')));
+    case 'props': return `<dl>${propRows(item).map(row => `<dt><code>${row.name}</code>${row.required ? ' (required)' : ''}</dt><dd><code>${escape(row.type)}</code>${row.default ? ` Default: ${escape(row.default)}.` : ''} ${marked(row.text)}</dd>`).join('')}</dl>`;
   }
 }
 const iconLine = (name: string) => `${link(`/icons/${name}`, labelFor(name))}: ${escape(studies[name].caption)}`;
@@ -51,7 +59,7 @@ function agentBody(): string { // the contract is Markdown with headings, lists,
 
 /** The page's own words, without the links around it: a page is dated by these. */
 export function ownWords(page: SharePage): string {
-  const doc = docs.find(item => docPath(item.slug) === page.path);
+  const doc = allDocs.find(item => docPath(item.slug) === page.path);
   const body = page.path.startsWith('/icons/') ? iconBody(page.path.slice(7))
     : doc ? doc.sections.map(section => `<h2 id="${escape(section.id)}">${escape(section.title)}</h2>${section.blocks.map(block).join('')}`).join('')
     : page.path === '/charts' ? code(chartInstall) + charts.map(chart => `<h2>${escape(chart.name)}</h2>${p(chart.text)}${code(chartCode(chart, 'dither', 'tide'))}`).join('')
@@ -64,6 +72,6 @@ export function ownWords(page: SharePage): string {
 }
 
 export function readable(page: SharePage): string {
-  const around = [link('/', siteName), link('/icons', 'All icons'), link('/charts', 'Charts'), ...(showComponents ? [link('/components', 'Components')] : []), link('/motion', 'Motion Studio'), link('/ai', 'For coding agents'), link('/changelog', 'Changelog'), ...docs.map(doc => link(docPath(doc.slug), docLabel(doc)))];
+  const around = [link('/', siteName), link('/icons', 'All icons'), link('/charts', 'Charts'), ...(showComponents ? [link('/components', 'Components')] : []), link('/motion', 'Motion Studio'), link('/ai', 'For coding agents'), link('/changelog', 'Changelog'), ...allDocs.map(doc => link(docPath(doc.slug), docName(doc)))];
   return `<div style="max-width:44rem;margin:0 auto;padding:5rem 1.5rem 4rem;line-height:1.6"><main>${ownWords(page)}</main><nav aria-label="${siteName}">${list(around)}</nav></div>`;
 }

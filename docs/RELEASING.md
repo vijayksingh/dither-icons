@@ -18,15 +18,15 @@ The build job checks that the tag matches both package versions and that its com
 
 The built tarball, website archive, package integrity, version, and source SHA are passed between jobs as a single GitHub Actions artifact. Publish uses that tarball with npm OIDC. It checks the public registry integrity and `latest`, then repeats the consumer test against the exact published version.
 
-Registry publication can precede availability in the metadata used by `npm install`. The publish job waits up to three minutes for that public metadata and `latest` before checking the consumer. A successful publish response alone is insufficient.
+Registry publication can precede availability in the metadata used by `npm install`. The publish job waits up to seven minutes for that public metadata and `latest` (0.3.0 took longer than the three it used to wait) before checking the consumer. A successful publish response alone is insufficient.
 
 Only after npm passes does deployment upload the prepared website to Cloudflare Pages `dither-icons`, branch `main`. The public `/release.json` identifies its package version, commit, and tarball integrity. The final check uses normal DNS and HTTPS, verifies that source SHA, page metadata, sharing PNGs, scripts/styles, and crawler files. A GitHub Release with package artifacts is created after those checks succeed.
 
 ## What is on the site
 
-The site builds with [Dither Charts](https://github.com/vijayksingh/dither-charts) from the package file in `public/`, and serves that file, because the charts aren't on npm yet. When they are: set `chartsOnNpm` to `true` in `demo/content/live.json`, run `npm install -D @unlocalhosted/dither-charts@^0.1.0`, and delete the file.
+The site builds with [Dither Charts](https://github.com/vijayksingh/dither-charts) from npm. When a new version of the charts is out, update the dependency and run `npm run generate:docs`: the prop tables in the chart docs are read from the installed package's types, and the script stops if the docs name a prop that is gone or leave a new one undescribed. The defaults, the keys and the limits are written by hand in `demo/content/chart-docs-pages.ts`, so check those against the new version. The examples are files in `demo/chart-examples`.
 
-The same `live.json` says whether the Components section is served. When it says `false`, there is no page, menu entry, sharing picture or registry file for it, and `npm run generate:registry` deletes the ones left from an earlier build.
+`demo/content/live.json` says whether the Components section is served. When it says `false`, there is no page, menu entry, sharing picture or registry file for it, and `npm run generate:registry` deletes the ones left from an earlier build.
 
 The sharing pictures in `public/og` are made by `npm run generate:social` before the tests and again by the build. They aren't in git.
 

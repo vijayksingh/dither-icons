@@ -4,6 +4,8 @@ Install an icon, choose a material, and configure playback.
 
 ## The library
 
+> These pages are about the icons. For charts, start at [Using Dither Charts](/docs/charts).
+
 Dither Icons includes 298 original SVG icons with individual animations. Each comes in color, soft, dither, and solid. The dither texture sits inside the vector shape and moves with it. Soft is a simpler drawing for small sizes, in light lines over a pale tint.
 
 ![The same Download icon in color, soft, dither and solid.](/reference/textures.svg)

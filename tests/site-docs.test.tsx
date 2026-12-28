@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { renderToStaticMarkup } from 'react-dom/server';
 import * as library from '../src';
-import { docs } from '../demo/content/docs';
+import { allDocs } from '../demo/content/all-docs';
 import { agentPrompt } from '../demo/content/agent';
 import { canonicalPath } from '../demo/routing';
 import { sharePages } from '../demo/content/social';
@@ -32,8 +32,8 @@ test('agent manifest resolves every exported icon and its actual motion', () => 
 
 test('every downloadable guide contains the published sections and working local references', () => {
   const index = read('public/llms.txt');
-  const full = read('public/llms-full.txt');
-  for (const doc of docs) {
+  const full = read('public/llms-full.txt') + read('public/llms-charts.txt');
+  for (const doc of allDocs) {
     const path = `/docs/${doc.slug || 'introduction'}.md`;
     const markdown = read(`public${path}`);
     assert.ok(index.includes(path), `${path} is discoverable`);

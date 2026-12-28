@@ -3,6 +3,7 @@ import { docs, docLabel, docPath } from './docs';
 import { iconSections } from './icon-sections';
 import { labelFor } from '../model';
 import { chartCount, chartsIntro } from './charts';
+import { chartDocs } from './chart-docs';
 import { componentsIntro } from './components';
 import { changelogIntro } from './changelog';
 import { kitDescription, kitHeading, kitTitle, showComponents, siteName } from './kit';
@@ -20,6 +21,7 @@ export const sharePages: SharePage[] = [
   { path: '/studio', title: `Scene Studio | ${siteName}`, description: 'Edit dithered eclipse, orb and moonlit-water scenes. Change palette, light and motion, drag the stage, and copy the React code.', heading: ['Dithered scenes.', 'Edit and export.'], image: 'studio', icons: ['sun','moon','orbit','sliders'], caption: 'Palette, light and motion. PNG, MP4 and React.' },
   { path: '/changelog', title: `Changelog | ${siteName}`, description: changelogIntro, heading: ['What changed in', 'Dither Kit.'], image: 'changelog', icons: ['history','package','commit','calendar'], caption: 'Icons, charts and this site.' },
   ...docs.map(doc => ({ path: docPath(doc.slug), title: `${searchTitles[doc.slug] ?? docLabel(doc)} | ${siteName}`, description: doc.description, heading: [docLabel(doc), 'Documentation'], image: `docs-${doc.slug || 'introduction'}`, icons: ['book','code','download','layers'] })),
+  ...chartDocs.map(doc => ({ path: docPath(doc.slug), title: `${doc.component ? `${doc.title} for React: examples and props` : doc.slug === 'charts' ? 'Dither Charts docs for React' : `${doc.title} in Dither Charts`} | ${siteName}`, description: doc.description, heading: [doc.title, 'Dither Charts docs'], image: `docs-${doc.slug.replaceAll('/', '-')}`, icons: ['chart','gauge','path','sliders'], caption: 'Live examples, props and keys.' })),
   ...definitions.map(icon => ({ path: `/icons/${icon.name}`, title: `Animated ${labelFor(icon.name)} SVG icon for React | ${siteName}`, description: `${labelFor(icon.name).toLowerCase()} animated React icon available in color, soft, dither, and solid. ${icon.description.replace(/\.$/, '')}.`, heading: [labelFor(icon.name), 'Animated SVG icon'], image: `icon-${icon.name}`, icons: [icon.name] })),
 ];
 export function siteOrigin(value = defaultSiteUrl) {
