@@ -5,8 +5,8 @@ Several values for each name: on top of each other, side by side, or as shares o
 ## Example
 
 ```tsx
-import { StackedChart } from 'dither-charts';
-import 'dither-charts/styles.css';
+import { StackedChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
 
 export default function Orders() {
   return (

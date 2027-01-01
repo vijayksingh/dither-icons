@@ -17,7 +17,7 @@ The Download icon in color, soft, dither, and solid.
 Install the package, import a named component, and add it to a real button. The icon inherits your text color and needs no separate stylesheet.
 
 ```tsx
-import { DownloadIcon } from 'dither-icons';
+import { DownloadIcon } from '@unlocalhosted/dither-icons';
 
 <button className="di-trigger" aria-label="Download file">
   <DownloadIcon size={48} texture="dither" />

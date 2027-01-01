@@ -5,8 +5,8 @@ Several values of one thing, each on its own spoke, with an outline to compare w
 ## Example
 
 ```tsx
-import { RadarChart } from 'dither-charts';
-import 'dither-charts/styles.css';
+import { RadarChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
 
 export default function Tasting() {
   return (

@@ -1,10 +1,10 @@
 # Dither Icons — agent integration guide
 
-Use existing components from dither-icons. Do not invent export names, redraw geometry, or replace individual semantic animation tracks with generic effects.
+Use existing components from @unlocalhosted/dither-icons. Do not invent export names, redraw geometry, or replace individual semantic animation tracks with generic effects.
 
 ## Installation
 
-Install it with `npm install dither-icons@npm:@unlocalhosted/dither-icons`. Use the whole command: dither-icons is the name it gets in the project, and by itself it is not this package on npm. A project that has @unlocalhosted/dither-icons in its package.json keeps that name in its imports. React 18+ is the only peer dependency. The package contains ESM, TypeScript declarations, this AI.md guide, and icons.json.
+Install it with `npm install @unlocalhosted/dither-icons`. A project that installed it under the short name dither-icons keeps that name in its imports. React 18+ is the only peer dependency. The package contains ESM, TypeScript declarations, this AI.md guide, and icons.json.
 
 ## Selection
 
@@ -33,7 +33,7 @@ Verify the imported name exists in icons.json. Check the actual rendered size, l
 ## Install from npm
 
 ```sh
-npm install dither-icons@npm:@unlocalhosted/dither-icons
+npm install @unlocalhosted/dither-icons
 ```
 
 # React API
@@ -43,7 +43,7 @@ Component imports, SVG props, and playback controls.
 ## Import a component
 
 ```tsx
-import { BellIcon } from 'dither-icons';
+import { BellIcon } from '@unlocalhosted/dither-icons';
 
 <button className="di-trigger" aria-label="Notifications">
   <BellIcon size={24} texture="solid" />
@@ -70,7 +70,7 @@ Every component forwards its SVG ref and accepts standard SVG attributes, includ
 ## Select an icon at runtime
 
 ```tsx
-import { DitherIcon, definitions } from 'dither-icons';
+import { DitherIcon, definitions } from '@unlocalhosted/dither-icons';
 
 const requestedName = 'file-explorer';
 const name = definitions.some(icon => icon.name === requestedName)
@@ -86,7 +86,7 @@ DitherIcon defaults to sparkles when name is omitted. An unknown name throws an 
 
 ```tsx
 import { useState } from 'react';
-import { SparklesIcon } from 'dither-icons';
+import { SparklesIcon } from '@unlocalhosted/dither-icons';
 
 export function ReplayExample() {
   const [replay, setReplay] = useState(0);

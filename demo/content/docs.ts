@@ -19,13 +19,13 @@ export type Block =
 /** What can be changed under an example: its looks, its color, and its material by the ending of the export's name ('Bars' for pixelBars, '' for pixel). */
 export type ExampleControls = { variants?: string[]; material: string; palette: string };
 export type Doc = { slug: string; title: string; description: string; eyebrow?: string; sections: { id: string; title: string; blocks: Block[] }[] };
-export const basicExample = `import { DownloadIcon } from 'dither-icons';
+export const basicExample = `import { DownloadIcon } from '@unlocalhosted/dither-icons';
 
 <button className="di-trigger" aria-label="Download file">
   <DownloadIcon size={48} texture="dither" />
 </button>`;
 export const replayExample = `import { useState } from 'react';
-import { SparklesIcon } from 'dither-icons';
+import { SparklesIcon } from '@unlocalhosted/dither-icons';
 
 export function ReplayExample() {
   const [replay, setReplay] = useState(0);
@@ -61,8 +61,6 @@ export const docs: Doc[] = [
     { id: 'download', title: '1. Install Dither Icons', blocks: [
       { type: 'text', text: 'Install the icon package from npm using your package manager.' },
       { type: 'code', language: 'sh', title: 'Terminal', value: installCommand },
-      { type: 'text', text: 'It installs the package under a short name, so your imports say `dither-icons`. npm, pnpm, Yarn and Bun all read this form. If you have it under its full name already, your imports go on working.' },
-      { type: 'note', text: 'Use the whole command. `dither-icons` by itself is not our package on npm.' },
       { type: 'note', text: 'React 18 or newer is the only peer dependency.' },
     ] },
     { id: 'use', title: '2. Add an icon', blocks: [
@@ -94,7 +92,7 @@ export const docs: Doc[] = [
   ] },
   { slug: 'react', title: 'React API', eyebrow: 'REACT API', description: 'Component imports, SVG props, and playback controls.', sections: [
     { id: 'named-components', title: 'Import a component', blocks: [
-      { type: 'code', language: 'tsx', title: 'Notifications.tsx', value: `import { BellIcon } from 'dither-icons';\n\n<button className="di-trigger" aria-label="Notifications">\n  <BellIcon size={24} texture="solid" />\n</button>` },
+      { type: 'code', language: 'tsx', title: 'Notifications.tsx', value: `import { BellIcon } from '@unlocalhosted/dither-icons';\n\n<button className="di-trigger" aria-label="Notifications">\n  <BellIcon size={24} texture="solid" />\n</button>` },
       { type: 'text', text: 'Every component forwards its SVG ref and accepts standard SVG attributes, including className, style, color and event handlers. Keep the accessible name and click action on the surrounding control.' },
     ] },
     { id: 'props', title: 'Props', blocks: [
@@ -103,7 +101,7 @@ export const docs: Doc[] = [
       ] },
     ] },
     { id: 'dynamic-icons', title: 'Select an icon at runtime', blocks: [
-      { type: 'code', language: 'tsx', title: 'Safe runtime selection', value: `import { DitherIcon, definitions } from 'dither-icons';\n\nconst requestedName = 'file-explorer';\nconst name = definitions.some(icon => icon.name === requestedName)\n  ? requestedName\n  : 'file';\n\n<DitherIcon name={name} size={24} texture="solid" />` },
+      { type: 'code', language: 'tsx', title: 'Safe runtime selection', value: `import { DitherIcon, definitions } from '@unlocalhosted/dither-icons';\n\nconst requestedName = 'file-explorer';\nconst name = definitions.some(icon => icon.name === requestedName)\n  ? requestedName\n  : 'file';\n\n<DitherIcon name={name} size={24} texture="solid" />` },
       { type: 'text', text: 'DitherIcon defaults to sparkles when name is omitted. An unknown name throws an error. Validate names from external data against definitions or the icon manifest before rendering.' },
     ] },
     { id: 'controlled-replay', title: 'Trigger a replay', blocks: [
@@ -118,7 +116,7 @@ export const docs: Doc[] = [
       { type: 'list', items: ['React playback uses native Web Animations. Tracks change transform and opacity.', 'Pointer entry, keyboard focus and a click or tap can trigger playback.', 'Leaving the target lets the gesture finish. Repeated input during playback is ignored.', 'Unmounting, animate={false}, or a reduced-motion preference cancels the running tracks.', 'Loading and Refresh are the two that go on: they repeat while active is true, then finish the turn they are in.'] },
     ] },
     { id: 'the-whole-hit-area', title: 'Trigger from the parent button', blocks: [
-      { type: 'code', language: 'tsx', title: 'SavePreferences.tsx', value: `import { SavePreferencesIcon } from 'dither-icons';\n\n<button\n  className="di-trigger"\n  disabled={saving}\n  onClick={savePreferences}\n>\n  <SavePreferencesIcon size={24} texture="solid" />\n  {saving ? 'Saving…' : 'Save preferences'}\n</button>` },
+      { type: 'code', language: 'tsx', title: 'SavePreferences.tsx', value: `import { SavePreferencesIcon } from '@unlocalhosted/dither-icons';\n\n<button\n  className="di-trigger"\n  disabled={saving}\n  onClick={savePreferences}\n>\n  <SavePreferencesIcon size={24} texture="solid" />\n  {saving ? 'Saving…' : 'Save preferences'}\n</button>` },
       { type: 'note', text: 'saving and savePreferences belong to your application. The icon supplies visual feedback, never proof that the operation succeeded. Keep loading, error and success states in the control’s text and semantics.' },
     ] },
     { id: 'inspect', title: 'Inspect a frame', blocks: [

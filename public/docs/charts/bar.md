@@ -5,8 +5,8 @@ One bar for each value, to compare amounts side by side.
 ## Example
 
 ```tsx
-import { BarChart } from 'dither-charts';
-import 'dither-charts/styles.css';
+import { BarChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
 
 export default function CupsSold() {
   return (
@@ -50,7 +50,7 @@ Use bars to compare amounts: cups on each day, orders in each shop. The bars sta
 A [`ChartReference`](/docs/charts/layout#goal) draws a line across the bars. `max` makes sure that the axis reaches it.
 
 ```tsx
-import { BarChart, ChartHeader, ChartPlot, ChartReference } from 'dither-charts';
+import { BarChart, ChartHeader, ChartPlot, ChartReference } from '@unlocalhosted/dither-charts';
 
 export default function MilkBill() {
   return (

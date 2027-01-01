@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "package": "@unlocalhosted/dither-icons",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "count": 318,
   "license": "MIT",
   "installation": {
     "publishedToNpm": true,
-    "command": "npm install dither-icons@npm:@unlocalhosted/dither-icons",
+    "command": "npm install @unlocalhosted/dither-icons",
     "peerDependencies": {
       "react": ">=18"
     }

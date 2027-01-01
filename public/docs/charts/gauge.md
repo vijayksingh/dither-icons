@@ -5,8 +5,8 @@ One value between two ends, with a mark at the target.
 ## Example
 
 ```tsx
-import { GaugeChart } from 'dither-charts';
-import 'dither-charts/styles.css';
+import { GaugeChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
 
 export default function BeansSold() {
   return (

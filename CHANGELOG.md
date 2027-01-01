@@ -2,6 +2,15 @@
 
 What changed in Dither Icons, Dither Charts and this site, newest first. The same list, with the new icons drawn, is at [dithered.dev/changelog](https://dithered.dev/changelog). It is written in `demo/content/changelog.ts`.
 
+## 0.4.2 (2027-01-02)
+
+Install commands you can read. The icons are the same as in 0.4.0.
+
+### On dithered.dev
+
+- The install commands are `npm install @unlocalhosted/dither-icons` and `npm install @unlocalhosted/dither-charts` again, and the examples import from the same names. If you used the longer commands from 0.4.1, your imports go on working.
+- Install on the homepage also shows how to add components, Pixels and scenes.
+
 ## 0.4.1 (2027-01-02)
 
 Components and Pixels on dithered.dev. The icons are the same as in 0.4.0.

@@ -19,6 +19,15 @@ export const changelogIntro = 'What changed in Dither Icons, Dither Charts and t
 
 export const releases: Release[] = [
   {
+    kit: 'Icons', version: '0.4.2', date: '2027-01-02',
+    summary: 'Install commands you can read. The icons are the same as in 0.4.0.',
+    changes: [],
+    site: [
+      'The install commands are `npm install @unlocalhosted/dither-icons` and `npm install @unlocalhosted/dither-charts` again, and the examples import from the same names. If you used the longer commands from 0.4.1, your imports go on working.',
+      'Install on the homepage also shows how to add components, Pixels and scenes.',
+    ],
+  },
+  {
     kit: 'Icons', version: '0.4.1', date: '2027-01-02',
     summary: 'Components and Pixels on dithered.dev. The icons are the same as in 0.4.0.',
     changes: [],

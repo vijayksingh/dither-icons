@@ -2,7 +2,7 @@
 
 > Forecast, bar, stacked bar, line, scatter, ranked bar, donut, radar, gauge and calendar charts as React components, with charts for comparing models. Each one comes in dither, pixel, gooey and solid.
 
-Every page of the chart docs. Install with `npm install dither-charts@npm:@unlocalhosted/dither-charts`. Use the props and exports named here; do not invent others.
+Every page of the chart docs. Install with `npm install @unlocalhosted/dither-charts`. Use the props and exports named here; do not invent others.
 
 # Using Dither Charts
 
@@ -11,7 +11,7 @@ Install the package, draw your first chart, and choose the right one for your qu
 ## Install
 
 ```sh
-npm install dither-charts@npm:@unlocalhosted/dither-charts
+npm install @unlocalhosted/dither-charts
 ```
 
 It needs React 18 or later and nothing else. TypeScript types are included.
@@ -21,8 +21,8 @@ It needs React 18 or later and nothing else. TypeScript types are included.
 Import the stylesheet once in your app. Then give a chart your rows, the key that names each one (`x`) and the key that holds its value (`y`).
 
 ```tsx
-import { BarChart } from 'dither-charts';
-import 'dither-charts/styles.css';
+import { BarChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
 
 export default function CupsSold() {
   return <BarChart data={week} x="day" y="cups" unit="cups" title="Cups sold" />;
@@ -69,8 +69,8 @@ The charts use hooks and browser events. In Next.js, use them in a file that sta
 ```tsx
 'use client';
 
-import { BarChart } from 'dither-charts';
-import 'dither-charts/styles.css';
+import { BarChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
 ```
 
 A server can’t see the page, so it draws a chart at a standard width, about 500 to 600 pixels, and in the colors for a dark page. It leaves out the dust of a forecast and the picture of the `window` look, which are drawn in the browser. The chart corrects both once it runs in the browser. If your page is always light or always dark, set `appearance="light"` or `appearance="dark"` and the colors are right from the start.
@@ -178,7 +178,7 @@ Calendar and forecast charts take a `Date`, a timestamp or a string. A string wr
 `loading` shows a placeholder as tall as the drawing will be, so the page doesn’t jump. Charts that grow with their rows can’t know that height yet, so give those a `min-height` in CSS. `empty` is what to say when there is nothing to draw. Without it the chart says “No data”.
 
 ```tsx
-import { BarChart } from 'dither-charts';
+import { BarChart } from '@unlocalhosted/dither-charts';
 
 export default function BeforeTheData() {
   return (
@@ -224,7 +224,7 @@ With no children, a chart is laid out as a header, the drawing and, when it need
 Children replace the layout. Use the parts you want, in the order you want, with your own elements between them. Here the total is left out, because adding up waiting times means nothing.
 
 ```tsx
-import { ChartNote, ChartPlot, ChartTitle, LineChart } from 'dither-charts';
+import { ChartNote, ChartPlot, ChartTitle, LineChart } from '@unlocalhosted/dither-charts';
 
 export default function Waiting() {
   return (
@@ -268,7 +268,7 @@ Some charts have nothing for a part to change. `grid={false}` does nothing in a 
 Put a `ChartReference` inside `ChartPlot`. It works in every chart with a value axis: bar, line, several lines, ranked, stacked, scatter, intervals and forecast.
 
 ```tsx
-import { BarChart, ChartHeader, ChartPlot, ChartReference } from 'dither-charts';
+import { BarChart, ChartHeader, ChartPlot, ChartReference } from '@unlocalhosted/dither-charts';
 
 export default function MilkBill() {
   return (
@@ -334,7 +334,7 @@ import {
   gooeyBars,
   pixelBars,
   solidBars,
-} from 'dither-charts';
+} from '@unlocalhosted/dither-charts';
 
 export default function FourMaterials() {
   return (
@@ -409,7 +409,7 @@ Six charts have a smaller material made for their shape:
 In the `window` look, the marks are openings onto one picture, and a larger value uncovers more of it. The picture is a sunrise until you pass your own, which is a function that returns how bright each place is, from 0 to 1.
 
 ```tsx
-import { BarChart, type Picture } from 'dither-charts';
+import { BarChart, type Picture } from '@unlocalhosted/dither-charts';
 
 // Ripples from the middle. u runs left to right and v top to bottom, both from 0 to 1.
 const ripples: Picture = (u, v) => {
@@ -449,7 +449,7 @@ const week = [
 `createGooey` makes a gooey material with parts of its movement turned off. Make it once, outside your component. You see the difference in the `shaded` look, the donut and the calendar.
 
 ```tsx
-import { BarChart, createGooey } from 'dither-charts';
+import { BarChart, createGooey } from '@unlocalhosted/dither-charts';
 
 const calm = createGooey({ slosh: false, melt: false });
 
@@ -478,7 +478,7 @@ import {
   ChartTitle,
   palettes,
   type PaletteName,
-} from 'dither-charts';
+} from '@unlocalhosted/dither-charts';
 
 export default function EveryPalette() {
   return (
@@ -505,7 +505,7 @@ Charts start in `tide`, except stacked bars, several lines and radar charts, whi
 Pass five hex colors from darkest to lightest, written in full: `#1c8a74`. Pass `light` and `dark` to choose five for each kind of page.
 
 ```tsx
-import { RankedChart, type Palette } from 'dither-charts';
+import { RankedChart, type Palette } from '@unlocalhosted/dither-charts';
 
 // Darkest to lightest, for each kind of page.
 const mint: Palette = {
@@ -593,7 +593,7 @@ Class names start with `dc-`. State is in data attributes, so CSS can read it:
 Each chart brings its own patterns. On a page with many, wrap them in `ChartDefs` and they share one set. It is optional, and nothing looks different. If your charts set `selectedPalette`, list that palette too. A shadow root needs a `ChartDefs` of its own.
 
 ```tsx
-import { ChartDefs, dither } from 'dither-charts';
+import { ChartDefs, dither } from '@unlocalhosted/dither-charts';
 
 <ChartDefs materials={[dither]} palettes={['iris', 'tide']}>
   {/* the page */}
@@ -620,7 +620,7 @@ Pass `selected` and `onSelectedChange` to keep the selection in your own state. 
 
 ```tsx
 import { useState } from 'react';
-import { BarChart } from 'dither-charts';
+import { BarChart } from '@unlocalhosted/dither-charts';
 
 export default function PickADay() {
   const [day, setDay] = useState<string | null>('Wed');
@@ -672,7 +672,7 @@ Give two charts the same state and a selection in one shows in the other.
 
 ```tsx
 import { useState } from 'react';
-import { BarChart, LineChart } from 'dither-charts';
+import { BarChart, LineChart } from '@unlocalhosted/dither-charts';
 
 export default function CupsAndWait() {
   const [day, setDay] = useState<string | null>('Fri');
@@ -851,7 +851,7 @@ Every chart takes these except the gauge and the forecast. [Selection](/docs/cha
 Each chart exports the type of its props, such as `BarChartProps<Row>`, so you can wrap one:
 
 ```tsx
-import { BarChart, type BarChartProps } from 'dither-charts';
+import { BarChart, type BarChartProps } from '@unlocalhosted/dither-charts';
 
 const pounds = (value: number) => `£${value.toFixed(2)}`;
 
@@ -869,8 +869,8 @@ One bar for each value, to compare amounts side by side.
 ## Example
 
 ```tsx
-import { BarChart } from 'dither-charts';
-import 'dither-charts/styles.css';
+import { BarChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
 
 export default function CupsSold() {
   return (
@@ -914,7 +914,7 @@ Use bars to compare amounts: cups on each day, orders in each shop. The bars sta
 A [`ChartReference`](/docs/charts/layout#goal) draws a line across the bars. `max` makes sure that the axis reaches it.
 
 ```tsx
-import { BarChart, ChartHeader, ChartPlot, ChartReference } from 'dither-charts';
+import { BarChart, ChartHeader, ChartPlot, ChartReference } from '@unlocalhosted/dither-charts';
 
 export default function MilkBill() {
   return (
@@ -971,8 +971,8 @@ One series over time, with the area under it drawn. A missing value leaves a gap
 ## Example
 
 ```tsx
-import { LineChart } from 'dither-charts';
-import 'dither-charts/styles.css';
+import { LineChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
 
 export default function Customers() {
   return (
@@ -1048,8 +1048,8 @@ One line for each series, named at its end.
 ## Example
 
 ```tsx
-import { MultiLineChart } from 'dither-charts';
-import 'dither-charts/styles.css';
+import { MultiLineChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
 
 export default function Branches() {
   return (
@@ -1113,8 +1113,8 @@ Rows sorted by value, longest first. They move to new places when the order chan
 ## Example
 
 ```tsx
-import { RankedChart } from 'dither-charts';
-import 'dither-charts/styles.css';
+import { RankedChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
 
 export default function Drinks() {
   return (
@@ -1149,7 +1149,7 @@ Give it new values and each bar changes length first, then the rows move to thei
 
 ```tsx
 import { useState } from 'react';
-import { RankedChart } from 'dither-charts';
+import { RankedChart } from '@unlocalhosted/dither-charts';
 
 export default function Seasons() {
   const [isSummer, setIsSummer] = useState(false);
@@ -1222,8 +1222,8 @@ Several values for each name: on top of each other, side by side, or as shares o
 ## Example
 
 ```tsx
-import { StackedChart } from 'dither-charts';
-import 'dither-charts/styles.css';
+import { StackedChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
 
 export default function Orders() {
   return (
@@ -1298,8 +1298,8 @@ What one total is made of, with a list of the parts beside the ring.
 ## Example
 
 ```tsx
-import { DonutChart } from 'dither-charts';
-import 'dither-charts/styles.css';
+import { DonutChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
 
 export default function Costs() {
   return (
@@ -1363,8 +1363,8 @@ Two numbers for each point, where they crowd together, and which points nothing 
 ## Example
 
 ```tsx
-import { ScatterChart } from 'dither-charts';
-import 'dither-charts/styles.css';
+import { ScatterChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
 
 export default function Visits() {
   return (
@@ -1411,7 +1411,7 @@ Use it to see whether two numbers go together, and which points don’t fit. In 
 When one direction is better on both axes, say so with `better`. The chart then joins the points that nothing beats: for any point off the line, there is one on it that is at least as good both ways.
 
 ```tsx
-import { ScatterChart } from 'dither-charts';
+import { ScatterChart } from '@unlocalhosted/dither-charts';
 
 export default function Grinders() {
   return (
@@ -1478,8 +1478,8 @@ Several values of one thing, each on its own spoke, with an outline to compare w
 ## Example
 
 ```tsx
-import { RadarChart } from 'dither-charts';
-import 'dither-charts/styles.css';
+import { RadarChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
 
 export default function Tasting() {
   return (
@@ -1544,8 +1544,8 @@ One value between two ends, with a mark at the target.
 ## Example
 
 ```tsx
-import { GaugeChart } from 'dither-charts';
-import 'dither-charts/styles.css';
+import { GaugeChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
 
 export default function BeansSold() {
   return (
@@ -1605,8 +1605,8 @@ One tile for each day, with weeks as columns.
 ## Example
 
 ```tsx
-import { CalendarChart } from 'dither-charts';
-import 'dither-charts/styles.css';
+import { CalendarChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
 
 export default function OnlineOrders() {
   return (
@@ -1667,8 +1667,8 @@ A score for each name inside its 95% range, so close scores aren’t read as a r
 ## Example
 
 ```tsx
-import { IntervalChart } from 'dither-charts';
-import 'dither-charts/styles.css';
+import { IntervalChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
 
 export default function BlindTasting() {
   return (
@@ -1744,8 +1744,8 @@ Several measures of several things. Press a column to rank by it.
 ## Example
 
 ```tsx
-import { MatrixChart } from 'dither-charts';
-import 'dither-charts/styles.css';
+import { MatrixChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
 
 export default function Reviews() {
   return (
@@ -1800,7 +1800,7 @@ For a column where less is better, name it in `lower`. Its dots then grow as the
 With `variant="counted"`, a cell has one block for each try and fills the ones that passed. `of` says how many tries there were, and the header adds them all up. The values have to be whole numbers. Others are rounded.
 
 ```tsx
-import { MatrixChart } from 'dither-charts';
+import { MatrixChart } from '@unlocalhosted/dither-charts';
 
 export default function Practice() {
   return (
@@ -1857,8 +1857,8 @@ Known days, then a cloud of dust that is dense where a value is likely.
 ## Example
 
 ```tsx
-import { ForecastChart } from 'dither-charts';
-import 'dither-charts/styles.css';
+import { ForecastChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
 
 export default function Members() {
   return (
@@ -1914,7 +1914,7 @@ The headline names the day by which there is an even chance of having reached th
 
 ```tsx
 import { useState } from 'react';
-import { ForecastChart } from 'dither-charts';
+import { ForecastChart } from '@unlocalhosted/dither-charts';
 
 export default function Storage() {
   const [limit, setLimit] = useState(350);

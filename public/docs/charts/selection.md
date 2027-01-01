@@ -12,7 +12,7 @@ Pass `selected` and `onSelectedChange` to keep the selection in your own state. 
 
 ```tsx
 import { useState } from 'react';
-import { BarChart } from 'dither-charts';
+import { BarChart } from '@unlocalhosted/dither-charts';
 
 export default function PickADay() {
   const [day, setDay] = useState<string | null>('Wed');
@@ -64,7 +64,7 @@ Give two charts the same state and a selection in one shows in the other.
 
 ```tsx
 import { useState } from 'react';
-import { BarChart, LineChart } from 'dither-charts';
+import { BarChart, LineChart } from '@unlocalhosted/dither-charts';
 
 export default function CupsAndWait() {
   const [day, setDay] = useState<string | null>('Fri');

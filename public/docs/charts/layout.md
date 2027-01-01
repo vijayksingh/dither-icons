@@ -23,7 +23,7 @@ With no children, a chart is laid out as a header, the drawing and, when it need
 Children replace the layout. Use the parts you want, in the order you want, with your own elements between them. Here the total is left out, because adding up waiting times means nothing.
 
 ```tsx
-import { ChartNote, ChartPlot, ChartTitle, LineChart } from 'dither-charts';
+import { ChartNote, ChartPlot, ChartTitle, LineChart } from '@unlocalhosted/dither-charts';
 
 export default function Waiting() {
   return (
@@ -67,7 +67,7 @@ Some charts have nothing for a part to change. `grid={false}` does nothing in a 
 Put a `ChartReference` inside `ChartPlot`. It works in every chart with a value axis: bar, line, several lines, ranked, stacked, scatter, intervals and forecast.
 
 ```tsx
-import { BarChart, ChartHeader, ChartPlot, ChartReference } from 'dither-charts';
+import { BarChart, ChartHeader, ChartPlot, ChartReference } from '@unlocalhosted/dither-charts';
 
 export default function MilkBill() {
   return (

@@ -5,7 +5,7 @@ export function agentPrompt(name: string, texture: Texture, size: number, origin
 
 Read ${origin}/llms-full.txt for the integration contract and ${origin}/icons.json for valid names and exports. If these URLs are not reachable from your environment, ask for the downloaded AI.md and icons.json files instead.
 
-Use the existing ${componentName(name)} export from dither-icons, with texture="${texture}" and size={${size}}. Install it first with the whole command \`${installCommand}\`: dither-icons is the name it gets in the project, and by itself it is not this package on npm.
+Use the existing ${componentName(name)} export from @unlocalhosted/dither-icons, with texture="${texture}" and size={${size}}. Install it first with \`${installCommand}\`.
 
 Keep the existing application action and state. Use a real button with a meaningful accessible name and visible focus; add di-trigger to that button. Let the icon inherit the interface's semantic color. Respect reduced motion, and never use the gesture as proof that an action succeeded. Preserve the original geometry and individual animation tracks.
 
@@ -17,11 +17,11 @@ Verify keyboard interaction, disabled/loading states, contrast at the actual siz
 }
 export const agentContract = `# Dither Icons — agent integration guide
 
-Use existing components from dither-icons. Do not invent export names, redraw geometry, or replace individual semantic animation tracks with generic effects.
+Use existing components from @unlocalhosted/dither-icons. Do not invent export names, redraw geometry, or replace individual semantic animation tracks with generic effects.
 
 ## Installation
 
-Install it with \`${installCommand}\`. Use the whole command: dither-icons is the name it gets in the project, and by itself it is not this package on npm. A project that has @unlocalhosted/dither-icons in its package.json keeps that name in its imports. React 18+ is the only peer dependency. The package contains ESM, TypeScript declarations, this AI.md guide, and icons.json.
+Install it with \`${installCommand}\`. A project that installed it under the short name dither-icons keeps that name in its imports. React 18+ is the only peer dependency. The package contains ESM, TypeScript declarations, this AI.md guide, and icons.json.
 
 ## Selection
 

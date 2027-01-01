@@ -5,8 +5,8 @@ Several measures of several things. Press a column to rank by it.
 ## Example
 
 ```tsx
-import { MatrixChart } from 'dither-charts';
-import 'dither-charts/styles.css';
+import { MatrixChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
 
 export default function Reviews() {
   return (
@@ -61,7 +61,7 @@ For a column where less is better, name it in `lower`. Its dots then grow as the
 With `variant="counted"`, a cell has one block for each try and fills the ones that passed. `of` says how many tries there were, and the header adds them all up. The values have to be whole numbers. Others are rounded.
 
 ```tsx
-import { MatrixChart } from 'dither-charts';
+import { MatrixChart } from '@unlocalhosted/dither-charts';
 
 export default function Practice() {
   return (

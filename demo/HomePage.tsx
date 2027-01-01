@@ -1,4 +1,4 @@
-import { Suspense, lazy, memo, useEffect, useRef, useState, type CSSProperties } from 'react';
+import { Fragment, Suspense, lazy, memo, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { DitherIcon, definitions, type IconPalette } from '../src';
 import { CardHeader } from './CardHeader';
 import { CategoryFilter } from './CategoryFilter';
@@ -9,11 +9,21 @@ import { filterIcons, hasPalettes, installCommand, labelFor, palettes, reactCode
 import { useSite } from './settings';
 import { Link, useRouter } from './routing';
 import { chartCount, chartInstall } from './content/charts';
-import { kitCount, kitHeading } from './content/kit';
+import { addCommand } from './content/components';
+import { kitCount, kitHeading, showComponents } from './content/kit';
 const KitShowcase = lazy(() => import('./KitShowcase'));
 const PreviewIcon = memo(DitherIcon);
 const SHELF = ['heart', 'chart', 'layers', 'moon', 'bell'];
 const FIRST_PAGE = 18;
+type Install = { name: string; href: string; command: string };
+/** Two packages, and then the parts that are copied. Those have a command each, so one stands here as an example. */
+const installs: { note: string; rows: Install[] }[] = [
+  { note: 'Icons and charts are packages on npm.', rows: [{ name: 'Icons', href: '/icons', command: installCommand }, { name: 'Charts', href: '/charts', command: chartInstall }] },
+  { note: 'The rest you copy into a shadcn project, one at a time. These are examples; open a page to choose yours.', rows: [
+    ...(showComponents ? [{ name: 'Components', href: '/components', command: addCommand('dither-thinking') }, { name: 'Pixels', href: '/pixels', command: addCommand('dither-marks') }] : []),
+    { name: 'Scenes', href: '/studio', command: addCommand('dither-orb') },
+  ] },
+];
 export default function HomePage() {
   const { palette, setPalette, inkPalette, setInkPalette, look, dark, texture, setTexture, motion, setMotion, color, query, setQuery, category, setCategory } = useSite();
   const { navigate } = useRouter();
@@ -73,7 +83,7 @@ export default function HomePage() {
       </section>
 
       <section id="use" className="install" aria-labelledby="install-title"><h2 id="install-title">Install</h2>
-        {[['Icons', installCommand], ['Charts', chartInstall]].map(([name, command]) => <div key={name}><span>{name}</span><code>{command}</code><CopyButton compact value={command} label={`Copy ${command}`} onError={() => setMessage('Clipboard unavailable. Select the command to copy it.')} /></div>)}
+        {installs.map(({ note, rows }) => <Fragment key={note}><p>{note}</p>{rows.map(({ name, href, command }) => <div key={name}><Link href={href}>{name}</Link><code>{command}</code><CopyButton compact value={command} label={`Copy ${command}`} onError={() => setMessage('Clipboard unavailable. Select the command to copy it.')} /></div>)}</Fragment>)}
       </section>
 <div className={`site-notice ${message ? "visible" : ""}`} role="status">{message}</div>
 </>;

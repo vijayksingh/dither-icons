@@ -5,8 +5,8 @@ One series over time, with the area under it drawn. A missing value leaves a gap
 ## Example
 
 ```tsx
-import { LineChart } from 'dither-charts';
-import 'dither-charts/styles.css';
+import { LineChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
 
 export default function Customers() {
   return (

@@ -46,7 +46,7 @@ function iconBody(name: string): string {
   return [
     p(icon.description), p(study.caption),
     '<h2>Animation sequence</h2>', p(`Plays once on hover, focus, or tap over ${(study.duration / 1000).toFixed(2)} seconds: ${study.stages.join(', ')}. Respects reduced-motion settings.`),
-    '<h2>Using it in React</h2>', code(installCommand), code(`import { ${component} } from 'dither-icons';\n\n<button className="di-trigger" aria-label="${labelFor(name)}">\n  <${component} size={48} texture="dither" />\n</button>`),
+    '<h2>Using it in React</h2>', code(installCommand), code(`import { ${component} } from '@unlocalhosted/dither-icons';\n\n<button className="di-trigger" aria-label="${labelFor(name)}">\n  <${component} size={48} texture="dither" />\n</button>`),
     p('The icon comes in color, soft, dither, and solid. Color works from 24px up. Soft is a simpler drawing in light lines for 16 to 24px. Dither reads cleanest at 48px and up, and solid works at any size. Color and soft bring their own palettes, and the other two take your text color. You can also download it as an SVG.'),
     ...(icon.keywords?.length ? [p(`Also found as: ${icon.keywords.join(', ')}.`)] : []),
     `<h2>More ${escape(icon.category.toLowerCase())} icons</h2>`, list([...new Set([...kin, ...near])].map(item => iconLine(item.name))),

@@ -13,7 +13,7 @@ import {
   gooeyBars,
   pixelBars,
   solidBars,
-} from 'dither-charts';
+} from '@unlocalhosted/dither-charts';
 
 export default function FourMaterials() {
   return (
@@ -88,7 +88,7 @@ Six charts have a smaller material made for their shape:
 In the `window` look, the marks are openings onto one picture, and a larger value uncovers more of it. The picture is a sunrise until you pass your own, which is a function that returns how bright each place is, from 0 to 1.
 
 ```tsx
-import { BarChart, type Picture } from 'dither-charts';
+import { BarChart, type Picture } from '@unlocalhosted/dither-charts';
 
 // Ripples from the middle. u runs left to right and v top to bottom, both from 0 to 1.
 const ripples: Picture = (u, v) => {
@@ -128,7 +128,7 @@ const week = [
 `createGooey` makes a gooey material with parts of its movement turned off. Make it once, outside your component. You see the difference in the `shaded` look, the donut and the calendar.
 
 ```tsx
-import { BarChart, createGooey } from 'dither-charts';
+import { BarChart, createGooey } from '@unlocalhosted/dither-charts';
 
 const calm = createGooey({ slosh: false, melt: false });
 

@@ -24,9 +24,9 @@ export const componentName = (name: string) => name.split('-').map(word => word[
 export const packageVersion = packageInfo.version;
 export const packageUrl = `https://www.npmjs.com/package/${packageInfo.name}`;
 export const packageDownloadUrl = `/${packageInfo.name.replace(/^@/, '').replace('/', '-')}-${packageVersion}.tgz`;
-/** What people write in their imports. npm knows the package by its full name and installs it under this one. */
-export const importName = 'dither-icons';
-export const installCommand = `npm install ${importName}@npm:${packageInfo.name}`;
+/** What people write in their imports, and what npm calls the package. */
+export const importName = packageInfo.name;
+export const installCommand = `npm install ${importName}`;
 
 /** What a search looks through: the name, the section and the other words people use for it. */
 export const iconText = (icon: IconDefinition) => `${icon.name} ${icon.label ?? ''} ${icon.category} ${(icon.keywords ?? []).join(' ')}`.toLowerCase();

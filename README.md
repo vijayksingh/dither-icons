@@ -59,10 +59,8 @@ Open **http://127.0.0.1:4192** to explore the gallery. Hover or tap a preview to
 Install the package from npm:
 
 ```sh
-npm install dither-icons@npm:@unlocalhosted/dither-icons
+npm install @unlocalhosted/dither-icons
 ```
-
-This installs `@unlocalhosted/dither-icons` under the short name `dither-icons`, which is what your imports say. Use the whole command. If you have the package under its full name already, your imports go on working.
 
 ### Use with shadcn
 
@@ -77,7 +75,7 @@ This adds `components/ui/dither-icon.tsx` and installs the library dependency. U
 Import a named component and put the action on a real control:
 
 ```tsx
-import { DownloadIcon } from 'dither-icons';
+import { DownloadIcon } from '@unlocalhosted/dither-icons';
 
 export function DownloadButton({ onDownload }: { onDownload: () => void }) {
   return (
@@ -100,7 +98,7 @@ export function DownloadButton({ onDownload }: { onDownload: () => void }) {
 `UnlockIcon` is available in **0.2.0 and later**. Both icons share a housing, but their resting states stay distinct with motion disabled. Select them from your application's real state:
 
 ```tsx
-import { LockIcon, UnlockIcon } from 'dither-icons';
+import { LockIcon, UnlockIcon } from '@unlocalhosted/dither-icons';
 
 export function AccessState({ locked }: { locked: boolean }) {
   const Icon = locked ? LockIcon : UnlockIcon;

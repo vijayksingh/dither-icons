@@ -5,7 +5,7 @@ Component imports, SVG props, and playback controls.
 ## Import a component
 
 ```tsx
-import { BellIcon } from 'dither-icons';
+import { BellIcon } from '@unlocalhosted/dither-icons';
 
 <button className="di-trigger" aria-label="Notifications">
   <BellIcon size={24} texture="solid" />
@@ -32,7 +32,7 @@ Every component forwards its SVG ref and accepts standard SVG attributes, includ
 ## Select an icon at runtime
 
 ```tsx
-import { DitherIcon, definitions } from 'dither-icons';
+import { DitherIcon, definitions } from '@unlocalhosted/dither-icons';
 
 const requestedName = 'file-explorer';
 const name = definitions.some(icon => icon.name === requestedName)
@@ -48,7 +48,7 @@ DitherIcon defaults to sparkles when name is omitted. An unknown name throws an 
 
 ```tsx
 import { useState } from 'react';
-import { SparklesIcon } from 'dither-icons';
+import { SparklesIcon } from '@unlocalhosted/dither-icons';
 
 export function ReplayExample() {
   const [replay, setReplay] = useState(0);

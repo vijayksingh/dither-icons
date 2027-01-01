@@ -56,7 +56,7 @@ export const chartDocPages: Record<string, Section[]> = {
         ['Where a number is heading', '[Forecast](/docs/charts/forecast)'])),
     section('servers', 'Next.js and server rendering',
       text('The charts use hooks and browser events. In Next.js, use them in a file that starts with `\'use client\'`.'),
-      code('SalesChart.tsx', `'use client';\n\nimport { BarChart } from 'dither-charts';\nimport 'dither-charts/styles.css';`),
+      code('SalesChart.tsx', `'use client';\n\nimport { BarChart } from '@unlocalhosted/dither-charts';\nimport '@unlocalhosted/dither-charts/styles.css';`),
       text('A server can’t see the page, so it draws a chart at a standard width, about 500 to 600 pixels, and in the colors for a dark page. It leaves out the dust of a forecast and the picture of the `window` look, which are drawn in the browser. The chart corrects both once it runs in the browser. If your page is always light or always dark, set `appearance="light"` or `appearance="dark"` and the colors are right from the start.')),
     section('next', 'Where to go next',
       list('[Data and values](/docs/charts/data): keys, missing values, units and dates.', '[Looks and materials](/docs/charts/looks): the ways a chart can draw a value.', '[Color and CSS](/docs/charts/color): palettes, your own colors and dark mode.', '[The gallery](/charts): every chart on one page, with controls to try them.')),
@@ -188,7 +188,7 @@ export const chartDocPages: Record<string, Section[]> = {
       note('Define the function outside your component. A new function on every render means the picture is drawn again every time.')),
     section('gooey', 'Change how gooey moves',
       text('`createGooey` makes a gooey material with parts of its movement turned off. Make it once, outside your component. You see the difference in the `shaded` look, the donut and the calendar.'),
-      code('CalmGooey.tsx', `import { BarChart, createGooey } from 'dither-charts';\n\nconst calm = createGooey({ slosh: false, melt: false });\n\n<BarChart data={week} x="day" y="cups" title="Cups sold" variant="shaded" material={calm} />`),
+      code('CalmGooey.tsx', `import { BarChart, createGooey } from '@unlocalhosted/dither-charts';\n\nconst calm = createGooey({ slosh: false, melt: false });\n\n<BarChart data={week} x="day" y="cups" title="Cups sold" variant="shaded" material={calm} />`),
       props('GooeyOptions', { slosh: 'true', melt: 'true', hover: 'true' }, { tune: 'Fine settings for the liquid: `radius`, `meniscus`, `sloshMax`, `sloshCalm` and `glint`.' })),
   ],
 
@@ -226,7 +226,7 @@ export const chartDocPages: Record<string, Section[]> = {
         ['`data-selected`', 'A mark', 'There while it is selected'])),
     section('many', 'Many charts on one page',
       text('Each chart brings its own patterns. On a page with many, wrap them in `ChartDefs` and they share one set. It is optional, and nothing looks different. If your charts set `selectedPalette`, list that palette too. A shadow root needs a `ChartDefs` of its own.'),
-      code('Dashboard.tsx', `import { ChartDefs, dither } from 'dither-charts';\n\n<ChartDefs materials={[dither]} palettes={['iris', 'tide']}>\n  {/* the page */}\n</ChartDefs>`),
+      code('Dashboard.tsx', `import { ChartDefs, dither } from '@unlocalhosted/dither-charts';\n\n<ChartDefs materials={[dither]} palettes={['iris', 'tide']}>\n  {/* the page */}\n</ChartDefs>`),
       props('ChartDefsProps', {}, { materials: 'The materials your charts use.', children: 'The part of the page that holds the charts.' })),
   ],
 
@@ -307,7 +307,7 @@ export const chartDocPages: Record<string, Section[]> = {
       props('ChartReferenceProps', {}, { value: 'Where the line goes on the value axis.' })),
     section('types', 'Types',
       text('Each chart exports the type of its props, such as `BarChartProps<Row>`, so you can wrap one:'),
-      code('MoneyChart.tsx', `import { BarChart, type BarChartProps } from 'dither-charts';\n\nconst pounds = (value: number) => \`£\${value.toFixed(2)}\`;\n\nexport function MoneyChart<Row>(props: BarChartProps<Row>) {\n  return <BarChart format={pounds} palette="moss" {...props} />;\n}`),
+      code('MoneyChart.tsx', `import { BarChart, type BarChartProps } from '@unlocalhosted/dither-charts';\n\nconst pounds = (value: number) => \`£\${value.toFixed(2)}\`;\n\nexport function MoneyChart<Row>(props: BarChartProps<Row>) {\n  return <BarChart format={pounds} palette="moss" {...props} />;\n}`),
       text('`ChartProps`, `SelectionProps`, `Accessor`, `Palette`, `PaletteName`, `PaletteColors`, `Material`, `Picture`, `MotionMode`, `GooeyOptions` and the props of the parts are exported too. So are the names of the looks: `ChartVariant` for bar, line, ranked and forecast charts, and one for each other chart that has them, such as `DonutVariant`. `palettes` has the colors of every named palette.')),
   ],
 

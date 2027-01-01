@@ -5,8 +5,8 @@ Rows sorted by value, longest first. They move to new places when the order chan
 ## Example
 
 ```tsx
-import { RankedChart } from 'dither-charts';
-import 'dither-charts/styles.css';
+import { RankedChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
 
 export default function Drinks() {
   return (
@@ -41,7 +41,7 @@ Give it new values and each bar changes length first, then the rows move to thei
 
 ```tsx
 import { useState } from 'react';
-import { RankedChart } from 'dither-charts';
+import { RankedChart } from '@unlocalhosted/dither-charts';
 
 export default function Seasons() {
   const [isSummer, setIsSummer] = useState(false);

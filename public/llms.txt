@@ -4,7 +4,7 @@
 
 ## Dither Charts
 
-Forecast, bar, stacked bar, line, scatter, ranked bar, donut, radar, gauge and calendar charts as React components, with charts for comparing models. Each one comes in dither, pixel, gooey and solid. Install with `npm install dither-charts@npm:@unlocalhosted/dither-charts`.
+Forecast, bar, stacked bar, line, scatter, ranked bar, donut, radar, gauge and calendar charts as React components, with charts for comparing models. Each one comes in dither, pixel, gooey and solid. Install with `npm install @unlocalhosted/dither-charts`.
 
 - [Every page of the chart docs in one file](/llms-charts.txt)
 - [Charts page](/charts): every chart, material and color, with code to copy.
@@ -110,4 +110,4 @@ Text that changes in six ways, a thinking line, a prompt box, a reply that strea
 
 ### Installation status
 
-Version 0.4.1. Install with `npm install dither-icons@npm:@unlocalhosted/dither-icons`.
+Version 0.4.2. Install with `npm install @unlocalhosted/dither-icons`.

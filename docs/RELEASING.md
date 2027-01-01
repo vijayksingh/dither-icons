@@ -2,7 +2,7 @@
 
 One stable tag releases **`@unlocalhosted/dither-icons`** and **https://dithered.dev** from the same commit. The repository is `vijayksingh/dither-icons`. `.github/workflows/ci.yml` checks main pushes and pull requests; `.github/workflows/release.yml` handles `vX.Y.Z` tags. Main pushes do not publish.
 
-The docs import from `dither-icons` and `dither-charts`. The install commands make those names with an npm alias, such as `npm install dither-icons@npm:@unlocalhosted/dither-icons`, so keep the whole command in the docs.
+The install commands and the imports in the docs use the full names, `@unlocalhosted/dither-icons` and `@unlocalhosted/dither-charts`.
 
 ## Normal release
 

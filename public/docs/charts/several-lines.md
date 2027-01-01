@@ -5,8 +5,8 @@ One line for each series, named at its end.
 ## Example
 
 ```tsx
-import { MultiLineChart } from 'dither-charts';
-import 'dither-charts/styles.css';
+import { MultiLineChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
 
 export default function Branches() {
   return (

@@ -232,7 +232,7 @@ function Ask({ plain, motion }: { plain: boolean; motion: boolean }) {
     publish: (answer, instead) => {
       if (answer === 'deny') { later(200, () => change('publish', { state: 'denied' })); later(1100, () => say(instead ? `I haven’t published it. You said: “${instead}”` : 'Nothing was published. The file is ready for when you want it.')); return; }
       later(350, () => change('publish', { state: 'running', start: Date.now() }));
-      later(3200, () => { change('publish', { state: 'done', result: 'published', end: Date.now() }); say('Published. **dither-charts 0.1.0** is on npm, and anyone can add it with `npm install dither-charts`.'); });
+      later(3200, () => { change('publish', { state: 'done', result: 'published', end: Date.now() }); say('Published. **dither-charts 0.1.0** is on npm, and anyone can add it with `npm install @unlocalhosted/dither-charts`.'); });
     },
   };
   useEffect(() => {

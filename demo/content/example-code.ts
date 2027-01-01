@@ -11,8 +11,6 @@ export function exampleCode(source: string, look: ExampleLook = {}): string {
     .replace(/^import type \{ Look \}.*\n/m, '')
     .replace('(look: Look)', '()')
     .replace(/^( *)\{\.\.\.look\}\n/m, (_, indent: string) => props.map(prop => `${indent}${prop}\n`).join(''))
-    // The site has the package under its full name. People have it under the short one.
-    .replaceAll('@unlocalhosted/dither-charts', 'dither-charts')
-    .replace(/^import \{ ([^}]+) \} from 'dither-charts'/m, (all, names: string) => look.material ? `import { ${names}, ${look.material} } from 'dither-charts'` : all)
+    .replace(/^import \{ ([^}]+) \} from '@unlocalhosted\/dither-charts'/m, (all, names: string) => look.material ? `import { ${names}, ${look.material} } from '@unlocalhosted/dither-charts'` : all)
     .trim();
 }

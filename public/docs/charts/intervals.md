@@ -5,8 +5,8 @@ A score for each name inside its 95% range, so close scores aren’t read as a r
 ## Example
 
 ```tsx
-import { IntervalChart } from 'dither-charts';
-import 'dither-charts/styles.css';
+import { IntervalChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
 
 export default function BlindTasting() {
   return (

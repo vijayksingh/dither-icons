@@ -17,8 +17,8 @@ Write for designers and developers choosing an icon or a chart, or adding one to
 | Term | Use |
 | --- | --- |
 | Dither Kit | The whole system at dithered.dev: icons, charts and scenes |
-| Dither Icons | The icon package. It is `@unlocalhosted/dither-icons` on npm, and `dither-icons` in every import and sentence |
-| Dither Charts | The chart package. It is `@unlocalhosted/dither-charts` on npm, and `dither-charts` in every import and sentence |
+| Dither Icons | The icon package. It is `@unlocalhosted/dither-icons` on npm, and in every import |
+| Dither Charts | The chart package. It is `@unlocalhosted/dither-charts` on npm, and in every import |
 | Icon | One drawing in the catalog |
 | Material | Color, soft, dither, or solid; the React prop remains `texture` |
 | Animation | The icon's complete playback sequence |

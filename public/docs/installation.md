@@ -7,19 +7,15 @@ Add Dither Icons or Dither Charts to a React project, or download individual SVG
 Install the icon package from npm using your package manager.
 
 ```sh
-npm install dither-icons@npm:@unlocalhosted/dither-icons
+npm install @unlocalhosted/dither-icons
 ```
-
-It installs the package under a short name, so your imports say `dither-icons`. npm, pnpm, Yarn and Bun all read this form. If you have it under its full name already, your imports go on working.
-
-> Use the whole command. `dither-icons` by itself is not our package on npm.
 
 > React 18 or newer is the only peer dependency.
 
 ## 2. Add an icon
 
 ```tsx
-import { DownloadIcon } from 'dither-icons';
+import { DownloadIcon } from '@unlocalhosted/dither-icons';
 
 <button className="di-trigger" aria-label="Download file">
   <DownloadIcon size={48} texture="dither" />
@@ -33,12 +29,12 @@ Add di-trigger to the parent button to make its entire hit area respond. Keep yo
 Charts are a separate package. Import its stylesheet once, then pass your data to a chart. [Using Dither Charts](/docs/charts) goes on from here, and the [Charts page](/charts) has code for each chart, material and color.
 
 ```sh
-npm install dither-charts@npm:@unlocalhosted/dither-charts
+npm install @unlocalhosted/dither-charts
 ```
 
 ```tsx
-import { ForecastChart } from 'dither-charts';
-import 'dither-charts/styles.css';
+import { ForecastChart } from '@unlocalhosted/dither-charts';
+import '@unlocalhosted/dither-charts/styles.css';
 
 <ForecastChart
   data={days}

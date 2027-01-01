@@ -49,7 +49,7 @@ test('every downloadable guide contains the published sections and working local
 
 test('agent instructions carry the selected component and host integration contract', () => {
   const prompt = agentPrompt('sign-out', 'solid', 24, 'https://icons.example');
-  for (const token of ['SignOutIcon', 'texture="solid"', 'size={24}', 'color="currentColor"', 'aria-label="Sign Out"', 'di-trigger', 'https://icons.example/icons.json', 'reduced motion', 'existing application action and state', 'npm install dither-icons@npm:@unlocalhosted/dither-icons']) assert.ok(prompt.includes(token), token);
+  for (const token of ['SignOutIcon', 'texture="solid"', 'size={24}', 'color="currentColor"', 'aria-label="Sign Out"', 'di-trigger', 'https://icons.example/icons.json', 'reduced motion', 'existing application action and state', 'npm install @unlocalhosted/dither-icons']) assert.ok(prompt.includes(token), token);
   assert.ok(!prompt.includes('SavePreferencesIcon'));
 });
 

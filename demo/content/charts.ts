@@ -25,7 +25,7 @@ const whole = new Set<ChartEntry['id']>(['stacked', 'scatter', 'radar', 'gauge',
 export const chartMaterials = ['dither', 'pixel', 'gooey', 'solid'] as const;
 export type ChartMaterial = (typeof chartMaterials)[number];
 export const chartsIntro = 'Forecast, bar, stacked bar, line, scatter, ranked bar, donut, radar, gauge and calendar charts as React components, with charts for comparing models. Each one comes in dither, pixel, gooey and solid.';
-export const chartInstall = 'npm install dither-charts@npm:@unlocalhosted/dither-charts';
+export const chartInstall = 'npm install @unlocalhosted/dither-charts';
 /** The import a chart needs for a material, and the material's value. */
 export function chartCode(chart: ChartEntry, material: ChartMaterial, palette: string, variants: Partial<Record<ChartEntry['id'], string | undefined>> = {}) {
   const chosen = variants[chart.id] ?? '', variant = ['halftone', 'raised', 'stacked', 'cloud', 'frontier'].includes(chosen) ? '' : chosen;
@@ -33,7 +33,7 @@ export function chartCode(chart: ChartEntry, material: ChartMaterial, palette: s
   const name = whole.has(chart.id) ? material : `${material}${shape}`;
   const data = chart.id === 'gauge' ? '' : `\n  data={${chart.data ?? 'days'}}`;
   const extra = [variant ? `\n  variant="${variant}"` : '', material === 'dither' ? '' : `\n  material={${name}}`, palette === (['stacked', 'radar', 'multiline'].includes(chart.id) ? 'iris' : 'tide') ? '' : `\n  palette="${palette}"`].join('');
-  return `import { ${chart.component}${material === 'dither' ? '' : `, ${name}`} } from 'dither-charts';\nimport 'dither-charts/styles.css';\n\n<${chart.component}${data}\n  ${chart.props}${extra}\n/>`;
+  return `import { ${chart.component}${material === 'dither' ? '' : `, ${name}`} } from '@unlocalhosted/dither-charts';\nimport '@unlocalhosted/dither-charts/styles.css';\n\n<${chart.component}${data}\n  ${chart.props}${extra}\n/>`;
 }
 
 /** The Charts page's sections: what someone wants to show, then the charts that show it. `mark` is an icon. */
