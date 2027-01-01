@@ -5,8 +5,8 @@ What one total is made of, with a list of the parts beside the ring.
 ## Example
 
 ```tsx
-import { DonutChart } from '@unlocalhosted/dither-charts';
-import '@unlocalhosted/dither-charts/styles.css';
+import { DonutChart } from 'dither-charts';
+import 'dither-charts/styles.css';
 
 export default function Costs() {
   return (

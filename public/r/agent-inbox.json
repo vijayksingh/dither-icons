@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-inbox",
+  "title": "Agent Inbox",
+  "description": "What agents are waiting for: the exact command to allow or deny, or a question with its choices, and what the others are doing now.",
+  "registryDependencies": [
+    "https://dithered.dev/r/dither-agent-parts.json",
+    "https://dithered.dev/r/agent-icons.json",
+    "https://dithered.dev/r/dither-parts.json",
+    "https://dithered.dev/r/dither-text.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/agent-inbox.tsx",
+      "content": "'use client';\nimport {InboxView, type AgentInboxProps} from './dither-agent-parts';\n\n/* ─────────────────────────────────────────────────────────\n * AGENT INBOX, plain: what is waiting for me?\n *\n * The same as DitherAgentInbox, without the dots.\n * ───────────────────────────────────────────────────────── */\n\nexport type {AgentInboxProps, InboxAgent, InboxAnswer} from './dither-agent-parts';\n\nexport function AgentInbox(props: AgentInboxProps) {\n  return <InboxView {...props}/>;\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

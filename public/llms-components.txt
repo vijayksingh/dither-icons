@@ -1,0 +1,1346 @@
+# Dither Kit components
+
+> Text that changes in six ways, a thinking line, a prompt box, a reply that streams in, tool calls, a permission question, a hand-off to other agents, a reply you can steer, check and undo, questions about selected words, a long chat that folds, a code diff, an inbox, a call monitor and a live run for agents, each dithered or plain, a progress bar, a spinner, a loading placeholder and an image component for React. Add the code to your project and change what you like.
+
+Every page of the component docs. Use the props and exports named here; do not invent others.
+
+# Components
+
+Parts for apps with an agent in them, and a few that every app needs. You copy them into your project.
+
+## What they are
+
+Parts for apps with an agent in them, and a few that every app needs: a chat, tool calls, permissions, progress, placeholders. They are React files that you copy into your project and change as you like. There is no package to keep up with.
+
+## Add one
+
+They install with the shadcn command, which also brings the files a component needs.
+
+```sh
+npx shadcn@latest add https://dithered.dev/r/dither-thinking.json
+```
+
+```tsx
+import { DitherThinking } from '@/components/ui/dither-thinking';
+
+<DitherThinking state="thinking" since={startedAt}>Reading 3 files</DitherThinking>
+```
+
+Without shadcn, copy the file and the files it imports from [GitHub](https://github.com/vijayksingh/dither-icons/tree/main/registry/default). React is the only package they need.
+
+## Dithered or plain
+
+The components for chats and agents come twice, with the same props. `Thinking` is one file with nothing but React in it. `DitherThinking` has the dots. You can start with one and change to the other by its name.
+
+## Colors
+
+| You give | You get |
+| --- | --- |
+| `colors="tide"` | One of the palettes: iris, tide, ember, moss, riso or phosphor |
+| `colors={['#ffc044', '#ea5a1f']}` | Your own two colors, light and deep |
+
+[Progress](/docs/components/progress), [Spinner](/docs/components/spinner), [Placeholder](/docs/components/placeholder) and [Image](/docs/components/image) call it `palette`. Text has the color of the text around it, so a component fits a light or a dark page by itself. Done is green and failed is red in all of them.
+
+## Motion
+
+With reduced motion everything goes to its end at once and nothing moves by itself. `animate={false}` does the same for one component, where it has that prop. What is off-screen doesn't draw.
+
+## What you still have to do
+
+They draw what you tell them. They don't call a model, keep a chat, or decide what an agent is allowed to do. [Async work](/docs/components/async-work) takes care of calls that race, fail or come late.
+
+# Thinking
+
+One line for what a model is doing, the seconds it has taken, and its thoughts when you open it.
+
+## Example
+
+[Open the live example](https://dithered.dev/components/thinking)
+
+One line for what a model is doing, how long it has taken, and its thoughts when you open it. It comes in two looks with the same props: `Thinking`, one file that needs only React, and `DitherThinking`, with a small shape that shows the state.
+
+It started from [Thinking in Beautiful UI](https://www.beautifului.dev/#thinking) by Shane Levine, under the MIT license.
+
+```tsx
+<DitherThinking mark={eclipse} state={state} since={startedAt} until={endedAt} thoughts={thoughts}>
+  {status}
+</DitherThinking>
+```
+
+## Add it
+
+```sh
+npx shadcn@latest add https://dithered.dev/r/dither-thinking.json
+```
+
+```tsx
+import { DitherThinking } from '@/components/ui/dither-thinking';
+
+<DitherThinking
+  state={state}
+  since={startedAt}
+  until={endedAt}
+  thoughts={thoughts}
+/>
+```
+
+For the look without dots, add `thinking` and use `Thinking`. The props are the same.
+
+## Props
+
+| Prop | Meaning |
+| --- | --- |
+| `state` | `'thinking'`, `'writing'`, `'waiting'`, `'done'` or `'failed'` |
+| `children` | What it is doing: "Reading 3 files". Left out, it says "Thinking", "Writing", "Waiting for you", "Thought for 14 seconds" or "Stopped" |
+| `since`, `until` | When it began and ended. The seconds show after three, which keeps a short thought from flickering |
+| `thoughts` | What it thinks, so far. The line opens to show it, and the newest stays in view unless someone scrolls up |
+| `open`, `onOpenChange` | If you keep that yourself. It starts closed |
+| `doing` | Dithered only. A status of your own, when the words don't say it |
+| `mark` | Dithered: the shape. Left out, it is `alive`, which changes with what it is doing. Plain: a function that draws a picture for a state |
+| `material` | Dithered only. `dust` if left out, or `dots`, `sand` or `blocks`. See [Pixels](/pixels) |
+| `still` | Dithered only. The shape doesn't move |
+| `size`, `colors` | Dithered only. The square the shape takes, 60 px if left out, and light and deep as `#rrggbb` |
+
+## One ball, many shapes
+
+The ball is made of dots, and each dot is a piece of whatever it turns into. A jellyfish's arms are the lower rows of the ball, pulled out. So any shape can turn into any other one.
+
+| Status | Shape | How it moves |
+| --- | --- | --- |
+| `thinking` | `jellyfish` | The bell closes fast and opens slowly, and the arms come after |
+| `reading` | `eye` | It jumps along the lines and blinks |
+| `waiting` | `eye` | It looks at you |
+| `searching` | `spider` | Four legs push while four reach |
+| `fetching` | `shoal` | Many fish turn as one, and light runs through them |
+| `writing` | `pencil` | It writes a line, lifts, and starts the next |
+| `running` | `prompt` | A command is typed and sent, and leaves upward |
+| `testing` | `flask` | It sways, and bubbles rise in it |
+| `comparing` | `butterfly` | Two wings that are the same |
+| `sending` | `dandelion` | It sways, and a gust takes seeds with it |
+| `loading` | `cotton` | A silky seed sinks through the air, and a breath lifts it again |
+| `answering` | the ball | It swells with each word |
+| `done` | `check` | For a few seconds, and then it is the ball, in green |
+| `failed` | `cross` | For a few seconds, and then it is the ball, in red |
+
+This is `alive`. It finds the status in the words: "Reading 3 files" is `reading`. While nothing says more than thinking, it is a jellyfish most of the time and something else in between.
+
+For your own, give `morphs` a shape for each status. `drawn` makes one from any svg path, and `lettered` from a letter or an emoji. The Pixels studio at `/pixels` does this without code.
+
+```tsx
+const mark = morphs({
+  thinking: jellyfish,
+  building: drawn('hammer', HAMMER_PATH),
+  paying: drawn('card', CARD_PATH, {stroke: 2}),
+});
+
+<DitherThinking mark={mark} doing="building">Building the site</DitherThinking>
+```
+
+## Colors and states
+
+While it works it has the colors of its theme. When it is done it turns green, and when it fails it turns red, in every theme. The color goes through the shape from one side to the other, dot by dot.
+
+Green is kept for what is really done. In a [streaming reply](/docs/components/streaming-reply), work that says "Not checked" keeps its own colors until the check passes, and so does an answer that can go on. A finished answer goes back to its theme after a moment.
+
+`colors` takes the name of a palette, such as `"tide"`, `"moss"` or `"riso"`, or two colors of your own: `['#4cc3c8', '#2b56d8']`. Everything dithered here takes the same. `state="idle"` is the ball in its own colors, with nothing to say.
+
+## The other shapes
+
+| Shape | How it moves | How it rests |
+| --- | --- | --- |
+| `orb` | The light goes around a sphere | Lit from above |
+| `eclipse` | A shadow crosses a disc | A crescent |
+| `ring` | A hoop turns over, and a light runs along it | A circle |
+| `ripple` | Waves leave the middle | Still rings |
+| `tide` | Liquid rises and falls in a round window | Half full, and level |
+| `solid` | A cube turns a quarter, rests, and turns again | A corner view, the way boxes are drawn |
+
+While it thinks, a few grains of dust go around the shape on one orbit. While it writes, it moves at about half the speed. While someone has to answer, it holds still. When it is done it ends the turn it is in and rests. When it fails, its light goes down.
+
+The words are plain text with no dots on them. The shape draws only while something moves and while it is on the screen. With reduced motion it stands in its resting place.
+
+A [streaming reply](/docs/components/streaming-reply) takes the same shapes: `<DitherStreamingReply mark={eclipse} … />`. For a shape without words there is `DitherMark`, in `dither-marks`.
+
+## Your own shape
+
+A shape made of the ball's dots answers where each dot goes. `u` and `v` are its place in the ball, from -1 to 1, and it gives back a place and how much ink the dot has:
+
+```tsx
+const wave: ThinkingMark = {
+  name: 'wave',
+  speed: 0.5,
+  pose: ({u, v}, {turn}) => [u, v * 0.4 + 0.3 * Math.sin(u * 3 + turn), 0.7],
+};
+```
+
+The older kind is drawn on a fixed grid. It can't turn into another shape. A shape answers one question: how much ink is there at this place, from 0 to 1? The dots, the dust, the colors and the states are done for you.
+
+```tsx
+const pulse: ThinkingMark = {
+  name: 'pulse',
+  speed: 0.5,
+  ink: (x, y, {size, turn, light}) =>
+    Math.hypot(x, y) < size * (0.8 + 0.2 * Math.cos(turn)) ? 0.2 + 0.6 * light.on : 0,
+};
+```
+
+`x` and `y` are in px from the middle. `turn` is how far it has come, and is a whole number of turns at rest, so use it in a way that looks the same after each turn.
+
+# Streaming reply
+
+What a model answers, while it is being written.
+
+## Example
+
+[Open the live example](https://dithered.dev/components/streaming-reply)
+
+What a model answers, while it is being written. It comes in two looks with the same props: `StreamingReply`, one file that needs only React, and `DitherStreamingReply`, with a sphere whose dust becomes the words.
+
+It is a port of [Streaming Text from Beautiful UI](https://www.beautifului.dev/#streaming-text) by Shane Levine, under the MIT license.
+
+## Add it
+
+```sh
+npx shadcn@latest add https://dithered.dev/r/dither-streaming-reply.json
+```
+
+```tsx
+import { DitherStreamingReply } from '@/components/ui/dither-streaming-reply';
+
+<DitherStreamingReply
+  text={text}
+  streaming={answering}
+  status={status}
+  sources={sources}
+  suggestions={next}
+  onSuggest={ask}
+  onRetry={retry}
+  onRate={rating => save(rating)}
+/>
+```
+
+For the look without dots, add `streaming-reply` and use `StreamingReply`. The props are the same.
+
+## What it does
+
+| Part | How it works |
+| --- | --- |
+| Waiting | Says "Thinking", or the `status` you give it, until the first word |
+| Text | Comes out a word at a time and at an even pace, however uneven the pieces are. The further it is behind, the faster it goes |
+| Markdown | Headings, lists, tables, quotes, code, links, bold and italic. A mark that is only half written is held back |
+| Sources | `[1]` in the text becomes a link with the name of the source. A button at the end lists them all |
+| Copy, rate, try again | Appear after the last word. Room for them is kept from the start, so what is below doesn't move |
+| What to ask next | A list of questions, one press each |
+| Stopped or failed | The words that did arrive stay, with "Stopped" or your error under them |
+
+A part that isn't given isn't shown. With `text` alone it is a formatted text and a copy button.
+
+## Props
+
+| Prop | Meaning |
+| --- | --- |
+| `text` | The whole text so far. Add to it as more comes in. A different text starts from its first word |
+| `children` | What comes before the text, such as [tool calls](/docs/components/tool-calls) |
+| `streaming` | More is coming |
+| `status` | What it is doing before the next words. It can also come in the middle of an answer |
+| `stopped`, `error` | How it ended, if it didn't end by itself |
+| `sources` | `title`, `href` and a short `name` for each, in the order of their numbers |
+| `suggestions`, `onSuggest(text)` | What could be asked next |
+| `onContinue` | There is more to do. When the answer stops it shows Go on, and the sphere breathes and is a button too |
+| `rating` | The rating, if you keep it yourself |
+| `onUndo` | Takes the answer back. The words leave first, and then it is called |
+| `check`, `onCheck` | Whether the work was checked: `state` is `'none'`, `'running'`, `'passed'` or `'failed'`, and `label` says it in your words. `onCheck` adds a button |
+| `notes` | What someone said while the answer was coming in: `id`, `text`, and `read` once the model has it |
+| `onRetry`, `onRate('good' \| 'bad' \| null)` | Show their buttons when given |
+| `copy` | `false` hides the copy button |
+| `render(text)` | Draws the text with your own Markdown component |
+
+It uses the color of the text around it. HTML in the text is shown as text, links open only pages and mail, and a picture becomes a link, so an answer can't load anything by itself.
+
+## The dithered look
+
+A small sphere stands beside the answer, and the dither does its shading. The dust it is made of becomes the words. The text itself has no dots on it.
+
+| When | The sphere | The dust |
+| --- | --- | --- |
+| It waits | Its light goes around | Loose grains circle it |
+| The answer begins | It lets go | The grains become the first words |
+| It writes | It swells a little with the words | Each word settles out of the empty side of its line |
+| It is done | The light turns to the pointer | The last grains fall back |
+| It fails | The light and the color go out |  |
+| Someone presses a button or a question | It swells once | Some comes loose and settles again |
+
+Give it the colors of the model, light and deep: `colors={['#ffc044', '#ea5a1f']}`. Then people can see which model answered. Without them it is teal and blue. The sphere is one of six shapes: give another with `mark`. See [Thinking](/docs/components/thinking).
+
+The sphere takes 64 px on the left. On a screen narrower than 600 px it stands above the text.
+
+The dust is cut from the words as the page draws them, a px each. A grain that is half a px from its place is already part of the letter, which makes a letter sharp as soon as it can be read. How far the dust comes, from where and how fast differs for every word.
+
+The real text is in the page from the start. People can select and copy it, and screen readers can read it. The CSS Custom Highlight API hides a word while it is dust. In browsers without it, words appear at once beside the sphere. With reduced motion the sphere stands still and there is no dust.
+
+It draws only while something moves.
+
+## Steering it, and going on
+
+Let people send while it works with `steer` on the [prompt box](/docs/components/prompt-box), and put what they send in `notes`. Each shows under the answer as "Not read yet". A bead leaves its line, flies to the sphere and goes around it. Set `read` when your agent has picked the message up: the bead sinks in, and the line says "Read".
+
+When the answer stops and there is more to do, give `onContinue`. Set `streaming` again and add to the same `text`, and it goes on from the last word.
+
+## It follows the tools
+
+Put [tool calls](/docs/components/tool-calls) in a reply, and the ball turns into what is running: an eye for Read, a pencil for Edit, a prompt for Run. A `status` of yours comes first.
+
+## Checked, undone, and where it came from
+
+A finished answer can still be wrong. With `check` it says whether anything has looked at the work. A line of dots around the sphere stays open until the check passes, and then it closes.
+
+`onUndo` adds an undo button. The words go back into the sphere as dust, all over it. Give the same `text` again and they come out of it. Putting the files back is up to your app. Return a promise from it, and if that fails the words come back.
+
+Pointing at a source lights up the sentences that came from it, and so does pointing at the citation in the text. This uses the CSS Custom Highlight API. Browsers without it show the sources and skip the light.
+
+## What we changed from the original
+
+- The text is yours. The original plays a list of example words in a loop.
+- New: Markdown, the status, stopping, errors, and buttons that do something.
+- Left out: the pictures of the sources.
+
+# Tool calls
+
+The tools an agent uses, a line each: what it is, what it is used on and what came of it.
+
+## Example
+
+[Open the live example](https://dithered.dev/components/tool-calls)
+
+What an agent does before it answers, and what came of it. It comes in two looks with the same props: `ToolCalls`, one file that needs only React, and `DitherToolCalls`, where the icon of each tool flies out of the reply's sphere.
+
+It is a port of [Tool Chips from Beautiful UI](https://www.beautifului.dev/#tool-chips) by Shane Levine, under the MIT license.
+
+## Add it
+
+```sh
+npx shadcn@latest add https://dithered.dev/r/dither-tool-calls.json
+```
+
+```tsx
+import { DitherToolCalls } from '@/components/ui/dither-tool-calls';
+
+<DitherToolCalls
+  calls={calls}
+/>
+```
+
+For the look without dots, add `tool-calls` and use `ToolCalls`. The props are the same.
+
+## What it does
+
+| Part | How it works |
+| --- | --- |
+| A line | The tool, what it is used on, and the result. Without a result it shows how long the call took |
+| Running | The seconds show after two, which keeps quick calls from flickering |
+| Failed | The result is red |
+| What the tool wrote | A line with `output` opens. While more comes in, the end stays in view unless someone scrolls up |
+| All done | The lines fold into "Used 6 tools in 13 s" after about a second. If the last call failed they stay open |
+
+## Props
+
+| Prop | Meaning |
+| --- | --- |
+| `calls` | `id`, `name` and `state` for each: `'asking'`, `'running'`, `'done'`, `'failed'` or `'denied'`. `detail`, `result`, `output`, `icon`, `start` and `end` if you have them |
+| `mark(call)` | Plain only: the picture beside a line. Without it there is a ring, a check or a cross |
+| `agent` in a call | Another agent does it. `name` is who, `detail` is what it does right now, `agent.icon` is its picture and `agent.colors` are its own two colors |
+| `state` in a call | `'asking'`, `'running'`, `'done'`, `'failed'`, `'denied'` or `'stopped'` |
+| `usual` in a call | How long it usually takes, in ms. It needs `start`. Well past that, the line says what is usual |
+| `onStop(id)` | Adds a Stop it button to a call that takes too long. Set the call to `'stopped'` when it has stopped |
+| `ask` in a call | What stands under its line while it is `'asking'`, such as a [Permission](/docs/components/permission) |
+| `label`, `asking` | Said while calls are running, and while one waits for an answer. "Working" and "Waiting for you" if left out |
+| `open`, `onOpenChange` | If you keep that yourself |
+| `colors` | Dithered only: light and deep, as `#rrggbb`. Inside a reply it takes the reply's |
+
+## In a streaming reply
+
+Put it inside the reply. It stands above the text, and the reply doesn't say "Thinking" as well.
+
+```tsx
+<DitherStreamingReply text={text} streaming={answering}>
+  <DitherToolCalls calls={calls} />
+</DitherStreamingReply>
+```
+
+## The dithered look
+
+- A call starts: the icon of its tool comes out of the sphere of the reply and flies to its line, with some dust behind it. The sphere is smaller by as much.
+- It runs: the icon keeps drawing itself.
+- It is done: the icon rests, and a small ball of light takes the result home. The sphere swells.
+- It fails: the icon turns grey, and nothing comes home.
+
+People can see what is going on, and how much, without reading a line. Icons travel in a lane beside the column and don't fly over the ones that are there.
+
+The icon follows from the name of the tool, and for a command from the command: `npx tsc` is TypeScript and `git commit` is Git. Give a call its own `icon` for anything else. Outside a reply there is no sphere, and icons appear at their lines.
+
+The lines are plain text with no dots on them. With reduced motion nothing flies. A finished call is also said to screen readers.
+
+## Handing work to other agents
+
+```tsx
+<DitherToolCalls calls={[
+  {id: 'line', name: 'Line', detail: 'Writing line.html', state: 'running', agent: {colors: ['#4cc3c8', '#2b56d8']}},
+]} />
+```
+
+An agent leaves the sphere as the icon of its work. The icon is found by its name: "Calendar" is a calendar, "Reviewer" is a diff, and a name that says nothing about the work is a robot in the agent's own colors. To choose one yourself, name it in `agent.icon`. It draws itself while the agent works, and `detail` can change as often as you like. When it is done, a ball of light in the agent's colors goes home. The folded line counts agents and tools apart: "4 agents and 1 tool".
+
+## What we changed from the original
+
+- The calls are yours. The original plays a list of examples.
+- New: failures, times, output that keeps coming, and folding when all is done.
+- Left out: the chips with changed files. Say "+4 −4" as the result.
+
+# Permission
+
+An agent asks before it does something: allow it once, always, not at all, or say what to do instead.
+
+## Example
+
+[Open the live example](https://dithered.dev/components/permission)
+
+An agent wants to do something: allow it, or not? It comes in two looks with the same props: `Permission`, one file that needs only React, and `DitherPermission`, where the yes is made of dots.
+
+It started from [Approval Card in Beautiful UI](https://www.beautifului.dev/#approval-card) by Shane Levine, under the MIT license.
+
+## Add it
+
+```sh
+npx shadcn@latest add https://dithered.dev/r/dither-permission.json
+```
+
+```tsx
+import { DitherPermission } from '@/components/ui/dither-permission';
+
+<DitherPermission
+  name="Run"
+  what="npm publish --access public"
+  why="A published version can’t be replaced."
+  risky
+  onAnswer={(answer, instead) => reply(answer, instead)}
+/>
+```
+
+For the look without dots, add `permission` and use `Permission`. The props are the same.
+
+## What it does
+
+| Answer | How it works |
+| --- | --- |
+| Allow | One press |
+| Hold to allow | With `risky`. The button fills in a second, and letting go drains it. Enter and Space can be held too. A short press of a key, or a press from a screen reader, asks for a second one |
+| Always | Shown with `always`, in your words: "Always allow npm pack". It isn't offered for what is `risky` |
+| Deny | One press |
+| Say what to do instead | A line to write in. It denies, and hands over the words |
+
+What it wants to run is always shown in full. If an answer can't be sent, the question comes back.
+
+## Props
+
+| Prop | Meaning |
+| --- | --- |
+| `name`, `what` | What it wants to do: `Run`, `npm pack`. Leave them out inside a tool call |
+| `why` | Why it asks, or what will happen |
+| `risky` | It can't be undone |
+| `always` | Offers to stop asking, and says for what |
+| `onAnswer(answer, instead)` | `'once'`, `'always'` or `'deny'`, and the words if there are any. If it returns a promise that fails, they can answer again |
+| `icon` | A picture beside `name`. The dithered look finds one by itself |
+| `colors` | Dithered only: light and deep, as `#rrggbb`. Inside a reply it takes the reply's |
+
+It only asks. Your agent has to wait for the answer, and nothing here stops a tool from running.
+
+## In a tool call
+
+Set the call to `'asking'` and put the question in `ask`. When the answer comes, set it to `'running'` or `'denied'`.
+
+```tsx
+<DitherToolCalls calls={[{
+  id: call.id, name: 'Run', detail: 'npm pack', state: 'asking',
+  ask: <DitherPermission why="Makes the file that goes to npm." onAnswer={answer} />,
+}]} />
+```
+
+## The dithered look
+
+- It asks: the icon of the tool flies out of the sphere and waits at its line. The sphere stops turning and looks at the question.
+- Someone points: the icon leans forward for Allow and back for Deny. The dots in the Allow button swell under the pointer.
+- Someone holds: dots fill the button from the left.
+- Allowed: the dots leave the button and go into the icon, and it starts.
+- Denied: the icon flies back into the sphere, and a grey trace stays at the line.
+
+The words always have clear ground around them. With reduced motion nothing flies, and a held press still fills the button.
+
+# Prompt box
+
+Where someone writes to a model.
+
+## Example
+
+[Open the live example](https://dithered.dev/components/prompt-box)
+
+Where someone writes to a model. It comes in two looks with the same props: `PromptBox`, one file that needs only React, and `DitherPromptBox`, which has a field of dots inside that follows what is going on.
+
+It is a port of [Prompt Bar from Beautiful UI](https://www.beautifului.dev/#prompt-bar) by Shane Levine, under the MIT license.
+
+## Add it
+
+```sh
+npx shadcn@latest add https://dithered.dev/r/dither-prompt-box.json
+```
+
+```tsx
+import { DitherPromptBox } from '@/components/ui/dither-prompt-box';
+
+<DitherPromptBox
+  onSend={({ text, files, model }) => send(text, files, model)}
+  busy={answering}
+  onStop={stop}
+  models={models}
+  mentions={sources}
+  commands={commands}
+  files
+/>
+```
+
+For the look without dots, add `prompt-box` and use `PromptBox`. The props are the same.
+
+## What it does
+
+| Part | How it works |
+| --- | --- |
+| Text | Grows up to ten lines, then scrolls. Enter sends, and Shift+Enter starts a new line |
+| Files | A button, a drop on the box, or a paste. Pictures show a small preview, and each file can be removed |
+| `@` | Opens a list of sources that narrows as you type. Arrows move, Enter or Tab picks, Escape closes |
+| `/` | The same for commands, and only at the start of a message |
+| Model | A menu with the models you give it. With one model it is only a name |
+| Send | Off while there is nothing to send |
+| Stop | Takes the place of Send while `busy`. A new message can be written meanwhile |
+
+A part that isn't given isn't shown. With `onSend` alone it is a text box and a button.
+
+## Props
+
+| Prop | Meaning |
+| --- | --- |
+| `onSend({text, files, model})` | Gets the message. If it returns a promise that fails, the text and files come back with "That didn't send" |
+| `busy`, `onStop` | An answer is on its way, and how to stop it |
+| `picked` in the message | What was chosen after @ and /, with its `kind`, `id` and `name`, for two files with the same name |
+| `quote`, `onQuoteRemove` | Words the message is about, shown above the text and sent with it. [Ask about this](/docs/components/ask-about-this) fills it |
+| `steer` | A message can be sent while it is busy. With text in the box the button sends, and without it stops |
+| `value`, `onValueChange` | The text, if you keep it yourself |
+| `models`, `model`, `onModelChange` | `id`, `name`, `detail`, `icon` and `colors` for each. Leave out `model` and the box remembers it |
+| `files` | `true`, or the kinds to take: `"image/*,.pdf"`. That limits the file button only. A drop or a paste takes anything |
+| `mentions`, `commands` | What `@` and `/` offer, in the same form as models |
+| `placeholder`, `label`, `disabled`, `autoFocus` | As on a text field |
+
+It uses the color of the text around it, and `--popover` for its background when there is one.
+
+## The dithered look
+
+The box is filled with halftone dots, in the colors of the model that is picked.
+
+- Write: the field grows out of the send button as the message gets longer, and each key sends a ripple through it from the cursor. The dots draw back from the words.
+- Send: each letter stays whole until its turn. Then it leaves a dot at a time, nearest the button first, and takes the model's color on the way in. The button lets go of one large ripple, and the field empties.
+- Wait: rings leave the stop button until the answer is done.
+- Change the model: its colors spread through the box from its name, and the name morphs.
+- Point at it, or hold a file over it: the dots there swell.
+
+Give a model its own `colors`, light and deep: `['#ffc044', '#ea5a1f']`. Without them the field is teal and blue.
+
+It draws only while something moves. With reduced motion the field changes without moving, and the text goes at once.
+
+## What we changed from the original
+
+- Stop is new. The original has only Send.
+- Files are real. The original adds example names.
+- Left out: dictation, which needs a speech service, and the rainbow when the best model is picked.
+
+# Ask about this
+
+Select words in an answer and ask about them.
+
+## Example
+
+[Open the live example](https://dithered.dev/components/ask-about-this)
+
+Someone selects words in an answer and asks about them. It comes in two looks with the same props: `AskAbout`, one file that needs only React, and `DitherAskAbout`, where the words fly to the prompt box as dust.
+
+```tsx
+const box = useRef<HTMLDivElement>(null);
+const [quote, setQuote] = useState('');
+
+<DitherAskAbout to={box} onAsk={setQuote}>
+  <DitherStreamingReply text={text} />
+</DitherAskAbout>
+
+<div ref={box}>
+  <DitherPromptBox quote={quote} onQuoteRemove={() => setQuote('')} onSend={({text, quote}) => send(text, quote)} />
+</div>
+```
+
+A button shows up above the selection, and below it on touch screens, where the phone puts its own menu above. Escape hides it. It works around any text, and only for a selection that is all inside.
+
+| Prop | Meaning |
+| --- | --- |
+| `onAsk(quote)` | The words, on one line |
+| `label` | What the button says. "Ask about this" if you leave it out |
+| `to` | Dithered only: what the prompt box is in |
+| `colors` | Dithered only: light and deep, as `#rrggbb` |
+
+The words in the answer stay where they are. With reduced motion the quote appears at once.
+
+## Add it
+
+```sh
+npx shadcn@latest add https://dithered.dev/r/dither-ask-about.json
+```
+
+```tsx
+import { DitherAskAbout } from '@/components/ui/dither-ask-about';
+
+<DitherAskAbout
+  to={promptBox}
+  onAsk={setQuote}
+/>
+```
+
+For the look without dots, add `ask-about` and use `AskAbout`. The props are the same.
+
+# Earlier messages
+
+When a chat gets too long for the model, its start folds into one line with what the model still knows.
+
+## Example
+
+[Open the live example](https://dithered.dev/components/earlier-messages)
+
+A model can keep only so much of a chat in mind, so apps hand it a summary of the start. This shows that it happened: the first messages fold into one line that says what the model still knows. It comes in two looks with the same props: `Earlier`, one file that needs only React, and `DitherEarlier`, where the messages go into a small sphere as dust.
+
+```tsx
+<DitherEarlier folded={summary !== null} count={old.length} summary={summary}>
+  {old.map(message => <Message key={message.id} {...message} />)}
+</DitherEarlier>
+{recent.map(message => <Message key={message.id} {...message} />)}
+```
+
+| Prop | Meaning |
+| --- | --- |
+| `children` | The messages. They look as they always did until they fold |
+| `folded` | Your app has replaced them with a summary |
+| `count` | How many there are |
+| `summary` | What the model still knows of them |
+| `colors` | Dithered only: light and deep, as `#rrggbb` |
+
+Pressing the line shows the messages again, a little paler, because the model no longer has them. It doesn't write the summary, and it doesn't decide when a chat is too long.
+
+## Add it
+
+```sh
+npx shadcn@latest add https://dithered.dev/r/dither-earlier.json
+```
+
+```tsx
+import { DitherEarlier } from '@/components/ui/dither-earlier';
+
+<DitherEarlier
+  folded={tooLong}
+  count={6}
+  summary={summary}
+/>
+```
+
+For the look without dots, add `earlier` and use `Earlier`. The props are the same.
+
+# Code diff
+
+What an edit changes in a file.
+
+## Example
+
+[Open the live example](https://dithered.dev/components/code-diff)
+
+What an edit changes in a file, and whether to keep it. It comes in two looks with the same props: `CodeDiff`, one file that needs only React, and `DitherCodeDiff`, where the old lines blow away.
+
+```tsx
+<DitherCodeDiff file="prompt-box.tsx" before={before} after={after} state={state}
+  onApply={() => setState('applied')} onReject={() => setState('rejected')} onUndo={() => setState('proposed')} />
+```
+
+Give it both texts and it finds what changed. Lines that stay the same fold away, except three around each change. In a line that was changed a little, the words that differ are marked.
+
+| Prop | Meaning |
+| --- | --- |
+| `file` | Its name |
+| `before`, `after` | The whole text, before the edit and after it |
+| `state` | `'proposed'`, `'applied'` or `'rejected'` |
+| `onApply`, `onReject`, `onUndo` | Each button shows only when you give its function |
+| `context` | How many lines to show around a change. 3 if you leave it out |
+
+It shows the edit and doesn't write files. There are no syntax colors yet.
+
+## Add it
+
+```sh
+npx shadcn@latest add https://dithered.dev/r/dither-code-diff.json
+```
+
+```tsx
+import { DitherCodeDiff } from '@/components/ui/dither-code-diff';
+
+<DitherCodeDiff
+  file="prompt-box.tsx"
+  before={before}
+  after={after}
+  state={state}
+  onApply={apply}
+  onReject={reject}
+/>
+```
+
+For the look without dots, add `code-diff` and use `CodeDiff`. The props are the same.
+
+## The dithered look
+
+- Proposed: one field of dots runs along the edge of each change.
+- Applied: the old lines blow away, and a wave of dots goes through the new ones and takes their green with it.
+- Rejected: the new lines blow away, and the old ones lose their red.
+
+# Agent inbox
+
+What agents are waiting for.
+
+## Example
+
+[Open the live example](https://dithered.dev/components/agent-inbox)
+
+What your agents are waiting for, with the ones that need you first. It comes in two looks with the same props: `AgentInbox` and `DitherAgentInbox`.
+
+```tsx
+<DitherAgentInbox
+  agents={agents}
+  onAnswer={(id, answer) => send(id, answer)}
+  onOpen={id => open(id)}
+  heard={lastMessageAt}
+/>
+```
+
+## Add it
+
+```sh
+npx shadcn@latest add https://dithered.dev/r/dither-agent-inbox.json
+```
+
+```tsx
+import { DitherAgentInbox } from '@/components/ui/dither-agent-inbox';
+
+<DitherAgentInbox
+  agents={agents}
+  onAnswer={(id, answer) => send(id, answer)}
+  onOpen={id => open(id)}
+  heard={lastMessageAt}
+/>
+```
+
+For the look without dots, add `agent-inbox` and use `AgentInbox`. The props are the same.
+
+## What it shows
+
+| An agent | What you see |
+| --- | --- |
+| Wants to run something | The exact command, with Allow and Deny |
+| Has a question | The question, and up to three answers as buttons |
+| Stopped | What went wrong, and a place to tell it what to do |
+| Works or is done | One line. Finished ones fold up |
+
+## Props
+
+| Prop | Meaning |
+| --- | --- |
+| `agents` | The list. Leave it out while it loads |
+| `onAnswer(id, answer)` | Gets the button's label or the typed words. If it returns a promise that fails, the answer can be sent again |
+| `onOpen(id)` | Someone wants to see the agent |
+| `heard` | When you last heard from your server. After 30 seconds without news the list says so |
+| `done` | How many finished ones show at first |
+| `now` | The time, if you keep it yourself |
+| `animate` | `false` holds it still. The numbers go on |
+
+## An agent
+
+| Field | Meaning |
+| --- | --- |
+| `id`, `name`, `task` | Which one it is, and what it was asked to do. Its name gives it its picture |
+| `state`, `since` | How it is, and since when |
+| `call` | What it wants to do, is doing, or did last: `tool`, `name` and `result` |
+| `says` | Its question, or a word about the call |
+| `answers` | Up to three, the recommended one first. `{ label, risky: true }` takes two presses |
+| `suggests` | The answer it would choose itself |
+| `blocks` | How many other agents wait for this one |
+
+Text from an agent is shown as text and never as HTML.
+
+# Agent calls
+
+The command an agent is running, what it prints, and how long it usually takes.
+
+## Example
+
+[Open the live example](https://dithered.dev/components/agent-calls)
+
+The command an agent runs, what it prints, and whether it takes longer than usual. It comes in two looks with the same props: `AgentCalls` and `DitherAgentCalls`.
+
+```tsx
+<DitherAgentCalls
+  calls={calls}
+  earlier={{ 'npx tsc --noEmit': durations }}
+  onStop={id => stop(id)}
+/>
+```
+
+## Add it
+
+```sh
+npx shadcn@latest add https://dithered.dev/r/dither-agent-calls.json
+```
+
+```tsx
+import { DitherAgentCalls } from '@/components/ui/dither-agent-calls';
+
+<DitherAgentCalls
+  calls={calls}
+  earlier={{ 'npx tsc --noEmit': durations }}
+  onStop={id => stop(id)}
+/>
+```
+
+For the look without dots, add `agent-calls` and use `AgentCalls`. The props are the same.
+
+## What it shows
+
+| Part | How it works |
+| --- | --- |
+| What is still failing | It says so at the top, and lets go of what was fixed later |
+| How long it takes | A line shows where it is between its usual time and its longest. You need `earlier` for that |
+| Stop | A button appears when a call has passed every earlier run |
+| What it wrote | The last lines while it runs, and all of it when you open the call |
+
+## Props
+
+| Prop | Meaning |
+| --- | --- |
+| `calls` | The list. Leave it out while it loads |
+| `earlier` | How long earlier runs of each kind took, in ms |
+| `onStop(id)` | Someone pressed Stop. If it returns a promise that fails, it can be pressed again |
+| `now` | The time, if you keep it yourself |
+| `animate` | `false` holds it still. The numbers go on |
+
+## A call
+
+| Field | Meaning |
+| --- | --- |
+| `id` | Which one it is |
+| `tool` | `'Bash'` if left out. It gives the call its icon, and so does the command |
+| `what` | The command in full, or what another tool was used on |
+| `kind` | What to compare it with. It is `what` if left out |
+| `start`, `end` | Leave `end` out while it runs |
+| `result`, `failed` | What came of it in a few words, and whether it failed |
+| `output` | What it wrote. Take out passwords and keys first |
+
+# Agent team
+
+Who is working and who is waiting for whom.
+
+## Example
+
+[Open the live example](https://dithered.dev/components/agent-team)
+
+Who is working and who waits for whom. Each agent has a lane, and each bar is a step. It comes in two looks with the same props: `AgentRun` and `DitherAgentRun`.
+
+```tsx
+<DitherAgentRun title="Prototype four charts" steps={steps} startedAt={run.startedAt} defaultOpen />
+```
+
+It works while the run goes on and after it is over. Drag it to look back.
+
+## Add it
+
+```sh
+npx shadcn@latest add https://dithered.dev/r/dither-agent-run.json
+```
+
+```tsx
+import { DitherAgentRun } from '@/components/ui/dither-agent-run';
+
+<DitherAgentRun
+  title="Prototype four charts"
+  steps={steps}
+  startedAt={run.startedAt}
+  window={40}
+  defaultOpen
+/>
+```
+
+For the look without dots, add `agent-run` and use `AgentRun`. The props are the same.
+
+## Props
+
+| Prop | Meaning |
+| --- | --- |
+| `title` | What the run is for |
+| `steps` | Every step of every agent |
+| `startedAt` | When it started. Leave it out once the run is over |
+| `now` | Seconds into the run, if you keep the time yourself |
+| `running` | Whether it goes on. Set it when there can be a moment between two steps |
+| `open`, `defaultOpen`, `onOpenChange` | Whether the lanes show |
+| `window` | Seconds in view. A narrow card shows fewer |
+| `looks` | Which picture an agent has, from 0 to 29. Its name decides if you don't |
+| `animate` | `false` holds it still. The numbers go on |
+
+## A step
+
+| Field | Meaning |
+| --- | --- |
+| `id`, `agent` | Which one it is, and whose. Agents have lanes in the order they first appear |
+| `tool`, `name` | What it uses and what on. The tool gives the step its icon |
+| `start`, `end` | Seconds from the start of the run. Leave `end` out while it runs. A `start` still to come is a planned step |
+| `result`, `failed` | What came of it, and whether it failed |
+| `waiting` | The agent waits. Its `name` says for whom |
+| `from` | The `id` of the step that handed this one its work |
+
+## Keys
+
+It is one stop for Tab. Left and right go along an agent's steps, up and down change the agent, and Escape goes back to now.
+
+# Text
+
+Text that changes into other text.
+
+## Example
+
+[Open the live example](https://dithered.dev/components/text)
+
+A text that changes into another one. What both have in common stays and slides, and only the rest changes, through dots.
+
+```tsx
+import { Morph, dust } from '@/components/ui/dither-text';
+
+<Morph>{status}</Morph>
+<Morph change={dust}>{status}</Morph>
+```
+
+## Add it
+
+```sh
+npx shadcn@latest add https://dithered.dev/r/dither-text.json
+```
+
+```tsx
+import { Morph, rearrange } from '@/components/ui/dither-text';
+
+<Morph change={rearrange}>{status}</Morph>
+```
+
+## Six ways to change
+
+| change | What it does |
+| --- | --- |
+| `rearrange` | The same dots travel and build the next text. This is the one you get if you don't choose |
+| `crumble` | It thins into dots, and the next text gathers behind it |
+| `dust` | It blows away as grains, and the next one settles |
+| `liquid` | One shape melts into the other |
+| `halftone` | It shrinks to printed dots, which swell into the next |
+| `resolution` | It drops to large pixels, changes and gets sharp |
+
+Each is an export of its own, so your app carries only the ones it uses. `TextChanges` sets one for everything inside it.
+
+```tsx
+<TextChanges.Provider value={dust}>
+  <App />
+</TextChanges.Provider>
+```
+
+## Props
+
+| Prop | Meaning |
+| --- | --- |
+| `children` | A text or a number. A number that goes down rolls the other way |
+| `change` | One of the six |
+| `by` | `'letter'` changes only the letters that differ. `'word'` changes every word that differs as a whole |
+| `quiet` | It just changes, for text that does so all the time, such as seconds |
+
+## Reading and copying
+
+The real text is in the page the whole time. It can be selected, copied and read out, and what moves is a copy that lies over it. With reduced motion the text just changes.
+
+# Progress
+
+The small dots of the track are what is left, and they swell as the value reaches them.
+
+## Example
+
+[Open the live example](https://dithered.dev/components/progress)
+
+Small dots are what is left, and they swell as the value reaches them. It answers to the work and not to a clock, so people can see more than a number.
+
+## Add it
+
+```sh
+npx shadcn@latest add https://dithered.dev/r/dither-loader.json
+```
+
+```tsx
+import { DitherProgress } from '@/components/ui/dither-loader';
+
+<DitherProgress
+  label="Uploading"
+  value={64}
+  palette="tide"
+/>
+```
+
+## Flat or solid
+
+It is flat, as a print, if you don't choose. With `solid` it is a rod in space with a light on it. Both do the same.
+
+```tsx
+<DitherProgress label="Uploading" value={64} />
+<DitherProgress label="Uploading" value={64} solid />
+```
+
+## What it tells
+
+| What happens | What you see |
+| --- | --- |
+| Work goes on | A swell runs through it as fast as the value moves. A solid one turns, and pulls in dust |
+| Nothing has come for a while | After 2.6 seconds it lies still and gets thinner, or darker if it is solid. When something comes it is back at once |
+| Nobody knows how long | Without a `value` a short bar goes to and fro. Give it a value later and it grows into the bar |
+| The value goes down | The bar goes back |
+| It is held | `state="waiting"` stops it where it is |
+| It is done | Green runs through it. A bar that was full from the start keeps its color, because a full disk is nothing to celebrate |
+| It failed | It turns red from its end back, and the last dots come loose |
+
+## Styles
+
+| variant | What it is for |
+| --- | --- |
+| `bar` | Dots that swell toward the value. This is the one you get if you don't choose |
+| `steps` | A bar for each thing to do |
+| `wave` | A thread that swings while the work goes on and is pulled straight at the end. Solid, it is two strands |
+| `dust` | What is left drifts in from the right and is packed into the bar |
+| `ring` | It goes round. `height` is its width too, and what you put inside stands in the middle |
+
+Work with several parts can say where each of them is. A step that failed stays red while the others go on, and one that was skipped stays empty.
+
+```tsx
+<DitherProgress
+  label="Release"
+  variant="steps"
+  steps={['done', 'failed', 'skipped', 'loading', 'todo']}
+/>
+```
+
+## With an async call
+
+Give it a [task](/docs/components/async-work) and it needs nothing else.
+
+```tsx
+const upload = useTask(({ signal, report }) => send(file, { signal, onProgress: report }));
+
+<DitherProgress label="Uploading" task={upload} />
+```
+
+## Props
+
+| Prop | Meaning |
+| --- | --- |
+| `label` | What is in progress, for screen readers. One text, or one for each state |
+| `task` | From `useTask`. It brings the value and the state |
+| `value`, `max` | 0 to `max`, which is 100 if left out. Leave `value` out while the length is unknown |
+| `buffer` | What is there but not used yet, such as the loaded part of a film |
+| `state` | `'loading'`, `'waiting'`, `'done'` or `'failed'`. Left out, it follows the value |
+| `variant`, `solid` | One of the styles above, and whether it is a thing in space |
+| `steps` | How many there are, or a list with `'todo'`, `'loading'`, `'done'`, `'failed'` or `'skipped'` for each |
+| `children` | What stands in the middle of a `ring` |
+| `height` | In px. 12 if left out, and 96 for a `ring`. A solid one is a little higher |
+| `palette` | A palette's name or two colors. Without one it takes the text color, and keeps it when it is done or failed |
+| `pitch` | px from one dot to the next |
+| `animate` | `false` holds a still picture |
+
+It rests off-screen and when nothing changes. With reduced motion it goes to each value at once.
+
+# Spinner
+
+A ring, a ripple, a grid, a helix, a globe or a loop in dots, as a print or as a solid thing with a light on it.
+
+## Example
+
+[Open the live example](https://dithered.dev/components/spinner)
+
+Dots that show that something goes on. When the work is over the same dots come together as a check or a cross.
+
+| variant | Flat | With solid |
+| --- | --- | --- |
+| `ring` | A light goes round, a little later in each inner ring. You get this one if you don't choose | A horn that chases its own tail |
+| `ripple` | Rings swell from the middle out | A drop falls into water |
+| `grid` | A light crosses a square | A block tips from one side to the next |
+| `helix` | Two strands wind round each other | The same, as two tubes |
+| `globe` | A ball of dots turns | Day and night go round it |
+| `loop` | A light runs along an eight | A tube that goes over and under itself |
+
+Flat reads better small and beside text. Solid needs room, from about 40 px.
+
+## Add it
+
+```sh
+npx shadcn@latest add https://dithered.dev/r/dither-loader.json
+```
+
+```tsx
+import { DitherSpinner } from '@/components/ui/dither-loader';
+
+<DitherSpinner
+  size={40}
+  label={saved ? 'Saved' : 'Saving'}
+  state={saved ? 'done' : 'loading'}
+  palette="tide"
+/>
+```
+
+## In a button
+
+Give it a [task](/docs/components/async-work). It is not there while nothing happens, doesn't flash for a quick answer, and ends with the check.
+
+```tsx
+const save = useTask(({ signal }) => api.save(note, { signal }));
+
+<button onClick={() => save.run()}>
+  <DitherSpinner size={18} task={save} label={{ loading: 'Saving', done: 'Saved', failed: 'Not saved' }} />
+  Save
+</button>
+```
+
+## When it learns how far it is
+
+Give it a `value` from 0 to 1 at any time. It stops going round and fills up instead, in the same place, so you don't have to change it for a progress bar.
+
+## Props
+
+| Prop | Meaning |
+| --- | --- |
+| `task` | From `useTask`. It brings the state and the value |
+| `state` | `'loading'`, `'waiting'`, which slows it down, `'done'` or `'failed'`. It can change its mind halfway, and the dots go back the way they came |
+| `value` | From 0 to 1, as soon as you know it |
+| `variant`, `solid` | One of the styles above, and whether it is a thing in space |
+| `size` | In px, from 16. A small one has fewer dots |
+| `label` | What screen readers hear: one text, or one for each state. Give it `""` when the words beside it say it already |
+| `delay` | ms before it appears, if you don't use a task |
+| `palette` | A palette's name or two colors. Without one it takes the text color in every state |
+| `animate` | `false` holds a still picture |
+
+After twelve seconds it goes round more slowly. With reduced motion it stands still, and the check is there at once.
+
+# Async work
+
+A hook around any async function, for the parts that are easy to get wrong: a second press, an old answer that comes after a new one, a spinner that flashes, a retry, a component that is gone.
+
+## Example
+
+[Open the live example](https://dithered.dev/components/async-work)
+
+A hook around any async function. It takes care of what is easy to get wrong between a press and an answer. The loaders read what it returns, and it works without them too: it is one file with nothing but React in it.
+
+```tsx
+const save = useTask(({ signal }) => api.save(note, { signal }));
+
+<button onClick={() => save.run()}>
+  <DitherSpinner size={16} task={save} />
+  Save
+</button>
+```
+
+## Add it
+
+```sh
+npx shadcn@latest add https://dithered.dev/r/use-task.json
+```
+
+```tsx
+import { useTask } from '@/components/ui/use-task';
+import { DitherSpinner } from '@/components/ui/dither-loader';
+
+const save = useTask(({ signal }) => api.save(note, { signal }));
+
+<button onClick={() => save.run()}>
+  <DitherSpinner size={16} task={save} />
+  Save
+</button>
+```
+
+## What you don't have to write
+
+| What happens | What it does |
+| --- | --- |
+| An old answer comes after a new one | It is dropped, and so are its progress reports |
+| Someone presses twice | You choose with `again` |
+| The component is gone | The call is cancelled and nothing is drawn |
+| The answer takes 40 ms | There is no spinner, only the check |
+| The answer takes 200 ms | The spinner stays for half a second, so it doesn't flash |
+| "Saved" | It stays for two seconds and goes |
+| It fails | It is caught. `error` has it, and `retry()` runs it again with what it was run with |
+| It should try again by itself | `retries`. It waits longer each time, and for a connection if there is none |
+| A thousand progress reports a second | One picture a frame |
+| The total isn't known, or it is 0 | The value is unknown, and never `NaN` |
+
+## When it is run again while it runs
+
+| again | For |
+| --- | --- |
+| `'restart'` | The last one wins and the first is cancelled. For a search. This is the one you get if you don't choose |
+| `'ignore'` | The first one stays. For a payment, or anything that must not happen twice |
+| `'queue'` | One after the other. For edits whose order counts |
+| `'together'` | All at once, counted as one: one value, done when the last one is, failed if any of them did. For ten files |
+
+## What you get
+
+| Field | Meaning |
+| --- | --- |
+| `run(...args)` | Runs it. The promise has the answer, or `undefined` if it failed or no longer counts. It never throws |
+| `state` | What it is doing: `'idle'`, `'loading'`, `'done'` or `'failed'` |
+| `look` | What should be shown, which is later or longer than `state`. Also `'waiting'`, between two tries |
+| `value` | From 0 to 1, or `undefined` while nobody knows |
+| `data`, `error` | The last answer, which stays while a new one is on its way, and the last failure |
+| `retry()`, `stop()`, `reset()` | Again with the same arguments, cancel, and forget how it ended |
+
+## What your function gets
+
+| Field | Meaning |
+| --- | --- |
+| `signal` | Give it to `fetch`, or the request goes on although nobody waits for it |
+| `report(loaded, total)` | How far it is. With one number it is a share from 0 to 1 |
+| `tries` | 0 the first time |
+
+## Options
+
+| Option | Left out |
+| --- | --- |
+| `again` | `'restart'` |
+| `retries`, `retryIf(error)` | 0, and every failure counts |
+| `delay` | 160 ms before anything is shown |
+| `least` | 520 ms that the loading look stays |
+| `rest` | 1900 ms that "done" stays. `Infinity` keeps it |
+| `onDone(data)`, `onFailed(error)` | Called for each run that still counts |
+
+It doesn't keep answers for other components, so it is no replacement for a data library. Anything with `look` and `value` can be given to the loaders, so you can use yours.
+
+# Placeholder
+
+Thin dots where a text, a face or a picture will be, under one light that crosses the whole page.
+
+## Example
+
+[Open the live example](https://dithered.dev/components/placeholder)
+
+Thin dots where content will be. Put the content inside, and when it is there it grows out of the same dots.
+
+```tsx
+<DitherSkeleton lines={3} loading={!post}>
+  <p>{post?.text}</p>
+</DitherSkeleton>
+```
+
+With a [task](/docs/components/async-work) it calls its child with the answer. What is there stays while a new answer is on its way.
+
+```tsx
+<DitherSkeleton lines={3} task={post} failed="It didn't load.">
+  {post => <p>{post.text}</p>}
+</DitherSkeleton>
+```
+
+| Prop | Meaning |
+| --- | --- |
+| `task`, `failed` | From `useTask`, and what stands here when the first answer never came |
+| `loading`, `children` | The content, and whether it is still on its way. It holds its place from the start, so nothing jumps when it is as large as the dots. Without children it is the dots alone |
+| `lines`, `gap` | Lines of text to stand in for, and the space between them. Leave `lines` out for one block |
+| `height` | In px: of each line, or of the block |
+| `circle` | For a face or a logo, as wide as it is high |
+| `radius` | Corners of a block. 12 if left out |
+| `palette` | A palette's name or two colors for the light. Without one it stays grey |
+| `pitch` | px from one dot to the next |
+| `animate` | `false` holds a still picture |
+
+One light crosses the page, and every placeholder shows its part of it. The dots take a third of a second to appear, so what loads at once shows almost nothing.
+
+With children it sets `aria-busy` itself. Without them it is hidden from screen readers, so put `aria-busy` on the region that is loading.
+
+## Add it
+
+```sh
+npx shadcn@latest add https://dithered.dev/r/dither-loader.json
+```
+
+```tsx
+import { DitherSkeleton } from '@/components/ui/dither-loader';
+
+<DitherSkeleton
+  lines={3}
+  loading={!post}
+  palette="tide"
+>
+  {post?.text}
+</DitherSkeleton>
+```
+
+# Image
+
+Redraws a picture as dots from one palette.
+
+## Example
+
+[Open the live example](https://dithered.dev/components/image)
+
+A picture drawn again as dots, in the colors of one palette.
+
+```tsx
+<DitherImage src="/sunrise.jpg" alt="Sunrise over misty mountains" palette="ember" style={{ aspectRatio: '3 / 2' }} />
+```
+
+## Add it
+
+```sh
+npx shadcn@latest add https://dithered.dev/r/dither-image.json
+```
+
+```tsx
+import { DitherImage } from '@/components/ui/dither-image';
+
+<DitherImage
+  src="/sunrise.jpg"
+  alt="Sunrise over misty mountains"
+  palette="tide"
+  pitch={3}
+  lens
+  style={{ aspectRatio: '3 / 2' }}
+/>
+```
+
+## Props
+
+| Prop | Meaning |
+| --- | --- |
+| `src`, `alt` | The picture and what it shows. Give `alt=""` when it is only decoration |
+| `palette` | A palette's name, or your own colors, darkest first. `tide` if left out |
+| `pitch` | px from one dot to the next. 3 if left out |
+| `lens`, `lensRadius` | The pointer clears the dots around it and shows the picture. 64 px if left out |
+| `original` | Shows the picture instead of the dots |
+| `contrast` | 1 keeps the contrast of the picture. 1.1 if left out |
+| `brightness` | From -1 to 1. It moves the picture toward the dark or the light end of the palette |
+| `animate` | `false` leaves out the way the dots appear |
+| `style`, `className` | Give it a size here. The picture covers the box |
+
+## Pictures from another site
+
+The browser lets a page read a picture only if the site it comes from allows it. When it doesn't, the picture is shown as it is, without dots. Pictures from your own site always work.

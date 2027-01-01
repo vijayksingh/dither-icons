@@ -13,7 +13,7 @@ import {
   ChartTitle,
   palettes,
   type PaletteName,
-} from '@unlocalhosted/dither-charts';
+} from 'dither-charts';
 
 export default function EveryPalette() {
   return (
@@ -40,7 +40,7 @@ Charts start in `tide`, except stacked bars, several lines and radar charts, whi
 Pass five hex colors from darkest to lightest, written in full: `#1c8a74`. Pass `light` and `dark` to choose five for each kind of page.
 
 ```tsx
-import { RankedChart, type Palette } from '@unlocalhosted/dither-charts';
+import { RankedChart, type Palette } from 'dither-charts';
 
 // Darkest to lightest, for each kind of page.
 const mint: Palette = {
@@ -128,7 +128,7 @@ Class names start with `dc-`. State is in data attributes, so CSS can read it:
 Each chart brings its own patterns. On a page with many, wrap them in `ChartDefs` and they share one set. It is optional, and nothing looks different. If your charts set `selectedPalette`, list that palette too. A shadow root needs a `ChartDefs` of its own.
 
 ```tsx
-import { ChartDefs, dither } from '@unlocalhosted/dither-charts';
+import { ChartDefs, dither } from 'dither-charts';
 
 <ChartDefs materials={[dither]} palettes={['iris', 'tide']}>
   {/* the page */}

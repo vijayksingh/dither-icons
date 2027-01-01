@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-calls",
+  "title": "Agent Calls",
+  "description": "The command an agent is running, what it prints and how long it usually takes, and what came of every call before it.",
+  "registryDependencies": [
+    "https://dithered.dev/r/dither-agent-parts.json",
+    "https://dithered.dev/r/agent-icons.json",
+    "https://dithered.dev/r/dither-parts.json",
+    "https://dithered.dev/r/dither-text.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/agent-calls.tsx",
+      "content": "'use client';\nimport {CallsView, type AgentCallsProps} from './dither-agent-parts';\n\n/* ─────────────────────────────────────────────────────────\n * AGENT CALLS, plain: what is it running, and is it stuck?\n *\n * The same as DitherAgentCalls, without the dots.\n * ───────────────────────────────────────────────────────── */\n\nexport type {AgentCall, AgentCallsProps} from './dither-agent-parts';\n\nexport function AgentCalls(props: AgentCallsProps) {\n  return <CallsView {...props}/>;\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

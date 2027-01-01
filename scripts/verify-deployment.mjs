@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 // overridden resolver cannot prove that the public domain works for visitors.
 const origin = new URL(process.env.SITE_URL || 'https://dithered.dev').origin;
 const { components } = JSON.parse(readFileSync(new URL('../demo/content/live.json', import.meta.url), 'utf8'));
-const routes = ['/', '/icons', '/charts', ...(components ? ['/components'] : []), '/motion', '/studio', '/ai', '/changelog', '/docs', '/docs/react', '/icons/download'];
+const routes = ['/', '/icons', '/charts', ...(components ? ['/components', '/pixels', '/docs/components'] : []), '/motion', '/studio', '/ai', '/changelog', '/docs', '/docs/react', '/icons/download'];
 const assets = new Map();
 
 async function get(path) {

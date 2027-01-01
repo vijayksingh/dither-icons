@@ -67,7 +67,7 @@ Every chart takes these except the gauge and the forecast. [Selection](/docs/cha
 Each chart exports the type of its props, such as `BarChartProps<Row>`, so you can wrap one:
 
 ```tsx
-import { BarChart, type BarChartProps } from '@unlocalhosted/dither-charts';
+import { BarChart, type BarChartProps } from 'dither-charts';
 
 const pounds = (value: number) => `£${value.toFixed(2)}`;
 

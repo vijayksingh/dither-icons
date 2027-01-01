@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dither-thinking",
+  "title": "Dither Thinking",
+  "description": "The thinking line with a small dithered shape that moves while it thinks and rests when it is done. After Beautiful UI by Shane Levine (MIT).",
+  "registryDependencies": [
+    "https://dithered.dev/r/thinking.json",
+    "https://dithered.dev/r/dither-marks.json",
+    "https://dithered.dev/r/dither-parts.json",
+    "https://dithered.dev/r/dither-creatures.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/dither-thinking.tsx",
+      "content": "'use client';\nimport {alive} from './dither-creatures';\nimport {DitherMark, type Material, type MaterialName, type ThinkingMark} from './dither-marks';\nimport type {Theme} from './dither-parts';\nimport {Thinking, type ThinkingProps} from './thinking';\n\n/* ─────────────────────────────────────────────────────────\n * THINKING, dithered: a small shape shows what the model is doing.\n *\n *   <DitherThinking mark={tide} since={start}>Reading 3 files</DitherThinking>\n *\n * The shape moves while it thinks, holds still while someone has to answer,\n * rests when it is done and loses its light when it fails. The words are\n * plain text. Everything else is Thinking.\n * Spec: docs/components/thinking.md\n * ───────────────────────────────────────────────────────── */\n\nexport {alive, butterfly, check, cotton, cross, dandelion, drawn, eye, flask, jellyfish, lettered, morphs, pencil, prompt, shoal, spider} from './dither-creatures';\nexport {eclipse, orb, ring, ripple, solid, tide} from './dither-marks';\nexport type {ThinkingMark} from './dither-marks';\nexport type {ThinkingProps, ThinkingState} from './thinking';\n\nexport interface DitherThinkingProps extends Omit<ThinkingProps, 'mark'> {\n  /** What it is doing, if the words don't say it: a status of your own. */\n  doing?: string;\n  /** The shape. Left out, it is `alive`: one that changes with what it is doing. */\n  mark?: ThinkingMark;\n  /** What it is made of: `dots`, `dust`, `sand` or `blocks`, or a material of your own. */\n  material?: MaterialName | Material;\n  /** The shape doesn't move. */\n  still?: boolean;\n  /** The square the shape takes, in px. */\n  size?: number;\n  /** Two colors, light and deep, as #rrggbb, or a palette's name. */\n  colors?: Theme;\n}\nexport function DitherThinking({mark = alive, size = 60, doing, material, still, colors, ...props}: DitherThinkingProps) {\n  return <Thinking {...props} mark={state => <DitherMark mark={mark} material={material} still={still} state={state} doing={doing ?? (typeof props.children === 'string' ? props.children : undefined)} size={size} colors={colors} style={{margin: `${-size * 8 / 60}px 0 ${-size * 8 / 60}px ${-size / 6}px`}}/>}/>;\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

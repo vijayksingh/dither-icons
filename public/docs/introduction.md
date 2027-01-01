@@ -4,7 +4,7 @@ Install an icon, choose a material, and configure playback.
 
 ## The library
 
-> These pages are about the icons. For charts, start at [Using Dither Charts](/docs/charts).
+> These pages are about the icons. For charts, start at [Using Dither Charts](/docs/charts). For chats, agents and loaders, start at [Components](/docs/components).
 
 Dither Icons includes 318 original SVG icons with individual animations. Each comes in color, soft, dither, and solid. The dither texture sits inside the vector shape and moves with it. Soft is a simpler drawing for small sizes, in light lines over a pale tint.
 
@@ -17,7 +17,7 @@ The Download icon in color, soft, dither, and solid.
 Install the package, import a named component, and add it to a real button. The icon inherits your text color and needs no separate stylesheet.
 
 ```tsx
-import { DownloadIcon } from '@unlocalhosted/dither-icons';
+import { DownloadIcon } from 'dither-icons';
 
 <button className="di-trigger" aria-label="Download file">
   <DownloadIcon size={48} texture="dither" />

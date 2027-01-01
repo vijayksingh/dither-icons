@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dither-ask-about",
+  "title": "Dither Ask About",
+  "description": "Select words in an answer, and a copy of them flies to the prompt box as dust.",
+  "registryDependencies": [
+    "https://dithered.dev/r/ask-about.json",
+    "https://dithered.dev/r/dither-dust.json",
+    "https://dithered.dev/r/dither-parts.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/dither-ask-about.tsx",
+      "content": "'use client';\nimport {useMemo, useRef, type RefObject} from 'react';\nimport {AskAbout, type AskAboutMoments, type AskAboutProps} from './ask-about';\nimport {blow} from './dither-dust';\nimport {dissolve, themed, type Colors, type Theme} from './dither-parts';\n\n/* ─────────────────────────────────────────────────────────\n * ASK ABOUT, dithered: a copy of the selected words turns to dust, flies to\n * the prompt box and is the quote there. The words in the answer stay.\n * Spec: docs/components/ask-about.md\n * ───────────────────────────────────────────────────────── */\n\nexport type {AskAboutProps} from './ask-about';\nexport interface DitherAskAboutProps extends Omit<AskAboutProps, 'moments'> {\n  /** What the prompt box is in. The words fly to its quote. */\n  to?: RefObject<HTMLElement | null>;\n  /** The colors of the dust, light and deep, as #rrggbb, or a palette's name. */\n  colors?: Theme;\n}\nconst DEFAULT: Colors = ['#ffb35c', '#e8590c'];\n\nexport function DitherAskAbout({to, colors = DEFAULT, ...props}: DitherAskAboutProps) {\n  const now = useRef({to, colors: themed(colors)}); now.current = {to, colors: themed(colors)};\n  const moments = useMemo<AskAboutMoments>(() => ({\n    enter: button => { if (!matchMedia('(prefers-reduced-motion: reduce)').matches) dissolve(button, 'in', {cell: 2, duration: 200}); },\n    send: words => {\n      const {to, colors} = now.current, box = to?.current, quote = box?.querySelector<HTMLElement>('.pb-quote>span'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;\n      if (!box || calm) return;\n      quote?.animate([{opacity: 0}, {opacity: 1}], {duration: 320, delay: 460, fill: 'backwards', easing: 'ease'});\n      void blow(words, {to: quote ?? box, colors});\n    },\n  }), []);\n  return <AskAbout {...props} moments={moments}/>;\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

@@ -1,10 +1,10 @@
 # Dither Kit
 
-> Dither Kit is a system of 318 animated icons, 13 charts and 3 scenes. Use one part by itself, or put them on a page together.
+> Dither Kit is a system of 318 animated icons, 13 charts, 21 components and 3 scenes. Use one part by itself, or put them on a page together.
 
 ## Dither Charts
 
-Forecast, bar, stacked bar, line, scatter, ranked bar, donut, radar, gauge and calendar charts as React components, with charts for comparing models. Each one comes in dither, pixel, gooey and solid. Install with `npm install @unlocalhosted/dither-charts`.
+Forecast, bar, stacked bar, line, scatter, ranked bar, donut, radar, gauge and calendar charts as React components, with charts for comparing models. Each one comes in dither, pixel, gooey and solid. Install with `npm install dither-charts@npm:@unlocalhosted/dither-charts`.
 
 - [Every page of the chart docs in one file](/llms-charts.txt)
 - [Charts page](/charts): every chart, material and color, with code to copy.
@@ -29,6 +29,54 @@ Forecast, bar, stacked bar, line, scatter, ranked bar, donut, radar, gauge and c
 - [Intervals](/docs/charts/intervals.md): A score for each name inside its 95% range, so close scores aren’t read as a ranking.
 - [Matrix](/docs/charts/matrix.md): Several measures of several things. Press a column to rank by it.
 - [Forecast chart](/docs/charts/forecast.md): Known days, then a cloud of dust that is dense where a value is likely.
+
+## Components
+
+Text that changes in six ways, a thinking line, a prompt box, a reply that streams in, tool calls, a permission question, a hand-off to other agents, a reply you can steer, check and undo, questions about selected words, a long chat that folds, a code diff, an inbox, a call monitor and a live run for agents, each dithered or plain, a progress bar, a spinner, a loading placeholder and an image component for React. Add the code to your project and change what you like.
+
+- [Every page of the component docs in one file](/llms-components.txt)
+- [Components](/docs/components.md): Parts for apps with an agent in them, and a few that every app needs. You copy them into your project.
+- [Thinking](/docs/components/thinking.md): One line for what a model is doing, the seconds it has taken, and its thoughts when you open it.
+- [Streaming reply](/docs/components/streaming-reply.md): What a model answers, while it is being written.
+- [Tool calls](/docs/components/tool-calls.md): The tools an agent uses, a line each: what it is, what it is used on and what came of it.
+- [Permission](/docs/components/permission.md): An agent asks before it does something: allow it once, always, not at all, or say what to do instead.
+- [Prompt box](/docs/components/prompt-box.md): Where someone writes to a model.
+- [Ask about this](/docs/components/ask-about-this.md): Select words in an answer and ask about them.
+- [Earlier messages](/docs/components/earlier-messages.md): When a chat gets too long for the model, its start folds into one line with what the model still knows.
+- [Code diff](/docs/components/code-diff.md): What an edit changes in a file.
+- [Agent inbox](/docs/components/agent-inbox.md): What agents are waiting for.
+- [Agent calls](/docs/components/agent-calls.md): The command an agent is running, what it prints, and how long it usually takes.
+- [Agent team](/docs/components/agent-team.md): Who is working and who is waiting for whom.
+- [Text](/docs/components/text.md): Text that changes into other text.
+- [Progress](/docs/components/progress.md): The small dots of the track are what is left, and they swell as the value reaches them.
+- [Spinner](/docs/components/spinner.md): A ring, a ripple, a grid, a helix, a globe or a loop in dots, as a print or as a solid thing with a light on it.
+- [Async work](/docs/components/async-work.md): A hook around any async function, for the parts that are easy to get wrong: a second press, an old answer that comes after a new one, a spinner that flashes, a retry, a component that is gone.
+- [Placeholder](/docs/components/placeholder.md): Thin dots where a text, a face or a picture will be, under one light that crosses the whole page.
+- [Image](/docs/components/image.md): Redraws a picture as dots from one palette.
+
+### Add a component
+
+- DitherThinking: `npx shadcn@latest add https://dithered.dev/r/dither-thinking.json`
+- DitherStreamingReply: `npx shadcn@latest add https://dithered.dev/r/dither-streaming-reply.json`
+- DitherToolCalls: `npx shadcn@latest add https://dithered.dev/r/dither-tool-calls.json`
+- DitherPermission: `npx shadcn@latest add https://dithered.dev/r/dither-permission.json`
+- DitherPromptBox: `npx shadcn@latest add https://dithered.dev/r/dither-prompt-box.json`
+- DitherStreamingReply: `npx shadcn@latest add https://dithered.dev/r/dither-streaming-reply.json`
+- DitherToolCalls: `npx shadcn@latest add https://dithered.dev/r/dither-tool-calls.json`
+- DitherToolCalls: `npx shadcn@latest add https://dithered.dev/r/dither-tool-calls.json`
+- DitherStreamingReply: `npx shadcn@latest add https://dithered.dev/r/dither-streaming-reply.json`
+- DitherAskAbout: `npx shadcn@latest add https://dithered.dev/r/dither-ask-about.json`
+- DitherEarlier: `npx shadcn@latest add https://dithered.dev/r/dither-earlier.json`
+- DitherCodeDiff: `npx shadcn@latest add https://dithered.dev/r/dither-code-diff.json`
+- DitherAgentInbox: `npx shadcn@latest add https://dithered.dev/r/dither-agent-inbox.json`
+- DitherAgentCalls: `npx shadcn@latest add https://dithered.dev/r/dither-agent-calls.json`
+- DitherAgentRun: `npx shadcn@latest add https://dithered.dev/r/dither-agent-run.json`
+- Morph: `npx shadcn@latest add https://dithered.dev/r/dither-text.json`
+- DitherProgress: `npx shadcn@latest add https://dithered.dev/r/dither-loader.json`
+- DitherSpinner: `npx shadcn@latest add https://dithered.dev/r/dither-loader.json`
+- DitherSkeleton: `npx shadcn@latest add https://dithered.dev/r/dither-loader.json`
+- useTask: `npx shadcn@latest add https://dithered.dev/r/use-task.json`
+- DitherImage: `npx shadcn@latest add https://dithered.dev/r/dither-image.json`
 
 ## Scenes
 
@@ -62,4 +110,4 @@ Forecast, bar, stacked bar, line, scatter, ranked bar, donut, radar, gauge and c
 
 ### Installation status
 
-Version 0.4.0. Install with `npm install @unlocalhosted/dither-icons`.
+Version 0.4.1. Install with `npm install dither-icons@npm:@unlocalhosted/dither-icons`.

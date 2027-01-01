@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dither-agent-calls",
+  "title": "Dither Agent Calls",
+  "description": "The command an agent is running, what it prints and how long it usually takes, and what came of every call before it.",
+  "registryDependencies": [
+    "https://dithered.dev/r/dither-agent-parts.json",
+    "https://dithered.dev/r/agent-icons.json",
+    "https://dithered.dev/r/dither-parts.json",
+    "https://dithered.dev/r/dither-text.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/dither-agent-calls.tsx",
+      "content": "'use client';\nimport {CallsView, type AgentCallsProps, type CallTrackProps} from './dither-agent-parts';\nimport {dot, dots, rgb, useDots, WARNS, type RGB} from './dither-parts';\n\n/* ─────────────────────────────────────────────────────────\n * AGENT CALLS: what is it running, and is it stuck?\n *\n * The command that runs now, what it writes, and a bar for how long it has\n * taken next to how long it usually takes. Past the longest run before it the\n * bar turns orange, and it can be stopped. Under it is a row for each call\n * before: the tool, what it was used on, what came of it and how long it took.\n *\n * Dots are only in the icons, and on the edge of the bar while it moves.\n * ───────────────────────────────────────────────────────── */\n\nexport type {AgentCall, AgentCallsProps} from './dither-agent-parts';\n\nconst DONE = rgb('#6e56cf'), LATE = rgb(WARNS), EDGE = 9;\n\nfunction Track({at, longest, late, live, still}: CallTrackProps) {\n  const [ref] = useDots(3, (paint, cols, now, dark) => {\n    const head = Math.max(1, Math.round(at * cols)), past = Math.round(longest * cols), text: RGB = dark ? [237, 237, 239] : [28, 28, 30];\n    for (let x = 0; x < cols; x++) for (let y = 0; y < 3; y++) {\n      if ((x === 0 || x === cols - 1) && y !== 1) continue;\n      if (x >= head) { paint(x, y, text, 18); continue; }\n      const color = late && x >= past ? LATE : DONE, behind = head - 1 - x;\n      paint(x, y, color, live ? 120 : 200);\n      if (live && behind < EDGE && 1.1 * (1 - behind / EDGE) ** 1.4 + (still ? 0 : 0.12 * Math.sin(behind * 0.7 - now / 250 + y)) > dot(x, y)) paint(x, y, color);\n    }\n    return live && !still;\n  }, [at, longest, late, live, still]);\n  return <canvas ref={ref} aria-hidden=\"true\" style={dots(3)}/>;\n}\n\nexport function DitherAgentCalls(props: AgentCallsProps) {\n  return <CallsView {...props} Track={Track}/>;\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

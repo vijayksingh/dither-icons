@@ -1,0 +1,65 @@
+/* The Pixels studio: statuses on the left, the ball in the middle, shapes on the right. */
+.px-page h2 { margin: 0 0 12px; font-size: 13px; font-weight: 550; }
+.px-studio { display: grid; grid-template-columns: 196px minmax(0, 1fr) 312px; gap: 22px; align-items: stretch; }
+.px-roles, .px-shelf { display: flex; flex-direction: column; min-width: 0; }
+.px-roles ul { display: grid; gap: 1px; margin: 0; padding: 0; list-style: none; }
+.px-roles li, .px-shape { position: relative; }
+.px-page :is(.px-roles li, .px-shape) > button:first-child { width: 100%; border: 0; background: none; color: var(--muted); font-family: inherit; cursor: pointer; transition: background-color 150ms ease, color 150ms ease; }
+.px-roles li > button:first-child { display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 10px 0 5px; border-radius: 11px; font-size: 13.5px; text-align: left; }
+.px-roles li > button:first-child span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.px-roles li > button:first-child span::first-letter { text-transform: uppercase; }
+.px-page [aria-pressed=true] { color: var(--text) !important; }
+.px-roles [aria-pressed=true], .px-shape [aria-pressed=true] { background: var(--selected) !important; }
+.px-page input, .px-page textarea { width: 100%; min-width: 0; min-height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); color: var(--text); font: inherit; font-size: 13px; }
+.px-roles form { margin-top: 10px; }
+.px-stage { display: grid; grid-template-rows: minmax(0, 1fr) auto auto; justify-items: center; min-height: 600px; padding: 20px; border: 1px solid color-mix(in srgb, var(--line) 75%, transparent); border-radius: 23px; background: var(--stage); }
+.px-large { display: grid; place-items: center; width: 100%; overflow: hidden; }
+.px-small { min-height: 52px; font-size: 15px; }
+.px-places { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; min-height: 40px; margin-top: 6px; }
+.px-tab { display: flex; align-items: center; gap: 8px; width: 190px; height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px 10px 3px 3px; background: var(--page); color: var(--text); font: 12px 'DM Sans', sans-serif; cursor: pointer; }
+.px-tab span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.px-tab[aria-pressed=false] { opacity: .5; }
+.pixels-bar { display: flex; align-items: center; gap: 12px; height: 28px; padding: 0 12px; border-radius: 8px; background: color-mix(in srgb, var(--text) 8%, var(--stage)); color: var(--text); font: 500 12.5px 'DM Sans', sans-serif; }
+.px-steps { margin-bottom: 14px; }
+.px-steps .button { min-height: 38px; font-size: 12.5px; }
+.px-play { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding-top: 18px; }
+.px-play .button { min-height: 38px; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.px-play [role=status] { color: var(--muted); font-size: 12.5px; }
+.px-play [role=status]:empty { display: none; }
+.px-shapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 6px; }
+.px-shape > button:first-child { display: grid; justify-items: center; gap: 2px; padding: 8px 4px 9px; border-radius: 14px; font-size: 12px; }
+.px-shape > button:first-child span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.px-shape > button:first-child span::first-letter { text-transform: uppercase; }
+.px-remove { position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 8px; background: none; color: var(--quiet); cursor: pointer; opacity: 0; }
+.px-roles .px-remove { top: 6px; }
+:is(li, .px-shape):is(:hover, :focus-within) > .px-remove { opacity: 1; }
+.px-below { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 56px; margin-top: 56px; }
+.px-below h2 { font-size: 24px; font-weight: 500; letter-spacing: -.7px; }
+.px-below p { margin: 0 0 18px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.px-below .guide-code { margin: 0; }
+.px-maker { display: grid; gap: 14px; justify-items: start; }
+.px-maker .segmented button { text-transform: none; }
+.px-making { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; width: 100%; max-width: 440px; }
+.px-making > * { width: 100%; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 18px; background: var(--stage); }
+.px-pad { color: var(--text); cursor: crosshair; touch-action: none; }
+.px-pad text { fill: var(--quiet); font-size: 1.6px; pointer-events: none; }
+.px-page .px-type { padding: 0; font-size: 84px; font-weight: 700; text-align: center; border-radius: 18px; }
+.px-page .px-svg { padding: 14px; font: 11.5px/1.6 'IBM Plex Mono', monospace; border-radius: 18px; resize: none; }
+.px-type::placeholder { color: var(--line-strong); }
+.px-turned { display: grid; place-items: center; }
+.px-maker form { display: flex; flex-wrap: wrap; gap: 8px; width: 100%; max-width: 440px; }
+.px-maker form input { flex: 1 1 130px; }
+.px-maker form .button { min-height: 38px; font-size: 12.5px; }
+.px-maker form .button:disabled { opacity: .45; }
+.px-maker p { margin: 0; color: #e5484d; }
+@media (hover: hover) { .px-roles li > button:first-child:hover, .px-shape > button:first-child:hover { color: var(--text); background: color-mix(in srgb, var(--selected) 45%, transparent); } }
+@media (hover: none) { .px-remove { opacity: 1; } }
+@media (max-width: 1239px) {
+  .px-studio { grid-template-columns: minmax(0, 1fr); }
+  .px-stage { order: -1; min-height: 0; }
+  .px-roles ul { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; margin-inline: -18px; padding-inline: 18px; }
+  .px-roles li { flex: none; }
+  .px-shapes { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
+  .px-below { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+}
+@media (max-width: 600px) { .px-large canvas { width: 300px !important; height: 300px !important; } }

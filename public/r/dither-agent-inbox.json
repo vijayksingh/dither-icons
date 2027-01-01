@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dither-agent-inbox",
+  "title": "Dither Agent Inbox",
+  "description": "What agents are waiting for: the exact command to allow or deny, or a question with its choices, and what the others are doing now.",
+  "registryDependencies": [
+    "https://dithered.dev/r/dither-agent-parts.json",
+    "https://dithered.dev/r/agent-icons.json",
+    "https://dithered.dev/r/dither-parts.json",
+    "https://dithered.dev/r/dither-text.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/dither-agent-inbox.tsx",
+      "content": "'use client';\nimport {InboxView, type AgentInboxProps} from './dither-agent-parts';\n\n/* ─────────────────────────────────────────────────────────\n * AGENT INBOX: what is waiting for me?\n *\n * An agent stops for one of two things. It wants to do something and has to be\n * allowed, so the exact command or file is shown. Or it needs a decision, so\n * the question and its choices are shown. One is open at a time. The others\n * have a row each: who, on what task, and the call it is making now.\n *\n * Dots are only in the marks, the icons, and where something changes.\n * ───────────────────────────────────────────────────────── */\n\nexport type {AgentInboxProps, InboxAgent, InboxAnswer} from './dither-agent-parts';\n\nexport function DitherAgentInbox(props: AgentInboxProps) {\n  return <InboxView {...props} dotted/>;\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

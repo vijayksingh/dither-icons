@@ -1,10 +1,11 @@
 /* The Charts page: the icon gallery's parts (stage, corner dots, footer, color menu) at chart size.
    The charts bring their own styles; these give them the site's ground, ink and type. */
-.charts-page { --dc-font-display: 'Geist Pixel Square', ui-monospace, monospace; max-width: 1240px; margin: 47px auto 90px; padding-inline: 36px; }
+.charts-page { --dc-font-display: 'Geist Pixel Square', ui-monospace, monospace; }
 .charts-page .dc { --dc-font-num: 'IBM Plex Mono', monospace; }
 .charts-page .page-heading { max-width: 760px; margin-bottom: 30px; }
 .charts-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 22px; }
 .charts-bar .motion-toggle { margin-left: auto; }
+.icons-top .charts-bar { margin: 0; }
 .chart-tones { display: flex; overflow: hidden; border-radius: 3px; box-shadow: 0 0 0 1px #8882; }
 .chart-tones i { width: 6px; height: 14px; }
 .chart-palette summary { min-width: 142px; min-height: 46px; }
@@ -12,66 +13,45 @@
 .chart-palette-name { text-transform: capitalize; }
 .sample-pixel { background: conic-gradient(currentColor 25%, transparent 0 50%, currentColor 0 75%, transparent 0) 0 0 / 4px 4px; border-radius: 1px; }
 .sample-gooey { background: currentColor; border-radius: 60% 40% 55% 45% / 50% 60% 40% 50%; }
-.charts-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
-/* A second set of charts, named, and where its numbers come from. */
-.charts-heading { grid-column: 1 / -1; margin: 42px 0 0; font-size: 24px; font-weight: 500; letter-spacing: -.7px; line-height: 1.2; }
+/* Where the models' numbers come from. */
 .charts-sources { margin: 18px 14px 0; color: var(--quiet); font-size: 12px; line-height: 1.7; }
 .charts-sources a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .charts-sources a:hover { color: var(--text); }
 /* A card is one color with a thin double edge, so the drawing stands out and the box doesn't. */
 .chart-card { --page-ground: var(--stage); --page-ink: var(--text); display: flex; flex-direction: column; min-width: 0; padding: 7px; border: 1px solid color-mix(in srgb, var(--line) 75%, transparent); border-radius: 23px; background: var(--stage); }
-.chart-card[data-wide] { grid-column: 1 / -1; }
 .chart-stage { position: relative; flex: 1; display: grid; align-items: start; padding: 26px 22px; border: 1px solid color-mix(in srgb, var(--text) 3%, transparent); border-radius: 15px; }
 .chart-stage > :not(.stage-corner) { min-width: 0; margin: 0; }
 .chart-stage .stage-corner { inset: 14px; }
-[data-chart-card=calendar] .chart-stage { justify-content: center; }
 .chart-meta { display: flex; align-items: center; gap: 8px; padding: 8px 2px 4px 6px; }
 .chart-meta > div:first-child { flex: 1 1 110px; min-width: 0; padding-right: 20px; }
 .chart-meta h2 { font-size: 13px; font-weight: 550; }
 .chart-meta p { max-width: 88ch; margin-top: 4px; color: var(--quiet); font-size: 12px; line-height: 1.6; }
 .chart-meta .copy-button { width: 36px; height: 36px; }
 
-/* The Charts page: a card is its chart. What it offers shows on hover, on focus, and always on touch. */
-.charts-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; margin-bottom: 26px; }
-.charts-top h1 { font-size: 36px; font-weight: 500; letter-spacing: -1.1px; line-height: 1.2; }
-.charts-top .charts-bar { margin: 0; }
+/* The Charts page: a card is its chart, with its name under it. */
 [data-chart-card] { position: relative; }
-[data-chart-card] .chart-stage { padding-bottom: 50px; }
 .chart-stage > .dc { width: 100%; }
-.chart-actions { position: absolute; right: 18px; bottom: 14px; display: flex; gap: 2px; opacity: 0; transition: opacity 160ms; }
-.chart-actions :is(.copy-button, .shuffle-button) { width: 36px; height: 36px; }
-[data-chart-card]:is(:hover, :focus-within) .chart-actions { opacity: 1; }
-@media (hover: none) { .chart-actions { opacity: 1; } }
-.chart-actions .chart-docs { position: relative; width: 36px; height: 36px; }
-.chart-docs:is(:hover, :focus-visible) .tooltip { opacity: 1; }
+/* The name leads to the chart's own page. The rest shows on hover, on focus, and always on touch. */
+.chart-foot { display: flex; align-items: center; gap: 2px; min-height: 42px; padding: 4px 4px 0 14px; }
+.chart-foot :is(.copy-button, .shuffle-button) { width: 36px; height: 36px; }
+.chart-foot > :not(.chart-name, .chart-weeks) { opacity: 0; transition: opacity 160ms; }
+[data-chart-card]:is(:hover, :focus-within) .chart-foot > * { opacity: 1; }
+@media (hover: none) { .chart-foot > * { opacity: 1 !important; } }
+.chart-name { display: flex; align-items: center; gap: 6px; margin-right: auto; padding-block: 8px; color: var(--quiet); font: 12px 'IBM Plex Mono', monospace; }
+.chart-name:hover, [data-chart-card]:hover .chart-name { color: var(--text); }
+.chart-name svg { opacity: 0; transition: opacity 160ms; }
+[data-chart-card]:is(:hover, :focus-within) .chart-name svg { opacity: 1; }
+.icons-sections .chart-stage { padding: 22px 18px; }
 .chart-weeks { display: flex; gap: 2px; }
 .chart-weeks .icon-button { width: 36px; height: 36px; }
 .chart-weeks .icon-button:disabled { opacity: .35; }
-.charts-code { display: grid; grid-template-columns: .8fr 1.2fr; gap: 72px; align-items: start; padding: 96px 14px 20px; }
-.charts-code h2 { font-size: 36px; line-height: 1.13; letter-spacing: -1.3px; font-weight: 500; }
-.charts-code-intro p { margin: 20px 0 23px; color: var(--muted); font-size: 13px; line-height: 1.8; }
-.charts-code-blocks { min-width: 0; display: grid; gap: 14px; justify-items: start; }
-.charts-code-blocks .guide-code { width: 100%; margin: 0; }
 @media (hover: hover) {
   .chart-card:hover .stage-corner { opacity: 1; }
 }
-/* The bars need 536px; below this width two columns would cut the last one off. */
-@media (max-width: 1239px) {
-  .charts-grid { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 1000px) {
-  .charts-code { grid-template-columns: minmax(0, 1fr); }
-  .charts-code { gap: 34px; padding-top: 64px; }
-}
-@media (max-width: 900px) { .charts-page { padding-inline: 26px; } }
 @media (max-width: 600px) {
-  .charts-page { margin-top: 30px; padding-inline: 18px; }
   .charts-bar .motion-toggle { margin-left: 0; }
   .chart-card .chart-stage { padding: 22px 16px; border-radius: 18px; }
   .chart-stage .stage-corner { display: none; }
   .chart-meta > div:first-child { padding-right: 6px; }
-  .charts-code { padding-inline: 2px; }
-}
-.charts-code-blocks { grid-template-columns: minmax(0, 1fr); }
-.charts-code-blocks > .segmented { flex-wrap: wrap; max-width: 100%; }
-@media (max-width: 600px) { [data-chart-card] .chart-stage { padding-bottom: 52px; } }
+  }
+

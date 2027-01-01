@@ -7,15 +7,19 @@ Add Dither Icons or Dither Charts to a React project, or download individual SVG
 Install the icon package from npm using your package manager.
 
 ```sh
-npm install @unlocalhosted/dither-icons
+npm install dither-icons@npm:@unlocalhosted/dither-icons
 ```
+
+It installs the package under a short name, so your imports say `dither-icons`. npm, pnpm, Yarn and Bun all read this form. If you have it under its full name already, your imports go on working.
+
+> Use the whole command. `dither-icons` by itself is not our package on npm.
 
 > React 18 or newer is the only peer dependency.
 
 ## 2. Add an icon
 
 ```tsx
-import { DownloadIcon } from '@unlocalhosted/dither-icons';
+import { DownloadIcon } from 'dither-icons';
 
 <button className="di-trigger" aria-label="Download file">
   <DownloadIcon size={48} texture="dither" />
@@ -29,12 +33,12 @@ Add di-trigger to the parent button to make its entire hit area respond. Keep yo
 Charts are a separate package. Import its stylesheet once, then pass your data to a chart. [Using Dither Charts](/docs/charts) goes on from here, and the [Charts page](/charts) has code for each chart, material and color.
 
 ```sh
-npm install @unlocalhosted/dither-charts
+npm install dither-charts@npm:@unlocalhosted/dither-charts
 ```
 
 ```tsx
-import { ForecastChart } from '@unlocalhosted/dither-charts';
-import '@unlocalhosted/dither-charts/styles.css';
+import { ForecastChart } from 'dither-charts';
+import 'dither-charts/styles.css';
 
 <ForecastChart
   data={days}
@@ -44,6 +48,14 @@ import '@unlocalhosted/dither-charts/styles.css';
   title="Storage used"
   defaultLimit={500}
 />
+```
+
+## Add a component
+
+Components are files that you copy into your project with the shadcn command. [Components](/docs/components) has a page for each.
+
+```sh
+npx shadcn@latest add https://dithered.dev/r/dither-thinking.json
 ```
 
 ## Framework support
@@ -72,7 +84,7 @@ The development catalog runs on port 4192. The build creates the React package i
 
 ## Use with shadcn
 
-Install the Dither Icon adapter into a shadcn project. The registry adds @unlocalhosted/dither-icons as a dependency and places a client-safe DitherIcon export in your components/ui directory.
+Install the Dither Icon adapter into a shadcn project. The registry adds the icon package as a dependency and places a client-safe DitherIcon export in your components/ui directory.
 
 ```sh
 npx shadcn@latest add https://dithered.dev/r/dither-icon.json

@@ -117,6 +117,514 @@
           "type": "registry:block"
         }
       ]
+    },
+    {
+      "name": "use-task",
+      "type": "registry:ui",
+      "title": "Use Task",
+      "description": "A hook around any async function: the last call wins or the first one stays, old answers and reports are dropped, retries wait longer each time, and nothing flashes. The loaders take what it returns.",
+      "files": [
+        {
+          "path": "registry/default/use-task.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dither-loader",
+      "type": "registry:ui",
+      "title": "Dither Loader",
+      "description": "A progress bar, a spinner and a loading placeholder drawn in halftone dots, with their waiting, done and failed states. They use the text color or a Dither palette, rest off-screen and hold still for reduced motion.",
+      "registryDependencies": [
+        "https://dithered.dev/r/dither-palettes.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/dither-loader.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dither-image",
+      "type": "registry:ui",
+      "title": "Dither Image",
+      "description": "Redraws a photo as dots from one Dither palette, in the browser. Dots dissolve in on load; an optional lens clears them around the pointer. Falls back to the plain photo when its site does not allow it to be read.",
+      "registryDependencies": [
+        "https://dithered.dev/r/dither-palettes.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/dither-image.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dither-text",
+      "type": "registry:ui",
+      "title": "Dither Text",
+      "description": "Text that changes into other text in six ways: crumble, rearrange, dust, liquid, halftone and resolution. Words both texts share stay and slide, kerning is kept, and the real text is always there for screen readers.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/default/dither-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dither-marks",
+      "type": "registry:ui",
+      "title": "Dither Marks",
+      "description": "Six small dithered shapes that show what a model is doing, for a thinking line or a streaming reply. Draw your own with one function.",
+      "registryDependencies": [
+        "https://dithered.dev/r/dither-parts.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/dither-marks.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dither-creatures",
+      "type": "registry:ui",
+      "title": "Dither Creatures",
+      "description": "One ball of dots that turns into a shape for each status: an eye, a jellyfish, a shoal, a dandelion, or any svg path.",
+      "registryDependencies": [
+        "https://dithered.dev/r/dither-marks.json",
+        "https://dithered.dev/r/dither-parts.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/dither-creatures.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dither-tiny",
+      "type": "registry:ui",
+      "title": "Dither Tiny",
+      "description": "The ball in the icon of a browser tab, or at 16 px anywhere else, and as frames for a menu bar.",
+      "registryDependencies": [
+        "https://dithered.dev/r/dither-creatures.json",
+        "https://dithered.dev/r/dither-marks.json",
+        "https://dithered.dev/r/dither-parts.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/dither-tiny.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "thinking",
+      "type": "registry:ui",
+      "title": "Thinking",
+      "description": "One line for what a model is doing, the seconds it has taken, and its thoughts when it is opened. Needs only React. After Beautiful UI by Shane Levine (MIT).",
+      "files": [
+        {
+          "path": "registry/default/thinking.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dither-thinking",
+      "type": "registry:ui",
+      "title": "Dither Thinking",
+      "description": "The thinking line with a small dithered shape that moves while it thinks and rests when it is done. After Beautiful UI by Shane Levine (MIT).",
+      "registryDependencies": [
+        "https://dithered.dev/r/thinking.json",
+        "https://dithered.dev/r/dither-marks.json",
+        "https://dithered.dev/r/dither-parts.json",
+        "https://dithered.dev/r/dither-creatures.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/dither-thinking.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "prompt-box",
+      "type": "registry:ui",
+      "title": "Prompt Box",
+      "description": "Where someone writes to a model: a box that grows, files, @ sources, / commands, a model picker, send and stop. Needs only React. Ported from Beautiful UI by Shane Levine (MIT).",
+      "files": [
+        {
+          "path": "registry/default/prompt-box.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "streaming-reply",
+      "type": "registry:ui",
+      "title": "Streaming Reply",
+      "description": "What a model answers, while it is being written: Markdown at an even pace, a status, sources, copy, rating, retry and questions to ask next. Needs only React. Ported from Beautiful UI by Shane Levine (MIT).",
+      "files": [
+        {
+          "path": "registry/default/streaming-reply.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dither-streaming-reply",
+      "type": "registry:ui",
+      "title": "Dither Streaming Reply",
+      "description": "The streaming reply with a dithered sphere that shows what it is doing. Its dust becomes the words. Ported from Beautiful UI by Shane Levine (MIT).",
+      "registryDependencies": [
+        "https://dithered.dev/r/streaming-reply.json",
+        "https://dithered.dev/r/dither-dust.json",
+        "https://dithered.dev/r/dither-marks.json",
+        "https://dithered.dev/r/dither-parts.json",
+        "https://dithered.dev/r/dither-creatures.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/dither-streaming-reply.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tool-calls",
+      "type": "registry:ui",
+      "title": "Tool Calls",
+      "description": "The tools an agent uses before it answers, a line each, with results, times and output. They fold into one line when done. Needs only React. Ported from Beautiful UI by Shane Levine (MIT).",
+      "files": [
+        {
+          "path": "registry/default/tool-calls.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dither-tool-calls",
+      "type": "registry:ui",
+      "title": "Dither Tool Calls",
+      "description": "Tool calls whose icons fly out of the sphere of a streaming reply. When a call is done, a small light goes back. Ported from Beautiful UI by Shane Levine (MIT).",
+      "registryDependencies": [
+        "https://dithered.dev/r/tool-calls.json",
+        "https://dithered.dev/r/agent-icons.json",
+        "https://dithered.dev/r/dither-parts.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/dither-tool-calls.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "permission",
+      "type": "registry:ui",
+      "title": "Permission",
+      "description": "An agent asks before it does something: allow once, always, deny, or say what to do instead. What can't be undone takes a held press. Needs only React. After Beautiful UI by Shane Levine (MIT).",
+      "files": [
+        {
+          "path": "registry/default/permission.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dither-permission",
+      "type": "registry:ui",
+      "title": "Dither Permission",
+      "description": "The permission question with an Allow button made of dots. They fill it while it is held, and go into the icon of the tool. After Beautiful UI by Shane Levine (MIT).",
+      "registryDependencies": [
+        "https://dithered.dev/r/permission.json",
+        "https://dithered.dev/r/agent-icons.json",
+        "https://dithered.dev/r/dither-parts.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/dither-permission.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dither-dust",
+      "type": "registry:ui",
+      "title": "Dither Dust",
+      "description": "Takes any text on the page apart into dust and sends it into an element, or away.",
+      "registryDependencies": [
+        "https://dithered.dev/r/dither-parts.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/dither-dust.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ask-about",
+      "type": "registry:ui",
+      "title": "Ask About",
+      "description": "Select words in an answer and ask about them. Needs only React.",
+      "files": [
+        {
+          "path": "registry/default/ask-about.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dither-ask-about",
+      "type": "registry:ui",
+      "title": "Dither Ask About",
+      "description": "Select words in an answer, and a copy of them flies to the prompt box as dust.",
+      "registryDependencies": [
+        "https://dithered.dev/r/ask-about.json",
+        "https://dithered.dev/r/dither-dust.json",
+        "https://dithered.dev/r/dither-parts.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/dither-ask-about.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "earlier",
+      "type": "registry:ui",
+      "title": "Earlier",
+      "description": "The start of a long chat folds into one line with a summary. Needs only React.",
+      "files": [
+        {
+          "path": "registry/default/earlier.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dither-earlier",
+      "type": "registry:ui",
+      "title": "Dither Earlier",
+      "description": "The start of a long chat turns to dust and goes into a small sphere, with a summary beside it.",
+      "registryDependencies": [
+        "https://dithered.dev/r/earlier.json",
+        "https://dithered.dev/r/dither-dust.json",
+        "https://dithered.dev/r/dither-marks.json",
+        "https://dithered.dev/r/dither-parts.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/dither-earlier.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-diff",
+      "type": "registry:ui",
+      "title": "Code Diff",
+      "description": "What an edit changes in a file, with apply, reject and undo. Needs only React.",
+      "files": [
+        {
+          "path": "registry/default/code-diff.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dither-code-diff",
+      "type": "registry:ui",
+      "title": "Dither Code Diff",
+      "description": "A code diff whose old lines blow away when the edit is applied.",
+      "registryDependencies": [
+        "https://dithered.dev/r/code-diff.json",
+        "https://dithered.dev/r/dither-dust.json",
+        "https://dithered.dev/r/dither-parts.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/dither-code-diff.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dither-prompt-box",
+      "type": "registry:ui",
+      "title": "Dither Prompt Box",
+      "description": "The prompt box with a field of halftone dots inside: it grows as you write, ripples with each key, draws the sent words into the button and takes the model's colors. Ported from Beautiful UI by Shane Levine (MIT).",
+      "registryDependencies": [
+        "https://dithered.dev/r/prompt-box.json",
+        "https://dithered.dev/r/dither-loader.json",
+        "https://dithered.dev/r/dither-parts.json",
+        "https://dithered.dev/r/dither-text.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/dither-prompt-box.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dither-parts",
+      "type": "registry:ui",
+      "title": "Dither Parts",
+      "description": "Small generic pieces for lists of things that change: a mark for each name, a status, a time that counts, a count of squares, and rows that travel when their order changes.",
+      "registryDependencies": [
+        "https://dithered.dev/r/dither-text.json",
+        "https://dithered.dev/r/dither-palettes.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/dither-parts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agent-icons",
+      "type": "registry:ui",
+      "title": "Agent Icons",
+      "description": "Small icons in soft color for the tools an agent uses and the commands it runs. Give it a tool and a command and it picks one.",
+      "files": [
+        {
+          "path": "registry/default/agent-icons.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dither-agent-parts",
+      "type": "registry:ui",
+      "title": "Dither Agent Parts",
+      "description": "The data, props and behavior that the dithered and the plain agent components share.",
+      "registryDependencies": [
+        "https://dithered.dev/r/agent-icons.json",
+        "https://dithered.dev/r/dither-parts.json",
+        "https://dithered.dev/r/dither-text.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/dither-agent-parts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dither-agent-inbox",
+      "type": "registry:ui",
+      "title": "Dither Agent Inbox",
+      "description": "What agents are waiting for: the exact command to allow or deny, or a question with its choices, and what the others are doing now.",
+      "registryDependencies": [
+        "https://dithered.dev/r/dither-agent-parts.json",
+        "https://dithered.dev/r/agent-icons.json",
+        "https://dithered.dev/r/dither-parts.json",
+        "https://dithered.dev/r/dither-text.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/dither-agent-inbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dither-agent-calls",
+      "type": "registry:ui",
+      "title": "Dither Agent Calls",
+      "description": "The command an agent is running, what it prints and how long it usually takes, and what came of every call before it.",
+      "registryDependencies": [
+        "https://dithered.dev/r/dither-agent-parts.json",
+        "https://dithered.dev/r/agent-icons.json",
+        "https://dithered.dev/r/dither-parts.json",
+        "https://dithered.dev/r/dither-text.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/dither-agent-calls.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dither-agent-run",
+      "type": "registry:ui",
+      "title": "Dither Agent Run",
+      "description": "Who is working and who is waiting for whom: a lane for each agent, a bar with an icon for each tool call, and dots only where work is going on. Drag or use the arrow keys to look back.",
+      "registryDependencies": [
+        "https://dithered.dev/r/dither-agent-parts.json",
+        "https://dithered.dev/r/agent-icons.json",
+        "https://dithered.dev/r/dither-parts.json",
+        "https://dithered.dev/r/dither-text.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/dither-agent-run.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agent-inbox",
+      "type": "registry:ui",
+      "title": "Agent Inbox",
+      "description": "What agents are waiting for: the exact command to allow or deny, or a question with its choices, and what the others are doing now.",
+      "registryDependencies": [
+        "https://dithered.dev/r/dither-agent-parts.json",
+        "https://dithered.dev/r/agent-icons.json",
+        "https://dithered.dev/r/dither-parts.json",
+        "https://dithered.dev/r/dither-text.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/agent-inbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agent-calls",
+      "type": "registry:ui",
+      "title": "Agent Calls",
+      "description": "The command an agent is running, what it prints and how long it usually takes, and what came of every call before it.",
+      "registryDependencies": [
+        "https://dithered.dev/r/dither-agent-parts.json",
+        "https://dithered.dev/r/agent-icons.json",
+        "https://dithered.dev/r/dither-parts.json",
+        "https://dithered.dev/r/dither-text.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/agent-calls.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "agent-run",
+      "type": "registry:ui",
+      "title": "Agent Run",
+      "description": "Who is working and who is waiting for whom: a named bar for every step, and curves for handoffs.",
+      "registryDependencies": [
+        "https://dithered.dev/r/dither-agent-parts.json",
+        "https://dithered.dev/r/agent-icons.json",
+        "https://dithered.dev/r/dither-parts.json",
+        "https://dithered.dev/r/dither-text.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/agent-run.tsx",
+          "type": "registry:ui"
+        }
+      ]
     }
   ]
 }

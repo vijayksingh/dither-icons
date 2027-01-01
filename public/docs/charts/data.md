@@ -94,7 +94,7 @@ Calendar and forecast charts take a `Date`, a timestamp or a string. A string wr
 `loading` shows a placeholder as tall as the drawing will be, so the page doesn’t jump. Charts that grow with their rows can’t know that height yet, so give those a `min-height` in CSS. `empty` is what to say when there is nothing to draw. Without it the chart says “No data”.
 
 ```tsx
-import { BarChart } from '@unlocalhosted/dither-charts';
+import { BarChart } from 'dither-charts';
 
 export default function BeforeTheData() {
   return (

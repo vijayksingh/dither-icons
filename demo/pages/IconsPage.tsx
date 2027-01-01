@@ -1,8 +1,9 @@
 import { memo, useDeferredValue, useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import { DitherIcon, definitions, type IconDefinition, type IconPalette, type Texture } from '../../src';
-import { bestMatch, findSections, iconSections, type IconSection } from '../content/icon-sections';
+import { bestMatch, findSections, iconSections } from '../content/icon-sections';
 import { labelFor, reactCode } from '../model';
 import { MaterialControls } from '../PageParts';
+import { usePlace, useInSight } from '../SectionMenu';
 import { Link, useRouter } from '../routing';
 import { useSite } from '../settings';
 import { CopyButton, Glyph } from '../ui';
@@ -11,43 +12,6 @@ import './icons.css';
 const searched = () => new URLSearchParams(location.search).get('q') ?? '';
 /** The search is part of the address: Back brings it back, and a search can be sent to someone. */
 const withSearch = (query: string) => query.trim() ? `/icons?q=${encodeURIComponent(query.trim())}` : '/icons';
-
-/**
- * Where the reader is, by the id of the section or group. The line that decides sits near the top of the window and
- * moves down over the last screen, so the short sections at the end get their turn. A place chosen in the menu stays
- * chosen until the page is scrolled.
- */
-function usePlace(sections: IconSection[]) {
-  const { route } = useRouter();
-  const [place, setPlace] = useState(() => route.hash.slice(1) || iconSections[0].id);
-  const held = useRef<number | 'arriving' | null>(null);
-  useEffect(() => {
-    let frame = 0;
-    function read() {
-      frame = 0;
-      if (held.current === 'arriving' || held.current !== null && Math.abs(scrollY - held.current) < 2) return;
-      held.current = null;
-      const end = document.documentElement.scrollHeight - innerHeight, last = Math.min(end, innerHeight), start = Math.min(160, innerHeight / 4);
-      const line = start + (last > 0 ? Math.max(0, 1 - (end - scrollY) / last) : 0) * (innerHeight - start);
-      const places = Array.from(document.querySelectorAll<HTMLElement>('[data-place]'));
-      const reached = places.filter(item => item.getBoundingClientRect().top <= line).pop() ?? places[0];
-      if (reached) setPlace(reached.id);
-    }
-    const scrolled = () => { frame ||= requestAnimationFrame(read); };
-    scrolled();
-    addEventListener('scroll', scrolled, { passive: true }); addEventListener('resize', scrolled);
-    return () => { cancelAnimationFrame(frame); removeEventListener('scroll', scrolled); removeEventListener('resize', scrolled); };
-  }, [sections]);
-  useEffect(() => {
-    const chosen = decodeURIComponent(route.hash.slice(1));
-    if (!chosen || route.restore || !document.getElementById(chosen)) return;
-    held.current = 'arriving'; setPlace(chosen);
-    // The router scrolls in the next frame. After that, the page is where the choice put it.
-    let frame = requestAnimationFrame(() => { frame = requestAnimationFrame(() => { held.current = scrollY; }); });
-    return () => { cancelAnimationFrame(frame); held.current = null; };
-  }, [route.key]);
-  return place;
-}
 
 type Look = { texture: Texture; palette?: IconPalette; color: string; motion: boolean; onCopyFailed: (name: string) => void };
 /** An icon and its name are one link. The copy button is drawn when the pointer or the keyboard first gets there: with it, the page would hold twice the drawings. */
@@ -101,7 +65,7 @@ export default function IconsPage() {
   const asked = useDeferredValue(query), searching = !!asked.trim();
   const sections = useMemo(() => findSections(asked), [asked]);
   const shown = sections.filter(section => section.icons.length), total = shown.reduce((sum, section) => sum + section.icons.length, 0);
-  const place = usePlace(sections);
+  const place = usePlace(iconSections[0].id, sections);
   const current = shown.find(section => section.id === place || section.groups.some(group => group.id === place)) ?? shown[0];
 
   useEffect(() => { setQuery(searched()); }, [route.key]);
@@ -114,14 +78,7 @@ export default function IconsPage() {
     document.addEventListener('keydown', slash);
     return () => document.removeEventListener('keydown', slash);
   }, []);
-  // The menu scrolls by itself when it is longer than the window, and sideways on a phone. It keeps the current place in sight.
-  useEffect(() => {
-    const list = menu.current, link = list?.querySelector<HTMLElement>('[aria-current]');
-    if (!list || !link) return;
-    const box = link.getBoundingClientRect(), frame = list.getBoundingClientRect();
-    if (box.left < frame.left + 20 || box.right > frame.right - 20) list.scrollLeft += box.left - frame.left - 20;
-    if (box.top < frame.top || box.bottom > frame.bottom - 20) list.scrollTop += box.top - frame.top - 60;
-  }, [place, current]);
+  useInSight(menu, `${place} ${current?.id}`);
 
   function search(value: string) {
     setQuery(value);

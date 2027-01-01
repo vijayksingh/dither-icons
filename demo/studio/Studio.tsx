@@ -335,6 +335,7 @@ function SceneStudio({entry, preset, frame, onFrameChange, onPick, onOpenPreset,
         <Glyph name="back" size={16}/>
         <span>dither kit</span>
       </a>
+      <span className="studio-wip" title="Scenes are work in progress">WIP<span className="studio-visually-hidden">, work in progress</span></span>
       <div className="studio-anchor">
         <button type="button" className="studio-scene" aria-expanded={panel === 'scene'} aria-controls="studio-panel-scene" data-tool="scene" onClick={() => toggle('scene')}>
           <span className="studio-scene-label">Scene</span>{scene.title}

@@ -1,4 +1,5 @@
 import { chartDocs } from './chart-docs';
+import { componentDocs } from './component-docs';
 import { chartCode, chartInstall, charts } from './charts';
 import { definitions } from '../../src';
 import { installCommand } from '../model';
@@ -11,18 +12,20 @@ export type Block =
   | { type: 'demo'; kind: 'textures' | 'button' | 'replay' }
   /** A file in demo/chart-examples, run on the page with its own source under it. */
   | { type: 'example'; file: string; controls?: ExampleControls }
+  /** A component from the Components page, live. */
+  | { type: 'component'; slug: string }
   /** A table from chart-props.json. The types have no defaults, so they are given here, with words for props the types say nothing about. */
   | { type: 'props'; of: string; defaults: Record<string, string>; notes: Record<string, string> };
 /** What can be changed under an example: its looks, its color, and its material by the ending of the export's name ('Bars' for pixelBars, '' for pixel). */
 export type ExampleControls = { variants?: string[]; material: string; palette: string };
 export type Doc = { slug: string; title: string; description: string; eyebrow?: string; sections: { id: string; title: string; blocks: Block[] }[] };
-export const basicExample = `import { DownloadIcon } from '@unlocalhosted/dither-icons';
+export const basicExample = `import { DownloadIcon } from 'dither-icons';
 
 <button className="di-trigger" aria-label="Download file">
   <DownloadIcon size={48} texture="dither" />
 </button>`;
 export const replayExample = `import { useState } from 'react';
-import { SparklesIcon } from '@unlocalhosted/dither-icons';
+import { SparklesIcon } from 'dither-icons';
 
 export function ReplayExample() {
   const [replay, setReplay] = useState(0);
@@ -36,7 +39,7 @@ export function ReplayExample() {
 export const docs: Doc[] = [
   { slug: '', title: 'Using Dither Icons', eyebrow: 'INTRODUCTION', description: 'Install an icon, choose a material, and configure playback.', sections: [
     { id: 'the-library', title: 'The library', blocks: [
-      { type: 'note', text: 'These pages are about the icons. For charts, start at [Using Dither Charts](/docs/charts).' },
+      { type: 'note', text: 'These pages are about the icons. For charts, start at [Using Dither Charts](/docs/charts).' + (componentDocs.length ? ' For chats, agents and loaders, start at [Components](/docs/components).' : '') },
       { type: 'text', text: `Dither Icons includes ${definitions.length} original SVG icons with individual animations. Each comes in color, soft, dither, and solid. The dither texture sits inside the vector shape and moves with it. Soft is a simpler drawing for small sizes, in light lines over a pale tint.` },
       { type: 'image', src: '/reference/textures.svg', alt: 'The same Download icon in color, soft, dither and solid.', caption: 'The Download icon in color, soft, dither, and solid.' },
     ] },
@@ -58,6 +61,8 @@ export const docs: Doc[] = [
     { id: 'download', title: '1. Install Dither Icons', blocks: [
       { type: 'text', text: 'Install the icon package from npm using your package manager.' },
       { type: 'code', language: 'sh', title: 'Terminal', value: installCommand },
+      { type: 'text', text: 'It installs the package under a short name, so your imports say `dither-icons`. npm, pnpm, Yarn and Bun all read this form. If you have it under its full name already, your imports go on working.' },
+      { type: 'note', text: 'Use the whole command. `dither-icons` by itself is not our package on npm.' },
       { type: 'note', text: 'React 18 or newer is the only peer dependency.' },
     ] },
     { id: 'use', title: '2. Add an icon', blocks: [
@@ -69,6 +74,10 @@ export const docs: Doc[] = [
       { type: 'code', language: 'sh', title: 'Terminal', value: chartInstall },
       { type: 'code', language: 'tsx', title: 'Forecast.tsx', value: chartCode(charts[0], 'dither', 'tide') },
     ] },
+    ...(componentDocs.length ? [{ id: 'components', title: 'Add a component', blocks: [
+      { type: 'text' as const, text: 'Components are files that you copy into your project with the shadcn command. [Components](/docs/components) has a page for each.' },
+      { type: 'code' as const, language: 'sh', title: 'Terminal', value: 'npx shadcn@latest add https://dithered.dev/r/dither-thinking.json' },
+    ] }] : []),
     { id: 'frameworks', title: 'Framework support', blocks: [
       { type: 'table', columns: ['Environment', 'Integration'], rows: [['React 18 / 19', 'Use the named exports in your existing React build.'], ['Server-component frameworks', 'Import animated icons from a client component. Put "use client" at the top of that wrapper where your framework requires it.'], ['Plain HTML / other frameworks', 'Open an icon page and download its standalone SVG. Inline the markup for hover animation.'], ['Image elements', 'Use a downloaded SVG in an <img> for its static appearance. Image embedding does not expose its internal hover targets.']] },
     ] },
@@ -77,7 +86,7 @@ export const docs: Doc[] = [
       { type: 'text', text: 'The development catalog runs on port 4192. The build creates the React package in dist and the public site in site-dist. AI.md and icons.json are included in the package; the website also serves the full guides and visual references.' },
     ] },
     { id: 'shadcn-registry', title: 'Use with shadcn', blocks: [
-      { type: 'text', text: 'Install the Dither Icon adapter into a shadcn project. The registry adds @unlocalhosted/dither-icons as a dependency and places a client-safe DitherIcon export in your components/ui directory.' },
+      { type: 'text', text: 'Install the Dither Icon adapter into a shadcn project. The registry adds the icon package as a dependency and places a client-safe DitherIcon export in your components/ui directory.' },
       { type: 'code', language: 'sh', title: 'Terminal', value: 'npx shadcn@latest add https://dithered.dev/r/dither-icon.json' },
       { type: 'code', language: 'tsx', title: 'Reader.tsx', value: `import { DitherIcon } from '@/components/ui/dither-icon';\n\n<button type="button" aria-label="Listen to article" className="di-trigger">\n  <DitherIcon name="listen" size={24} texture="solid" />\n</button>` },
       { type: 'note', text: 'The adapter preserves the library’s React playback, reduced-motion behavior, and four materials. Use icons.json for valid names. Keep the real action, state, loading feedback, and accessible label on the host control.' },
@@ -85,7 +94,7 @@ export const docs: Doc[] = [
   ] },
   { slug: 'react', title: 'React API', eyebrow: 'REACT API', description: 'Component imports, SVG props, and playback controls.', sections: [
     { id: 'named-components', title: 'Import a component', blocks: [
-      { type: 'code', language: 'tsx', title: 'Notifications.tsx', value: `import { BellIcon } from '@unlocalhosted/dither-icons';\n\n<button className="di-trigger" aria-label="Notifications">\n  <BellIcon size={24} texture="solid" />\n</button>` },
+      { type: 'code', language: 'tsx', title: 'Notifications.tsx', value: `import { BellIcon } from 'dither-icons';\n\n<button className="di-trigger" aria-label="Notifications">\n  <BellIcon size={24} texture="solid" />\n</button>` },
       { type: 'text', text: 'Every component forwards its SVG ref and accepts standard SVG attributes, including className, style, color and event handlers. Keep the accessible name and click action on the surrounding control.' },
     ] },
     { id: 'props', title: 'Props', blocks: [
@@ -94,7 +103,7 @@ export const docs: Doc[] = [
       ] },
     ] },
     { id: 'dynamic-icons', title: 'Select an icon at runtime', blocks: [
-      { type: 'code', language: 'tsx', title: 'Safe runtime selection', value: `import { DitherIcon, definitions } from '@unlocalhosted/dither-icons';\n\nconst requestedName = 'file-explorer';\nconst name = definitions.some(icon => icon.name === requestedName)\n  ? requestedName\n  : 'file';\n\n<DitherIcon name={name} size={24} texture="solid" />` },
+      { type: 'code', language: 'tsx', title: 'Safe runtime selection', value: `import { DitherIcon, definitions } from 'dither-icons';\n\nconst requestedName = 'file-explorer';\nconst name = definitions.some(icon => icon.name === requestedName)\n  ? requestedName\n  : 'file';\n\n<DitherIcon name={name} size={24} texture="solid" />` },
       { type: 'text', text: 'DitherIcon defaults to sparkles when name is omitted. An unknown name throws an error. Validate names from external data against definitions or the icon manifest before rendering.' },
     ] },
     { id: 'controlled-replay', title: 'Trigger a replay', blocks: [
@@ -109,7 +118,7 @@ export const docs: Doc[] = [
       { type: 'list', items: ['React playback uses native Web Animations. Tracks change transform and opacity.', 'Pointer entry, keyboard focus and a click or tap can trigger playback.', 'Leaving the target lets the gesture finish. Repeated input during playback is ignored.', 'Unmounting, animate={false}, or a reduced-motion preference cancels the running tracks.', 'Loading and Refresh are the two that go on: they repeat while active is true, then finish the turn they are in.'] },
     ] },
     { id: 'the-whole-hit-area', title: 'Trigger from the parent button', blocks: [
-      { type: 'code', language: 'tsx', title: 'SavePreferences.tsx', value: `import { SavePreferencesIcon } from '@unlocalhosted/dither-icons';\n\n<button\n  className="di-trigger"\n  disabled={saving}\n  onClick={savePreferences}\n>\n  <SavePreferencesIcon size={24} texture="solid" />\n  {saving ? 'Saving…' : 'Save preferences'}\n</button>` },
+      { type: 'code', language: 'tsx', title: 'SavePreferences.tsx', value: `import { SavePreferencesIcon } from 'dither-icons';\n\n<button\n  className="di-trigger"\n  disabled={saving}\n  onClick={savePreferences}\n>\n  <SavePreferencesIcon size={24} texture="solid" />\n  {saving ? 'Saving…' : 'Save preferences'}\n</button>` },
       { type: 'note', text: 'saving and savePreferences belong to your application. The icon supplies visual feedback, never proof that the operation succeeded. Keep loading, error and success states in the control’s text and semantics.' },
     ] },
     { id: 'inspect', title: 'Inspect a frame', blocks: [
@@ -150,10 +159,10 @@ export const docs: Doc[] = [
   ] },
 ];
 export const docPath = (slug: string) => slug ? `/docs/${slug}` : '/docs';
-const labels: Record<string, string> = { '': 'Introduction', installation: 'Installation', react: 'React API', motion: 'Motion', accessibility: 'Accessibility', svg: 'SVG export', ...Object.fromEntries(chartDocs.map(doc => [doc.slug, doc.label])) };
+const labels: Record<string, string> = { '': 'Introduction', installation: 'Installation', react: 'React API', motion: 'Motion', accessibility: 'Accessibility', svg: 'SVG export', components: 'Introduction', ...Object.fromEntries(chartDocs.map(doc => [doc.slug, doc.label])) };
 /** What a page is called in the menu, beside the others in its group. */
 export const docLabel = (doc: { slug: string; title: string }) => labels[doc.slug] ?? doc.title;
 /** What a page is called by itself, in a search or a list of all pages: "Selection" alone could be about anything. */
-export const docName = (doc: { slug: string; title: string }) => doc.slug.startsWith('charts') ? doc.title : docLabel(doc);
+export const docName = (doc: { slug: string; title: string }) => doc.slug.startsWith('charts') || doc.slug.startsWith('components') ? doc.title : docLabel(doc);
 /** The menu of the docs. */
-export const docGroups: { title: string; docs: { slug: string; title: string; description: string }[] }[] = [{ title: 'Icons', docs }, ...(['Charts', 'Chart types'] as const).map(title => ({ title, docs: chartDocs.filter(doc => doc.group === title) }))];
+export const docGroups: { title: string; docs: { slug: string; title: string; description: string }[] }[] = [{ title: 'Icons', docs }, ...(['Charts', 'Chart types'] as const).map(title => ({ title, docs: chartDocs.filter(doc => doc.group === title) })), ...[...new Set(componentDocs.map(doc => doc.group))].map(title => ({ title, docs: componentDocs.filter(doc => doc.group === title) }))];

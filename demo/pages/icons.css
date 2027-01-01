@@ -26,10 +26,10 @@
 
 .icons-sections { min-width: 0; }
 .icons-sections > section + section { margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--line); }
-.icons-sections header { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
-.icons-sections h2 { font-size: 24px; font-weight: 500; letter-spacing: -.7px; line-height: 1.2; scroll-margin-top: 28px; }
+.icons-sections > section > header { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; margin-bottom: 18px; }
+.icons-sections > section > header h2 { font-size: 24px; font-weight: 500; letter-spacing: -.7px; line-height: 1.2; scroll-margin-top: 28px; }
 .icons-sections :is(h2, h3):focus { outline: none; }
-.icons-sections header b { font: 400 32px/.9 'Geist Pixel Square', ui-monospace, monospace; letter-spacing: -.02em; }
+.icons-sections > section > header b { font: 400 32px/.9 'Geist Pixel Square', ui-monospace, monospace; letter-spacing: -.02em; }
 .icons-group + .icons-group { margin-top: 30px; }
 .icons-group h3 { margin-bottom: 6px; color: var(--quiet); font: 12px/1.4 'IBM Plex Mono', monospace; scroll-margin-top: 28px; }
 .icons-group ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 4px; margin-inline: -8px; }
@@ -39,12 +39,12 @@
 .icons-cell:is(:hover, :focus-within) .icons-link { background: var(--surface-raised); }
 .icons-cell .copy-button { position: absolute; top: 4px; right: 4px; width: 30px; height: 30px; opacity: 0; transition: opacity 160ms; }
 .icons-cell:is(:hover, :focus-within) .copy-button { opacity: 1; }
-.icons-sections header p { margin: 0; }
+.icons-sections > section > header p { margin: 0; }
 /* A search leaves a few icons in each section, so the sections close up: small names, no numbers, no lines. */
 .icons-sections[data-searching] > section + section { margin-top: 26px; padding-top: 0; border: 0; }
-.icons-sections[data-searching] header { margin-bottom: 4px; }
-.icons-sections[data-searching] header h2 { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
-.icons-sections[data-searching] header p { display: none; }
+.icons-sections[data-searching] > section > header { margin-bottom: 4px; }
+.icons-sections[data-searching] > section > header h2 { font-size: 15px; font-weight: 600; letter-spacing: -.01em; }
+.icons-sections[data-searching] > section > header p { display: none; }
 .icons-none { display: grid; justify-items: center; gap: 12px; padding: 70px 20px 120px; text-align: center; }
 .icons-none h2 { margin-top: 8px; overflow-wrap: anywhere; }
 .icons-none p { max-width: 46ch; margin-bottom: 10px; color: var(--muted); font-size: 13px; line-height: 1.7; }
@@ -62,7 +62,7 @@
   .icons-menu li > :is(a, span) { gap: 7px; padding: 0 11px 0 8px; white-space: nowrap; }
   .icons-menu nav small { margin-left: 1px; }
   .icons-groups { display: none; }
-  .icons-sections :is(h2, h3) { scroll-margin-top: 138px; }
+  .icons-sections > section :is(header h2, h3) { scroll-margin-top: 138px; }
 }
 @media (max-width: 600px) {
   .icons-page { padding-inline: 18px; margin-bottom: 65px; }
@@ -75,3 +75,28 @@
   .icons-sections > section + section { margin-top: 40px; padding-top: 30px; }
 }
 @media (prefers-reduced-motion: reduce) { .icons-groups { transition: none; } }
+
+/* The Charts and Components pages have the same menu, and cards where the icons are. A chart or a scene needs the room
+   it was drawn for, so these pages grow with the window, and two stand side by side only when each has 520px. */
+.icons-page.charts-page:not(.px-page) { max-width: 1522px; }
+.icons-sections { container-type: inline-size; }
+.icons-sections .cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.icons-sections .cards > [data-place] { scroll-margin-top: 24px; }
+.icons-sections .cards > :focus { outline: none; }
+@container (min-width: 1060px) {
+  .icons-sections .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .icons-sections .cards > [data-wide] { grid-column: 1 / -1; }
+}
+.icons-menu .icons-groups li > a[aria-current] { background: var(--selected); }
+/* On a page of its own, the name is the one that is filled. */
+@media (min-width: 901px) { .icons-menu li:has([aria-current=page]) > a[aria-current=location] { background: none; } }
+.menu-names { display: none; }
+@media (max-width: 900px) {
+  .icons-sections .cards > [data-place], .charts-page .icons-sections > section > header h2 { scroll-margin-top: 78px; }
+  /* There are too many names for a row, so on a phone they are a list to choose from. */
+  .charts-page .icons-menu { padding-bottom: 10px; }
+  .charts-page .icons-menu nav { display: none; }
+  .menu-names { position: relative; display: block; }
+  .menu-names select { width: 100%; min-height: 44px; padding: 0 40px 0 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--text); font: 550 14px 'DM Sans', sans-serif; appearance: none; }
+  .menu-names svg { position: absolute; right: 14px; top: 14px; pointer-events: none; }
+}

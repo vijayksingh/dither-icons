@@ -15,7 +15,7 @@ Each icon plays a short animation and returns to its starting pose. In Download,
 ## Trigger from the parent button
 
 ```tsx
-import { SavePreferencesIcon } from '@unlocalhosted/dither-icons';
+import { SavePreferencesIcon } from 'dither-icons';
 
 <button
   className="di-trigger"

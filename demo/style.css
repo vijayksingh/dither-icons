@@ -82,6 +82,9 @@ code, pre, kbd { font-family: 'IBM Plex Mono', monospace; }
 .site-header nav a { display: inline-flex; gap: 7px; align-items: center; min-height: 44px; transition: color 160ms; }
 .site-header nav a:hover { color: var(--text); }
 .nav-count { border: 1px solid var(--line); border-radius: 5px; font-size: 10px; padding: 1px 4px; font-variant-numeric: tabular-nums; }
+.nav-wip { color: var(--quiet); font-size: 9px; font-weight: 550; letter-spacing: .04em; }
+.mobile-label { display: inline-flex; align-items: center; gap: 7px; }
+.mobile-label .nav-count { display: inline; }
 .header-actions { margin-left: auto; display: flex; align-items: center; gap: 13px; }
 .button { min-height: 44px; padding: 0 19px; display: inline-flex; justify-content: center; align-items: center; gap: 10px; border: 1px solid transparent; border-radius: 999px; font-size: 13px; font-weight: 550; white-space: nowrap; transition: background 160ms, border-color 160ms, transform 220ms var(--ease-out), box-shadow 160ms; }
 .button:active { transform: scale(.97); }
@@ -333,9 +336,9 @@ summary::-webkit-details-marker { display: none; }
 /* A card's header, set like a chart's: title and caption left, pixel number right. */
 .card-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 20px !important; }
 .card-header :is(h2, h3) { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em; }
-.card-header h2 a { display: inline-flex; align-items: center; gap: 6px; }
-.card-header h2 svg { color: var(--quiet); transition: transform 220ms var(--ease-out); }
-.card-header h2 a:hover svg { transform: translateX(3px); }
+.card-header :is(h2, h3) a { display: inline-flex; align-items: center; gap: 6px; }
+.card-header :is(h2, h3) svg { color: var(--quiet); transition: transform 220ms var(--ease-out); }
+.card-header :is(h2, h3) a:hover svg { transform: translateX(3px); }
 .card-header p { margin: 4px 0 0; color: var(--quiet); font: 12px/1.2 'IBM Plex Mono', monospace; }
 .card-actions { display: flex; gap: 2px; }
 .shuffle-button { position: relative; }

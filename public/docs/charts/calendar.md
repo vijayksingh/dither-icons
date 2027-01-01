@@ -5,8 +5,8 @@ One tile for each day, with weeks as columns.
 ## Example
 
 ```tsx
-import { CalendarChart } from '@unlocalhosted/dither-charts';
-import '@unlocalhosted/dither-charts/styles.css';
+import { CalendarChart } from 'dither-charts';
+import 'dither-charts/styles.css';
 
 export default function OnlineOrders() {
   return (

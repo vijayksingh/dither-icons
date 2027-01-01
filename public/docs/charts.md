@@ -5,7 +5,7 @@ Install the package, draw your first chart, and choose the right one for your qu
 ## Install
 
 ```sh
-npm install @unlocalhosted/dither-charts
+npm install dither-charts@npm:@unlocalhosted/dither-charts
 ```
 
 It needs React 18 or later and nothing else. TypeScript types are included.
@@ -15,8 +15,8 @@ It needs React 18 or later and nothing else. TypeScript types are included.
 Import the stylesheet once in your app. Then give a chart your rows, the key that names each one (`x`) and the key that holds its value (`y`).
 
 ```tsx
-import { BarChart } from '@unlocalhosted/dither-charts';
-import '@unlocalhosted/dither-charts/styles.css';
+import { BarChart } from 'dither-charts';
+import 'dither-charts/styles.css';
 
 export default function CupsSold() {
   return <BarChart data={week} x="day" y="cups" unit="cups" title="Cups sold" />;
@@ -63,8 +63,8 @@ The charts use hooks and browser events. In Next.js, use them in a file that sta
 ```tsx
 'use client';
 
-import { BarChart } from '@unlocalhosted/dither-charts';
-import '@unlocalhosted/dither-charts/styles.css';
+import { BarChart } from 'dither-charts';
+import 'dither-charts/styles.css';
 ```
 
 A server can’t see the page, so it draws a chart at a standard width, about 500 to 600 pixels, and in the colors for a dark page. It leaves out the dust of a forecast and the picture of the `window` look, which are drawn in the browser. The chart corrects both once it runs in the browser. If your page is always light or always dark, set `appearance="light"` or `appearance="dark"` and the colors are right from the start.

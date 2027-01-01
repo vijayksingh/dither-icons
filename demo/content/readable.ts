@@ -32,7 +32,7 @@ function block(item: Block): string {
     case 'list': return list(item.items.map(marked));
     case 'table': return `<table><thead><tr>${item.columns.map(cell => `<th>${escape(cell)}</th>`).join('')}</tr></thead><tbody>${item.rows.map(row => `<tr>${row.map(cell => `<td>${marked(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     case 'image': return `<figure><img src="${escape(item.src)}" alt="${escape(item.alt)}" /><figcaption>${escape(item.caption)}</figcaption></figure>`;
-    case 'demo': return '';
+    case 'demo': case 'component': return '';
     case 'example': return code(exampleCode(readFileSync(new URL(`../chart-examples/${item.file}.tsx`, import.meta.url), 'utf8')));
     case 'props': return `<dl>${propRows(item).map(row => `<dt><code>${row.name}</code>${row.required ? ' (required)' : ''}</dt><dd><code>${escape(row.type)}</code>${row.default ? ` Default: ${escape(row.default)}.` : ''} ${marked(row.text)}</dd>`).join('')}</dl>`;
   }
@@ -46,7 +46,7 @@ function iconBody(name: string): string {
   return [
     p(icon.description), p(study.caption),
     '<h2>Animation sequence</h2>', p(`Plays once on hover, focus, or tap over ${(study.duration / 1000).toFixed(2)} seconds: ${study.stages.join(', ')}. Respects reduced-motion settings.`),
-    '<h2>Using it in React</h2>', code(installCommand), code(`import { ${component} } from '@unlocalhosted/dither-icons';\n\n<button className="di-trigger" aria-label="${labelFor(name)}">\n  <${component} size={48} texture="dither" />\n</button>`),
+    '<h2>Using it in React</h2>', code(installCommand), code(`import { ${component} } from 'dither-icons';\n\n<button className="di-trigger" aria-label="${labelFor(name)}">\n  <${component} size={48} texture="dither" />\n</button>`),
     p('The icon comes in color, soft, dither, and solid. Color works from 24px up. Soft is a simpler drawing in light lines for 16 to 24px. Dither reads cleanest at 48px and up, and solid works at any size. Color and soft bring their own palettes, and the other two take your text color. You can also download it as an SVG.'),
     ...(icon.keywords?.length ? [p(`Also found as: ${icon.keywords.join(', ')}.`)] : []),
     `<h2>More ${escape(icon.category.toLowerCase())} icons</h2>`, list([...new Set([...kin, ...near])].map(item => iconLine(item.name))),

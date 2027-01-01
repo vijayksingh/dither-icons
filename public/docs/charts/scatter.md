@@ -5,8 +5,8 @@ Two numbers for each point, where they crowd together, and which points nothing 
 ## Example
 
 ```tsx
-import { ScatterChart } from '@unlocalhosted/dither-charts';
-import '@unlocalhosted/dither-charts/styles.css';
+import { ScatterChart } from 'dither-charts';
+import 'dither-charts/styles.css';
 
 export default function Visits() {
   return (
@@ -53,7 +53,7 @@ Use it to see whether two numbers go together, and which points don’t fit. In 
 When one direction is better on both axes, say so with `better`. The chart then joins the points that nothing beats: for any point off the line, there is one on it that is at least as good both ways.
 
 ```tsx
-import { ScatterChart } from '@unlocalhosted/dither-charts';
+import { ScatterChart } from 'dither-charts';
 
 export default function Grinders() {
   return (

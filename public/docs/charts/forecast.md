@@ -5,8 +5,8 @@ Known days, then a cloud of dust that is dense where a value is likely.
 ## Example
 
 ```tsx
-import { ForecastChart } from '@unlocalhosted/dither-charts';
-import '@unlocalhosted/dither-charts/styles.css';
+import { ForecastChart } from 'dither-charts';
+import 'dither-charts/styles.css';
 
 export default function Members() {
   return (
@@ -62,7 +62,7 @@ The headline names the day by which there is an even chance of having reached th
 
 ```tsx
 import { useState } from 'react';
-import { ForecastChart } from '@unlocalhosted/dither-charts';
+import { ForecastChart } from 'dither-charts';
 
 export default function Storage() {
   const [limit, setLimit] = useState(350);

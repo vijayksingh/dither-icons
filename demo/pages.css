@@ -110,7 +110,6 @@ a.card-title { display: flex; flex-direction: column; justify-content: center; }
   .multi-page-header .header-search span, .multi-page-header .header-search kbd { display: none; }
   .multi-page-header .header-search { width: 36px; padding: 0; justify-content: center; }
 }
-@media (max-width: 1180px) { .multi-page-header .header-download { display: none; } }
 @media (max-width: 960px) {
   .multi-page-header > nav { display: none; }
   .multi-page-header .header-actions { margin-left: auto; }
@@ -251,3 +250,7 @@ a.card-title { display: flex; flex-direction: column; justify-content: center; }
 .app > :is(.site-header, .site-footer) { flex: none; width: -moz-available; width: stretch; width: -webkit-fill-available; }
 /* The color menu sits near the right edge here, so its panel opens towards the middle of the page. */
 .material-controls .palette-popover { left: auto; right: 0; transform-origin: top right; }
+/* The top bar has eight places to go. Before it runs out of room, the search keeps only its icon, then the install button goes, and then the links to people. */
+@media (max-width: 1330px) { .multi-page-header .header-search span, .multi-page-header .header-search kbd { display: none; } .multi-page-header .header-search { width: 36px; padding: 0; justify-content: center; } }
+@media (max-width: 1250px) { .multi-page-header .header-download { display: none; } }
+@media (max-width: 1090px) { .header-social-links { display: none; } }

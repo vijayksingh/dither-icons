@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "agent-run",
+  "title": "Agent Run",
+  "description": "Who is working and who is waiting for whom: a named bar for every step, and curves for handoffs.",
+  "registryDependencies": [
+    "https://dithered.dev/r/dither-agent-parts.json",
+    "https://dithered.dev/r/agent-icons.json",
+    "https://dithered.dev/r/dither-parts.json",
+    "https://dithered.dev/r/dither-text.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/agent-run.tsx",
+      "content": "'use client';\nimport {RunView, type AgentRunProps} from './dither-agent-parts';\n\n/* ─────────────────────────────────────────────────────────\n * AGENT RUN, plain: who is doing what, and who is waiting for whom?\n *\n * The same as DitherAgentRun, without the dots.\n * ───────────────────────────────────────────────────────── */\n\nexport type {AgentRunProps, AgentStep} from './dither-agent-parts';\n\nexport function AgentRun(props: AgentRunProps) {\n  return <RunView {...props}/>;\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

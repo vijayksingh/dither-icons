@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dither-earlier",
+  "title": "Dither Earlier",
+  "description": "The start of a long chat turns to dust and goes into a small sphere, with a summary beside it.",
+  "registryDependencies": [
+    "https://dithered.dev/r/earlier.json",
+    "https://dithered.dev/r/dither-dust.json",
+    "https://dithered.dev/r/dither-marks.json",
+    "https://dithered.dev/r/dither-parts.json"
+  ],
+  "files": [
+    {
+      "path": "registry/default/dither-earlier.tsx",
+      "content": "'use client';\nimport {useMemo, useRef} from 'react';\nimport {blow} from './dither-dust';\nimport {DitherMark, orb} from './dither-marks';\nimport {themed, type Colors, type Theme} from './dither-parts';\nimport {Earlier, type EarlierMoments, type EarlierProps} from './earlier';\n\n/* ─────────────────────────────────────────────────────────\n * EARLIER, dithered: the messages turn to dust and go into a small sphere,\n * and the space they had closes. Spec: docs/components/earlier.md\n * ───────────────────────────────────────────────────────── */\n\nexport type {EarlierProps} from './earlier';\nexport interface DitherEarlierProps extends Omit<EarlierProps, 'moments'> {\n  /** The colors of the sphere, light and deep, as #rrggbb, or a palette's name. */\n  colors?: Theme;\n}\nconst DEFAULT: Colors = ['#ffb35c', '#e8590c'];\n\nexport function DitherEarlier({colors = DEFAULT, ...props}: DitherEarlierProps) {\n  const [light, deep] = themed(colors), now = useRef<Colors>([light, deep]); now.current = [light, deep];\n  const moments = useMemo<EarlierMoments>(() => ({\n    mark: <DitherMark mark={orb} state=\"idle\" colors={[light, deep]} size={30}/>,\n    fold: (messages, mark) => {\n      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;\n      let fade: Animation | undefined;\n      const show = () => { fade?.cancel(); messages.style.visibility = ''; };\n      messages.style.visibility = 'visible';\n      void blow(messages, {to: mark, round: 8.5, colors: now.current, onBegin: () => { fade = messages.animate([{opacity: 1}, {opacity: 0}], {duration: 140, fill: 'forwards'}); }}).then(show, show);\n    },\n  }), [light, deep]);\n  return <Earlier {...props} moments={moments}/>;\n}\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

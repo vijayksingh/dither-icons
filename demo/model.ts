@@ -24,7 +24,9 @@ export const componentName = (name: string) => name.split('-').map(word => word[
 export const packageVersion = packageInfo.version;
 export const packageUrl = `https://www.npmjs.com/package/${packageInfo.name}`;
 export const packageDownloadUrl = `/${packageInfo.name.replace(/^@/, '').replace('/', '-')}-${packageVersion}.tgz`;
-export const installCommand = `npm install ${packageInfo.name}`;
+/** What people write in their imports. npm knows the package by its full name and installs it under this one. */
+export const importName = 'dither-icons';
+export const installCommand = `npm install ${importName}@npm:${packageInfo.name}`;
 
 /** What a search looks through: the name, the section and the other words people use for it. */
 export const iconText = (icon: IconDefinition) => `${icon.name} ${icon.label ?? ''} ${icon.category} ${(icon.keywords ?? []).join(' ')}`.toLowerCase();
@@ -40,5 +42,5 @@ export function filterIcons(query: string, category: string) {
 /** In color and soft, an icon brings its own palettes unless one is chosen. In one ink, it takes the color it is given. */
 export function reactCode(name: string, size: number, texture: Texture, color: string, animate: boolean, palette?: IconPalette | null) {
   const component = componentName(name);
-  return `import { ${component} } from '@unlocalhosted/dither-icons';\n\n<button\n  className="di-trigger"\n  aria-label="${labelFor(name)}"\n>\n  <${component}\n    size={${size}}\n    texture="${texture}"\n${hasPalettes(texture) ? (palette ? `    palette="${palette}"\n` : '') : `    color="${color}"\n`}    animate={${animate}}\n  />\n</button>`;
+  return `import { ${component} } from '${importName}';\n\n<button\n  className="di-trigger"\n  aria-label="${labelFor(name)}"\n>\n  <${component}\n    size={${size}}\n    texture="${texture}"\n${hasPalettes(texture) ? (palette ? `    palette="${palette}"\n` : '') : `    color="${color}"\n`}    animate={${animate}}\n  />\n</button>`;
 }

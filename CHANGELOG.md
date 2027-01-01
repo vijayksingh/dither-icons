@@ -2,6 +2,24 @@
 
 What changed in Dither Icons, Dither Charts and this site, newest first. The same list, with the new icons drawn, is at [dithered.dev/changelog](https://dithered.dev/changelog). It is written in `demo/content/changelog.ts`.
 
+## 0.4.1 (2027-01-02)
+
+Components and Pixels on dithered.dev. The icons are the same as in 0.4.0.
+
+### Known problems
+
+- The new gooey charts are on the site first. The package on npm, Dither Charts 0.1.0, still draws the earlier ones.
+
+### On dithered.dev
+
+- A page for Components: a chat, tool calls, permissions, agents at work, progress, a spinner, a placeholder and more. You copy the files into your project, and most come dithered or plain.
+- `useTask` takes care of calls that race, fail, repeat or come late. Progress, the spinner and the placeholder take it as a prop.
+- Progress comes in five styles and the spinner in six. Each is flat, or solid if you ask for it.
+- Pixels: one ball of dots that turns into a shape for each thing an agent does, in the page, the browser tab or the Mac’s menu bar.
+- The docs cover the components, with a page for each.
+- The Charts page is in groups like the icons, and gooey charts are jelly that sways when you touch it.
+- Examples import from `dither-icons` and `dither-charts`. The install commands set those names up, so use the whole command. Imports with the full names go on working.
+
 ## 0.4.0 (2026-12-28)
 
 20 new icons for the tool calls agents make, 318 in all.
