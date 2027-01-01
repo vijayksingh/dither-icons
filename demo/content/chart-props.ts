@@ -4,8 +4,8 @@ import type { Block } from './docs';
 type Prop = { name: string; type: string; required: boolean; text: string };
 export type PropRow = Prop & { default?: string };
 const tables = data.tables as Record<string, Prop[]>;
-/** The version on npm. The site may build with a newer one from `vendor`, whose props are the same. */
-export const chartVersion = data.version.includes('-site') ? '0.1.0' : data.version;
+/** The version of the package the tables were read from. */
+export const chartVersion = data.version;
 
 /** The rows of one table, with the defaults and words the page adds. A name the package doesn't have, or a prop nobody describes, stops the build. */
 export function propRows({ of, defaults, notes }: Extract<Block, { type: 'props' }>): PropRow[] {

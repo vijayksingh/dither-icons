@@ -110,4 +110,4 @@ Text that changes in six ways, a thinking line, a prompt box, a reply that strea
 
 ### Installation status
 
-Version 0.4.2. Install with `npm install @unlocalhosted/dither-icons`.
+Version 0.4.3. Install with `npm install @unlocalhosted/dither-icons`.

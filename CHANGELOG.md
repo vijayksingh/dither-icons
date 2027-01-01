@@ -2,6 +2,25 @@
 
 What changed in Dither Icons, Dither Charts and this site, newest first. The same list, with the new icons drawn, is at [dithered.dev/changelog](https://dithered.dev/changelog). It is written in `demo/content/changelog.ts`.
 
+## Dither Charts 0.2.0 (2027-01-02)
+
+Gooey charts are jelly. No prop changed, so charts you already have keep working.
+
+- Each bar, line and area is one soft body that sways when you touch it and settles in under a second. The end that shows the value stays where the value is.
+- It works in every kind of chart. Gooey no longer draws the halftone dots.
+
+### Known problems
+
+- In the halftone look, which is the default, `solid` draws the same dots as `dither`. Add `variant="shaded"` to see the solid material in a bar, line, ranked or forecast chart.
+
+## 0.4.3 (2027-01-02)
+
+The site uses Dither Charts 0.2.0. The icons are the same as in 0.4.0.
+
+### On dithered.dev
+
+- The gooey charts on the site are now the ones you get from npm.
+
 ## 0.4.2 (2027-01-02)
 
 Install commands you can read. The icons are the same as in 0.4.0.

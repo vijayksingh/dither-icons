@@ -26,7 +26,7 @@ Only after npm passes does deployment upload the prepared website to Cloudflare 
 
 ## What is on the site
 
-The site builds with [Dither Charts](https://github.com/vijayksingh/dither-charts). Until 0.2.0 is on npm it uses the file in `vendor`, which has the new gooey charts; after that, go back to the npm version and remove the file. When a new version of the charts is out, update the dependency and run `npm run generate:docs`: the prop tables in the chart docs are read from the installed package's types, and the script stops if the docs name a prop that is gone or leave a new one undescribed. The defaults, the keys and the limits are written by hand in `demo/content/chart-docs-pages.ts`, so check those against the new version. The examples are files in `demo/chart-examples`.
+The site builds with [Dither Charts](https://github.com/vijayksingh/dither-charts) from npm. When a new version of the charts is out, update the dependency and run `npm run generate:docs`: the prop tables in the chart docs are read from the installed package's types, and the script stops if the docs name a prop that is gone or leave a new one undescribed. The defaults, the keys and the limits are written by hand in `demo/content/chart-docs-pages.ts`, so check those against the new version. The examples are files in `demo/chart-examples`.
 
 `demo/content/live.json` says whether the Components section is served. When it says `false`, there is no page, menu entry, sharing picture or registry file for it, and `npm run generate:registry` deletes the ones left from an earlier build.
 

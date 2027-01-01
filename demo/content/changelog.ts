@@ -19,6 +19,21 @@ export const changelogIntro = 'What changed in Dither Icons, Dither Charts and t
 
 export const releases: Release[] = [
   {
+    kit: 'Charts', version: '0.2.0', date: '2027-01-02',
+    summary: 'Gooey charts are jelly. No prop changed, so charts you already have keep working.',
+    changes: [
+      'Each bar, line and area is one soft body that sways when you touch it and settles in under a second. The end that shows the value stays where the value is.',
+      'It works in every kind of chart. Gooey no longer draws the halftone dots.',
+    ],
+    known: ['In the halftone look, which is the default, `solid` draws the same dots as `dither`. Add `variant="shaded"` to see the solid material in a bar, line, ranked or forecast chart.'],
+  },
+  {
+    kit: 'Icons', version: '0.4.3', date: '2027-01-02',
+    summary: 'The site uses Dither Charts 0.2.0. The icons are the same as in 0.4.0.',
+    changes: [],
+    site: ['The gooey charts on the site are now the ones you get from npm.'],
+  },
+  {
     kit: 'Icons', version: '0.4.2', date: '2027-01-02',
     summary: 'Install commands you can read. The icons are the same as in 0.4.0.',
     changes: [],

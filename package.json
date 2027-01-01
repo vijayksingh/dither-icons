@@ -1,6 +1,6 @@
 {
   "name": "@unlocalhosted/dither-icons",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "Original dithered, animated SVG icons for React",
   "type": "module",
   "license": "MIT",
@@ -47,7 +47,7 @@
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "@unlocalhosted/dither-charts": "file:vendor/unlocalhosted-dither-charts-0.2.0-site.1.tgz",
+    "@unlocalhosted/dither-charts": "^0.2.0",
     "mediabunny": "1.61.6",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

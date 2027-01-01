@@ -1,4 +1,4 @@
-# Dither Charts 0.1.0
+# Dither Charts 0.2.0
 
 > Forecast, bar, stacked bar, line, scatter, ranked bar, donut, radar, gauge and calendar charts as React components, with charts for comparing models. Each one comes in dither, pixel, gooey and solid.
 

@@ -2,7 +2,6 @@ node_modules/
 dist/
 site-dist/
 *.tgz
-!vendor/*.tgz
 public/*.tgz
 release/
 gap-report/
