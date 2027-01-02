@@ -31,6 +31,10 @@
 /* The Charts page: a card is its chart, with its name under it. */
 [data-chart-card] { position: relative; }
 .chart-stage > .dc { width: 100%; }
+/* Only the counted look says what a block is worth. The line is kept free in the others, or shuffle would move the page under the pointer. */
+.chart-card:is([data-chart-card=bar], [data-chart-card=line], [data-chart-card=ranked]) .dc-chart:not(:has(.dc-note)) { padding-bottom: 20px; }
+/* The frontier has room for names over its points, and the plain points don't. */
+.chart-card[data-chart-card=frontier] .dc-chart[data-variant=points] { padding-bottom: 12px; }
 /* The name leads to the chart's own page. The rest shows on hover, on focus, and always on touch. */
 .chart-foot { display: flex; align-items: center; gap: 2px; min-height: 42px; padding: 4px 4px 0 14px; }
 .chart-foot :is(.copy-button, .shuffle-button) { width: 36px; height: 36px; }

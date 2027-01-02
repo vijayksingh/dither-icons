@@ -19,6 +19,16 @@ export const changelogIntro = 'What changed in Dither Icons, Dither Charts and t
 
 export const releases: Release[] = [
   {
+    kit: 'Icons', version: '0.4.4', date: '2027-01-03',
+    summary: 'Shuffle on the Charts page changes the numbers too. The icons are the same as in 0.4.0.',
+    changes: [],
+    site: [
+      'Shuffle gives a chart new numbers along with a new look, mostly in another unit, and you can watch its marks move to them. Riders become minutes late, then bikes.',
+      'Published model results are never made up: they switch to another measure from the same source, another way to read it, or another order.',
+      'Cards keep their height when you shuffle, so the page stays still.',
+    ],
+  },
+  {
     kit: 'Charts', version: '0.2.0', date: '2027-01-02',
     summary: 'Gooey charts are jelly. No prop changed, so charts you already have keep working.',
     changes: [
